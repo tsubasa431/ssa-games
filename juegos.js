@@ -1,10 +1,11 @@
-// Los juegos que salen en la página cuando se abre fuera de Claude.
-// Para añadir uno, copia un bloque { … } y cambia sus datos. "nombres" es el nombre en cada idioma y "tr" son las traducciones: [de qué trata, jugadores].
+// Los juegos que salen en la página.
+// Para añadir uno, copia un bloque { … } y cambia sus datos. "nombres" es el nombre en cada idioma y "tr" son las traducciones: [de qué trata, jugadores]. "progreso" es lo que el juego guarda en el navegador y borra el botón "Empezar de nuevo".
 const JUEGOS_LOCALES=[
  {
   "id": "bestikart",
   "nombre": "Bestikart: carrera",
-  "enlace": "https://claude.ai/artifact/GMefHYEG1aeT1kWPHfGQqu",
+  "enlace": "https://ssagames.net/juegos/bestikart/",
+  "progreso": ["bestikart"],
   "texto": "Carreras de karts con animales que se transforman en robot.",
   "tipo": "carreras",
   "jugadores": "1 o 2 jugadores",
@@ -74,7 +75,8 @@ const JUEGOS_LOCALES=[
  {
   "id": "bestikart-futbol",
   "nombre": "Bestikart Fútbol",
-  "enlace": "https://claude.ai/artifact/NKHd2kyaViSUtkqYT16HKo",
+  "enlace": "https://ssagames.net/juegos/bestikart-futbol/",
+  "progreso": ["bkf_story_v1"],
   "texto": "Clubes, selecciones, Modo Historia y una Mini Copa del Mundo.",
   "tipo": "deportes",
   "jugadores": "1 o 2 jugadores",
@@ -144,7 +146,8 @@ const JUEGOS_LOCALES=[
  {
   "id": "estrella-de-la-moda",
   "nombre": "Estrella de la moda",
-  "enlace": "https://claude.ai/artifact/4oi67GnWa7ctkdDLyGznAn",
+  "enlace": "https://ssagames.net/juegos/estrella-de-la-moda/",
+  "progreso": ["edlm-best-2d", "edlm-designs"],
   "texto": "Elige tu look en la boutique, desfila en la pasarela y vota con estrellas.",
   "tipo": "moda",
   "jugadores": "Multijugador",
@@ -214,7 +217,8 @@ const JUEGOS_LOCALES=[
  {
   "id": "party",
   "nombre": "The Cool Party",
-  "enlace": "https://claude.ai/artifact/2XdgXavNBmbADUgBgNWmtT",
+  "enlace": "https://ssagames.net/juegos/party/",
+  "progreso": ["ciudad-fiesta-v1"],
   "texto": "Un tablero de fiesta con minijuegos, estrellas y gemas.",
   "tipo": "fiesta",
   "jugadores": "1 a 4 jugadores",
@@ -270,7 +274,7 @@ const JUEGOS_LOCALES=[
  {
   "id": "hide-and-seek",
   "nombre": "Hide and Seek",
-  "enlace": "https://claude.ai/artifact/GzRtrobpyy5WALPEZF4Gon",
+  "enlace": "https://ssagames.net/juegos/hide-and-seek/",
   "texto": "Escóndete o busca en 3D: transfórmate, píntate para camuflarte y explora cuatro mapas.",
   "tipo": "aventura",
   "jugadores": "1 jugador",

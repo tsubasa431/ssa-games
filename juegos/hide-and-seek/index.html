@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Escondite 3D</title>
+<meta name="description" content="Juego de escondite en 3D para el navegador. Escoges un mapa (parque, casa, playa pirata o aldea de nieve) y uno de cuatro modos: normal, transformarse en animales o cosas, pintarse para camuflarse, o todo junto. Te toca esconderte o buscar. Creas personajes niñas y niños y desbloqueas ropa con monedas. Hide and seek, prop hunt, escondidas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="lienzo" tabindex="-1" aria-label="Escena del juego en 3D"></canvas>
+<div id="burbujas" aria-hidden="true"></div>
+<div id="peligro" aria-hidden="true"></div>
+<div id="tapa" hidden><p>Estás contando</p><strong id="cuenta"></strong><p>¡Sin mirar!</p></div>
+<main id="ui"><section class="carga"><h1>Escondite 3D</h1><p id="cargando">Preparando el parque…</p></section></main>
+<div id="hud" hidden>
+  <div class="arriba"><div id="reloj" role="timer"></div><div id="amigos"></div><div id="bolsa" class="monedas"></div><button id="pausa" class="redondo" aria-label="Pausa"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+  <p id="aviso" role="status"></p>
+  <div id="palanca" hidden><i></i></div>
+  <div class="abajo"><div id="tinta"></div><div id="botones"></div></div>
+</div>
+<div id="letrero" role="status"></div>
+<script src="three.min.js"></script>
+<script>if (!window.THREE) document.getElementById('cargando').textContent = 'No se pudo cargar el juego. Revisa tu internet y vuelve a abrir la página.';</script>
+<script src="personajes.js"></script>
+<script src="mapas.js"></script>
+<script src="partida.js"></script>
+<script src="pantallas.js"></script>
+</body>
+</html>

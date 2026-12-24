@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estrella de la moda</title>
+<script src="three.min.js"></script>
+<meta name="description" content="Estrella de la moda: juego de vestir con temas y ambiente de Navidad, con personajes chibi anime. Caminas por una boutique con 24 maniquís que llevan looks completos, te pones el look entero o prenda a prenda, cambias peinado, colores y maquillaje. Modo competir (tema sorpresa, 2 minutos, pasarela y las jugadoras votan con estrellas) y modo vestir libre. Multijugador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2c3f63,#141c2c);--panel:light-dark(#fffaf3,#1d2536);--ink:light-dark(#1b1b2f,#f4f1e8);--soft:light-dark(#5b5b6e,#a9b8c8);--coral:#ff5a5f;--pink:#ff5fa2;--sun:#ffd23f;--line:light-dark(#f0dcc8,#2f3c54)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Baloo 2",system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 10%,rgba(255,255,255,.08),transparent 40%),radial-gradient(circle at 80% 0,rgba(255,95,162,.15),transparent 45%)}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1240px;margin:auto;padding:10px 16px 4px;color:#fff;position:relative}
+h1{font-size:clamp(26px,4vw,40px);line-height:1;margin:0;font-weight:800;text-shadow:0 3px 0 #1b2c44}
+h1 span{color:var(--sun)}
+header .sp{flex:1}
+.pill[hidden]{display:none}
+#lang{font:inherit;font-weight:700;font-size:15px;min-height:36px;border-radius:12px;border:3px solid #1b1b2f;background:#fff;color:#1b1b2f;padding:0 8px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.28);color:#fff;padding:3px 12px;border-radius:99px;font-weight:700;font-size:15px}
+button{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:6px 16px;border-radius:14px;border:3px solid #1b1b2f;background:var(--sun);color:#1b1b2f;cursor:pointer;box-shadow:0 4px 0 #1b1b2f;transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #1b1b2f}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+button.alt{background:#fff}button.pk{background:var(--pink);color:#fff}button.gr{background:#7bc950}
+main{max-width:1240px;margin:auto;padding:6px 16px 30px;position:relative}
+.box{background:var(--panel);border-radius:22px;padding:16px;border:3px solid #1b1b2f;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+h2{margin:0 0 6px;font-size:28px;line-height:1.1}h3{margin:10px 0 4px;font-size:17px}
+p{margin:4px 0 10px}
+.scr[hidden]{display:none!important}
+input{font:inherit;font-size:16px;padding:6px 10px;border-radius:10px;border:3px solid #1b1b2f;background:#fff;color:#1b1b2f;min-height:44px;width:100%;max-width:260px}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;box-shadow:0 2px 0 #1b1b2f;border-width:2px;position:relative;font-size:12px;color:#1b1b2f}
+.sw button.on{outline:3px solid var(--pink);outline-offset:2px}
+.sw button.star::after{content:"★";position:absolute;top:-8px;right:-6px;color:#e0a000;font-size:15px;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.opt{display:flex;gap:6px;flex-wrap:wrap}
+.opt button{background:#fff;font-size:14px;padding:2px 10px;min-height:36px;box-shadow:0 3px 0 #1b1b2f}
+.opt button.on{background:var(--pink);color:#fff}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.thumbs button{padding:2px;min-height:0;background:#fff;display:grid;justify-items:center;font-size:11px;line-height:1.1;box-shadow:0 3px 0 #1b1b2f;border-width:2px}
+.thumbs button.on{background:#fff3b0;outline:3px solid var(--pink)}
+.thumbs svg{width:62px;height:72px}
+.start{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:820px){.start{grid-template-columns:300px minmax(0,1fr)}}
+.stage{background:radial-gradient(circle at 50% 35%,#fff,#ffe3ef 60%,#ffc6dd);border:3px solid #1b1b2f;border-radius:22px;display:grid;place-items:center;padding:10px;position:relative;overflow:hidden;min-height:300px}
+.stage svg{width:220px;height:auto;position:relative}
+.modes{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:12px}
+.modes button{min-height:84px;font-size:22px;display:grid;gap:0;text-align:center}
+.modes small{font-size:13px;font-weight:600}
+.rec{font-size:14px;color:var(--soft)}
+.m3d{display:grid;text-align:center;margin-top:10px;padding:8px 16px;border-radius:14px;border:3px solid #1b1b2f;background:#8e7dff;color:#fff;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 4px 0 #1b1b2f}.m3d small{font-size:13px;font-weight:600}.m3d:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.dbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.theme{background:linear-gradient(135deg,#ff9ccf,#b39ddb);color:#fff;border:3px solid #1b1b2f;border-radius:16px;padding:2px 16px;display:grid;line-height:1.1}
+.theme b{font-size:22px;text-shadow:0 2px 0 #1b1b2f}.theme small{font-weight:700;font-size:13px;text-shadow:0 1px 0 #1b1b2f}
+.timer{background:#1b1b2f;color:var(--sun);font-weight:800;font-size:22px;border-radius:12px;padding:2px 12px;min-width:76px;text-align:center}
+.timer[hidden]{display:none}
+.timer.low{color:#ff5a5f;animation:pulse .6s infinite alternate}@keyframes pulse{to{transform:scale(1.08)}}
+.dbar .sp{flex:1}
+.dress{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.dress{grid-template-columns:minmax(0,1fr) 320px}}
+.mapw{align-self:start;border:3px solid #1b1b2f;border-radius:20px;overflow:auto;background:#f6d2e4;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.mapsz{position:relative}
+#map{position:absolute;left:0;top:0;width:1080px;height:680px;transform-origin:0 0;cursor:pointer;overflow:hidden;
+ background:repeating-conic-gradient(#fff4fa 0 25%,#ffe2f0 0 50%) 0 0/56px 56px}
+.wall{position:absolute;left:0;top:0;width:100%;height:170px;background:repeating-linear-gradient(90deg,#ff9cc8 0 30px,#ffb3d4 30px 60px);border-bottom:10px solid #c8487e}
+.win{position:absolute;top:40px;width:120px;height:96px;background:linear-gradient(#2c3f63,#6b86b8);border:6px solid #fff;border-radius:60px 60px 8px 8px;overflow:hidden}
+.win i{position:absolute;width:5px;height:5px;background:#fff;border-radius:50%;animation:snow linear infinite}
+.win::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:#fff;border-radius:50% 50% 0 0}
+@keyframes snow{from{transform:translateY(-10px)}to{transform:translateY(110px)}}
+.sign{position:absolute;left:50%;top:68px;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:800;font-size:30px;padding:0 24px;border-radius:16px;border:3px solid #1b1b2f;white-space:nowrap;text-shadow:0 2px 0 #1b1b2f;box-shadow:0 4px 0 #1b1b2f}
+.garland{position:absolute;left:0;top:0;width:100%;height:60px;pointer-events:none}
+.bulb{animation:blink 1.4s infinite}.bulb:nth-child(2n){animation-delay:-.7s}@keyframes blink{50%{opacity:.35}}
+.deco{position:absolute;pointer-events:none}
+.flake{position:absolute;top:-10px;color:#fff;pointer-events:none;animation:fall linear infinite;text-shadow:0 0 3px #7aa7e6;font-size:14px;z-index:900}
+@keyframes fall{to{transform:translateY(700px) rotate(360deg)}}
+.stand{position:absolute;transform:translate(-50%,-100%);width:96px;padding:2px 2px 4px;background:rgba(255,255,255,.88);border:3px solid #1b1b2f;border-radius:16px;display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.05;box-shadow:0 4px 0 #1b1b2f;min-height:0;font-weight:800;color:#1b1b2f}
+.stand svg{width:84px;height:108px;display:block;pointer-events:none}
+.stand:hover{background:#fff}.stand.on{background:#fff3b0;outline:4px solid var(--pink)}
+.walker{position:absolute;width:64px;transform:translate(-50%,-100%);transition:left .6s ease,top .6s ease;pointer-events:none}
+.walker svg{width:64px;height:84px;display:block}
+.walker b{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:#1b1b2f;color:#fff;font-size:11px;padding:0 7px;border-radius:8px;white-space:nowrap}
+.walker.me b{background:var(--pink)}
+.walker.go svg{animation:hop .3s infinite alternate}@keyframes hop{to{transform:translateY(-5px)}}
+@media(max-width:600px){#v3 .maphelp{display:none}}
+#v3{position:relative;background:#f6d2e4}#v3 canvas{display:block;touch-action:none;cursor:pointer}
+.nearB{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--sun);z-index:2;white-space:nowrap;max-width:calc(100% - 20px);overflow:hidden;text-overflow:ellipsis}
+#pad{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,42px);gap:4px;z-index:2;user-select:none;-webkit-user-select:none}
+#pad button{min-height:0;padding:0;font-size:18px;background:rgba(255,255,255,.85);touch-action:none}#pad .ku{grid-column:2}#pad .kl{grid-column:1;grid-row:2}#pad .kd{grid-column:2;grid-row:2}#pad .kr{grid-column:3;grid-row:2}
+.maphelp{position:absolute;left:10px;bottom:8px;background:rgba(27,27,47,.75);color:#fff;font-size:13px;padding:2px 10px;border-radius:10px;pointer-events:none;z-index:950}
+aside{display:grid;gap:12px;align-content:start}
+.mirror{background:radial-gradient(#fff,#e8f7ff);border:6px solid var(--sun);border-radius:50% 50% 22px 22px;box-shadow:0 0 0 4px #ff9ccf,0 6px 0 4px rgba(0,0,0,.25);display:grid;place-items:center;padding:6px;position:relative}
+.mirror svg{width:180px;height:234px}
+.mirror .mn{position:absolute;bottom:6px;background:#1b1b2f;color:#fff;font-weight:800;font-size:13px;padding:0 10px;border-radius:9px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools #bDes{grid-column:1/-1;background:var(--pink);color:#fff}
+.des{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:620px){.des{grid-template-columns:190px minmax(0,1fr)}}
+.desPrev{background:radial-gradient(#fff,#ffe3ef);border:3px solid #1b1b2f;border-radius:18px;display:grid;place-items:center;align-self:start}.desPrev svg{width:170px;height:221px}
+.dItem{position:relative}.dItem>button:first-child{width:100%;padding:2px;min-height:0;background:#fff;display:grid;justify-items:center;font-size:11px;line-height:1.1;box-shadow:0 3px 0 #1b1b2f;border-width:2px}.dItem svg{width:62px;height:80px}
+.dDel{position:absolute;top:-6px;right:-6px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:12px;background:#fff;box-shadow:0 2px 0 #1b1b2f;border-width:2px}
+#mDes .card{width:min(860px,100%)}.fabw{margin-top:10px;border-top:2px dashed var(--line);padding-top:6px}.fabRow{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}#drwCv{width:256px;height:288px;max-width:100%;border:3px solid #1b1b2f;border-radius:12px;touch-action:none;cursor:crosshair;background:#fff}#fabCv{width:240px;height:240px;border:3px solid #1b1b2f;border-radius:12px;touch-action:none;cursor:crosshair;background:#fff}#fabPrev{width:150px;height:134px;background:radial-gradient(#fff,#ffe3ef);border:3px solid #1b1b2f;border-radius:12px}.fabRow>div{flex:1;min-width:200px;display:grid;gap:8px}#fabTools button.on{background:var(--pink);color:#fff}.dtabs{margin-bottom:4px}.dtabs button.on{background:#1b1b2f;color:#fff}
+.tools button{font-size:15px;padding:4px 8px}
+#lookUI h3{margin:0 0 6px;font-size:20px}
+.pieces{display:grid;gap:6px;margin:8px 0}
+.pieces button{display:flex;align-items:center;gap:8px;background:#fff;text-align:start;font-size:15px;padding:4px 10px;box-shadow:0 3px 0 #1b1b2f}
+.pieces button.on{background:#d8f5d0}
+.pieces i{width:18px;height:18px;border-radius:50%;border:2px solid #1b1b2f;flex:none}
+.pieces small{margin-left:auto;font-size:12px;color:#5b5b6e}
+.pieces button.on small{color:#2b7a00}
+.allb{width:100%;font-size:18px}
+.empty{color:var(--soft);font-size:15px}
+.cbar h3{margin:8px 0 6px}
+.modal{position:fixed;inset:0;background:rgba(10,18,32,.6);display:grid;place-items:center;padding:14px;z-index:20}
+.modal[hidden]{display:none}
+.card{background:var(--panel);border:4px solid #1b1b2f;border-radius:24px;padding:18px;width:min(640px,100%);max-height:calc(100vh - 28px);overflow:auto;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.spin{text-align:center}
+.spin .big{font-size:clamp(30px,6vw,46px);font-weight:800;color:var(--pink);text-shadow:0 3px 0 #1b1b2f;margin:10px 0;min-height:1.2em}
+.show{display:grid;gap:12px}
+.catwalk{position:relative;height:440px;background:radial-gradient(ellipse at 50% 0,#4a2370,#140b24 75%);border-radius:22px;overflow:hidden;perspective:700px;border:3px solid #1b1b2f}
+.catwalk .strip{position:absolute;left:50%;bottom:-60px;width:260px;height:560px;margin-left:-130px;transform:rotateX(62deg);transform-origin:bottom;background:repeating-linear-gradient(#ff9ccf 0 34px,#ff5fa2 34px 68px);box-shadow:0 0 50px #ff5fa2}
+.catwalk .beam{position:absolute;top:-20px;width:150px;height:480px;background:linear-gradient(rgba(255,255,220,.5),rgba(255,255,220,0));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);animation:beam 2.6s ease-in-out infinite alternate}
+.catwalk .b1{left:14%}.catwalk .b2{right:14%;animation-delay:-1.3s}
+@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.catwalk .tree{position:absolute;bottom:10px;width:90px}.catwalk .t1{left:10px}.catwalk .t2{right:10px}
+.catwalk .model{position:absolute;left:50%;bottom:30px;width:230px;margin-left:-115px;animation:walkin 2.6s ease-out both}
+.catwalk .model svg{width:230px;height:300px;display:block;filter:drop-shadow(0 0 12px rgba(255,255,255,.6))}
+@keyframes walkin{0%{transform:translateY(-200px) scale(.3);opacity:0}12%{opacity:1}72%{transform:translateY(0) scale(1)}84%{transform:translateY(0) scale(1) rotateY(180deg)}100%{transform:translateY(0) scale(1) rotateY(360deg)}}
+.catwalk .flash{position:absolute;width:36px;height:36px;border-radius:50%;background:radial-gradient(#fff 0,rgba(255,255,255,.6) 30%,rgba(255,255,255,0) 70%);animation:flash 1.2s steps(1) infinite;opacity:0}
+@keyframes flash{0%{opacity:1}12%{opacity:0}}
+.catwalk .mname{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:2px 18px;border-radius:14px;border:3px solid #1b1b2f;font-weight:800;font-size:22px;color:#1b1b2f;background:var(--sun);white-space:nowrap}
+.catwalk .sth{position:absolute;left:12px;bottom:12px;color:#fff;font-weight:800;background:rgba(0,0,0,.35);padding:2px 10px;border-radius:10px}
+.vote{text-align:center}
+.vstars{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.vstars button{font-size:30px;width:56px;height:56px;padding:0;background:#fff;color:#c8c8d0;line-height:1}
+.vstars button[aria-pressed=true]{background:var(--sun);color:#1b1b2f}
+.pod{display:flex;justify-content:center;align-items:end;gap:10px;margin:10px 0}
+.pod div{display:grid;justify-items:center;gap:2px;font-weight:800;text-align:center;font-size:14px}
+.pod span{display:block;width:96px;border:3px solid #1b1b2f;border-radius:10px 10px 0 0;font-size:26px;color:#1b1b2f}
+.pod svg{width:90px;height:117px}
+.rank{display:grid;gap:6px;margin:10px 0}
+.rk{display:grid;grid-template-columns:30px 46px minmax(0,1fr) auto;align-items:center;gap:8px;background:#fff;color:#1b1b2f;border:2px solid #1b1b2f;border-radius:14px;padding:2px 10px}
+.rk.me{background:#fff3b0}.rk svg{width:46px;height:60px}.rk b{font-size:18px}.rk .tot{font-weight:800;font-size:18px}
+.st{color:#e0a000;letter-spacing:1px}
+.res ul{margin:4px 0 10px;padding-left:20px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1b1b2f;color:#fff;padding:8px 18px;border-radius:14px;font-weight:700;z-index:30;max-width:calc(100% - 32px);text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+#toast.on{opacity:1}
+.bob{animation:bob .9s infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Estrella <span>de la moda</span> <small style="font-size:.5em">3D</small></h1><span class="sp"></span><span class="pill" id="online" hidden></span><span class="pill" id="recP"></span><select id="lang" aria-label="Idioma / Language"></select></header>
+<main>
+ <section class="scr" id="sStart">
+  <div class="start">
+   <div class="stage" id="stage"><svg id="menuPrev" viewBox="-40 -78 80 104"></svg></div>
+   <div class="box">
+    <h2>¡Crea tu personaje!</h2>
+    <label><b>Tu nombre</b><br><input id="nm" maxlength="14" placeholder="Escribe tu nombre"></label>
+    <h3>Piel</h3><div class="sw" id="skinSw"></div>
+    <h3>Ojos</h3><div class="opt" id="eyeSt"></div><div class="sw" id="eyeSw" style="margin-top:6px"></div>
+    <h3>Peinado</h3><div class="thumbs" id="hairTh0"></div>
+    <h3>Color de pelo</h3><div class="sw" id="hairSw0"></div>
+    <div class="modes">
+     <button class="pk" id="goComp">Competir<small>Tema sorpresa, 2 minutos y votamos con estrellas</small></button>
+     <button class="gr" id="goFree">Vestir libre<small>Sin tiempo: pruébate todo y desfila cuando quieras</small></button>
+    </div>
+    <a class="m3d" href="index.html" style="background:#ff9f1c">Cambiar a modo 2D<small>La boutique vista desde arriba</small></a>
+    <p class="rec" id="recTxt"></p>
+   </div>
+  </div>
+ </section>
+ <section class="scr" id="sDress" hidden>
+  <div class="dbar">
+   <div class="theme" id="thBox"><b id="thName"></b><small id="thHint"></small></div>
+   <div class="timer" id="timer">2:00</div>
+   <span class="sp"></span>
+   <button class="alt" id="toMenu">Menú</button>
+   <button class="pk" id="ready">¡Lista!</button>
+  </div>
+  <div class="dress">
+   <div class="mapw" id="mapw"><div id="v3"><button class="nearB" id="nearB" hidden></button><div id="pad" aria-label="Moverse"><button data-d="arrowup" class="ku" aria-label="Arriba">▲</button><button data-d="arrowleft" class="kl" aria-label="Izquierda">◀</button><button data-d="arrowdown" class="kd" aria-label="Abajo">▼</button><button data-d="arrowright" class="kr" aria-label="Derecha">▶</button></div><div class="maphelp">Toca un maniquí o el suelo para caminar · WASD o flechas</div></div></div>
+   <aside>
+    <div class="mirror"><svg id="mirror" viewBox="-40 -78 80 104"></svg><span class="mn" id="mirN"></span></div>
+    <div class="tools"><button class="alt" id="bHair">Peinados</button><button class="alt" id="bMake">Maquillaje</button><button id="bDes">✂️ Crear ropa</button></div>
+    <div class="box" id="lookUI"><p class="empty">Toca un maniquí para ver su look y probártelo.</p></div>
+   </aside>
+  </div>
+ </section>
+ <section class="scr" id="sShow" hidden>
+  <div class="show">
+   <div class="catwalk" id="cw"></div>
+   <div class="box vote" id="voteBox"></div>
+   <div style="text-align:center"><button class="alt" id="skip">Ver resultados</button></div>
+  </div>
+ </section>
+ <section class="scr" id="sRes" hidden><div class="box res" id="resBox"></div></section>
+</main>
+<div class="modal" id="mSpin" hidden><div class="card spin"><h2>El tema es…</h2><div class="big" id="spinName"></div><p id="spinHint"></p></div></div>
+<div class="modal" id="mHair" hidden><div class="card"><div class="row"><h2>Peinados</h2><button class="alt" data-close>Listo</button></div><div class="thumbs" id="hairTh"></div><h3>Color de pelo</h3><div class="sw" id="hairSw"></div><h3>Ojos</h3><div class="opt" id="eyeSt2"></div><div class="sw" id="eyeSw2" style="margin-top:6px"></div></div></div>
+<div class="modal" id="mDes" hidden><div class="card"><div class="row"><h2>Taller de diseño</h2><button class="alt" data-close>Listo</button></div><p>Diseña tu look completo: elige arriba (o vestido), abajo, zapatos y dos accesorios, con sus colores.</p><div id="desBox"></div></div></div>
+<div class="modal" id="mMake" hidden><div class="card"><div class="row"><h2>Maquillaje</h2><button class="alt" data-close>Listo</button></div><div id="makeBox"></div></div></div>
+<div id="toast"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function shade(hex,a){const n=parseInt(hex.slice(1),16);return '#'+[n>>16,n>>8&255,n&255].map(v=>Math.round(Math.min(255,Math.max(0,a<0?v*(1+a):v+(255-v)*a)))).map(v=>v.toString(16).padStart(2,'0')).join('')}
+let AC=null;function beep(f,d=.08,type='triangle'){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.07,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+/* ---------- idiomas ---------- */
+const LANGS={es:'Español',en:'English',fr:'Français',pt:'Português',it:'Italiano',de:'Deutsch'},LIDX={en:1,fr:2,pt:3,it:4,de:5};
+const DICT={};"\u00a1Crea tu personaje!|Create your character!|Cr\u00e9e ton personnage !|Crie a sua personagem!|Crea il tuo personaggio!|Erstelle deine Figur!\nTu nombre|Your name|Ton pr\u00e9nom|O seu nome|Il tuo nome|Dein Name\nEscribe tu nombre|Type your name|\u00c9cris ton pr\u00e9nom|Escreva o seu nome|Scrivi il tuo nome|Schreib deinen Namen\nPiel|Skin|Peau|Pele|Pelle|Haut\nOjos|Eyes|Yeux|Olhos|Occhi|Augen\nPeinado|Hairstyle|Coiffure|Penteado|Acconciatura|Frisur\nPeinados|Hairstyles|Coiffures|Penteados|Acconciature|Frisuren\nColor de pelo|Hair color|Couleur des cheveux|Cor do cabelo|Colore dei capelli|Haarfarbe\nCompetir|Compete|Comp\u00e9tition|Competir|Gareggia|Wettbewerb\nTema sorpresa, 2 minutos y votamos con estrellas|Surprise theme, 2 minutes, and we vote with stars|Th\u00e8me surprise, 2 minutes, et on vote avec des \u00e9toiles|Tema surpresa, 2 minutos e votamos com estrelas|Tema a sorpresa, 2 minuti e votiamo con le stelle|\u00dcberraschungsthema, 2 Minuten, und wir stimmen mit Sternen ab\nVestir libre|Free dress-up|Habillage libre|Vestir livre|Vestiti libera|Freies Anziehen\nSin tiempo: pru\u00e9bate todo y desfila cuando quieras|No timer: try everything and walk the runway when you want|Sans chrono : essaie tout et d\u00e9file quand tu veux|Sem tempo: experimente tudo e desfile quando quiser|Senza tempo: prova tutto e sfila quando vuoi|Ohne Zeit: probier alles an und lauf \u00fcber den Laufsteg, wann du willst\nCambiar a modo 3D|Switch to 3D mode|Passer en mode 3D|Mudar para o modo 3D|Passa alla modalit\u00e0 3D|Zum 3D-Modus wechseln\nCambiar a modo 2D|Switch to 2D mode|Passer en mode 2D|Mudar para o modo 2D|Passa alla modalit\u00e0 2D|Zum 2D-Modus wechseln\nLa misma boutique y los mismos personajes, en 3D|The same boutique and characters, in 3D|La m\u00eame boutique et les m\u00eames personnages, en 3D|A mesma loja e as mesmas personagens, em 3D|La stessa boutique e gli stessi personaggi, in 3D|Dieselbe Boutique und dieselben Figuren, in 3D\nLa boutique vista desde arriba|The boutique seen from above|La boutique vue d'en haut|A loja vista de cima|La boutique vista dall'alto|Die Boutique von oben\nMen\u00fa|Menu|Menu|Menu|Menu|Men\u00fc\n\u00a1Lista!|Ready!|Pr\u00eate !|Pronta!|Pronta!|Fertig!\n\u00a1Desfilar!|Runway!|D\u00e9filer !|Desfilar!|Sfila!|Laufsteg!\nMaquillaje|Makeup|Maquillage|Maquiagem|Trucco|Make-up\n\u2702\ufe0f Crear ropa|\u2702\ufe0f Make clothes|\u2702\ufe0f Cr\u00e9er des v\u00eatements|\u2702\ufe0f Criar roupa|\u2702\ufe0f Crea vestiti|\u2702\ufe0f Kleidung entwerfen\nToca un maniqu\u00ed para ver su look y prob\u00e1rtelo.|Tap a mannequin to see its look and try it on.|Touche un mannequin pour voir sa tenue et l'essayer.|Toque num manequim para ver o look e experiment\u00e1-lo.|Tocca un manichino per vedere il suo look e provarlo.|Tippe auf eine Schaufensterpuppe, um ihren Look zu sehen und anzuprobieren.\nToca un maniqu\u00ed o el suelo para caminar|Tap a mannequin or the floor to walk|Touche un mannequin ou le sol pour marcher|Toque num manequim ou no ch\u00e3o para andar|Tocca un manichino o il pavimento per camminare|Tippe auf eine Puppe oder den Boden, um zu laufen\nToca un maniqu\u00ed o el suelo para caminar \u00b7 WASD o flechas|Tap a mannequin or the floor to walk \u00b7 WASD or arrows|Touche un mannequin ou le sol pour marcher \u00b7 ZQSD ou fl\u00e8ches|Toque num manequim ou no ch\u00e3o para andar \u00b7 WASD ou setas|Tocca un manichino o il pavimento per camminare \u00b7 WASD o frecce|Tippe auf eine Puppe oder den Boden \u00b7 WASD oder Pfeiltasten\nMoverse|Move|Se d\u00e9placer|Mover-se|Muoviti|Bewegen\nArriba|Up|Haut|Cima|Su|Hoch\nAbajo|Bottom|Bas|Baixo|Sotto|Unten\nIzquierda|Left|Gauche|Esquerda|Sinistra|Links\nDerecha|Right|Droite|Direita|Destra|Rechts\nVer resultados|See results|Voir les r\u00e9sultats|Ver resultados|Vedi i risultati|Ergebnisse ansehen\nVolver a la boutique|Back to the boutique|Retour \u00e0 la boutique|Voltar \u00e0 loja|Torna alla boutique|Zur\u00fcck zur Boutique\nEl tema es\u2026|The theme is\u2026|Le th\u00e8me est\u2026|O tema \u00e9\u2026|Il tema \u00e8\u2026|Das Thema ist\u2026\nListo|Done|Termin\u00e9|Pronto|Fatto|Fertig\nTaller de dise\u00f1o|Design studio|Atelier de cr\u00e9ation|Ateli\u00ea de design|Laboratorio di design|Design-Atelier\nDise\u00f1a tu look completo: elige arriba (o vestido), abajo, zapatos y dos accesorios, con sus colores.|Design your full look: pick a top (or dress), bottom, shoes and two accessories, with their colors.|Cr\u00e9e ta tenue compl\u00e8te : choisis le haut (ou une robe), le bas, les chaussures et deux accessoires, avec leurs couleurs.|Crie o seu look completo: escolha a parte de cima (ou vestido), a de baixo, sapatos e dois acess\u00f3rios, com as suas cores.|Crea il tuo look completo: scegli sopra (o vestito), sotto, scarpe e due accessori, con i loro colori.|Entwirf deinen ganzen Look: w\u00e4hle Oberteil (oder Kleid), Unterteil, Schuhe und zwei Accessoires mit ihren Farben.\nBorrar dise\u00f1o|Delete design|Supprimer la cr\u00e9ation|Apagar design|Elimina design|Entwurf l\u00f6schen\nMi look|My look|Mon look|O meu look|Il mio look|Mein Look\nArriba o vestido|Top or dress|Haut ou robe|Cima ou vestido|Sopra o vestito|Oberteil oder Kleid\nZapatos|Shoes|Chaussures|Sapatos|Scarpe|Schuhe\nAccesorio 1|Accessory 1|Accessoire 1|Acess\u00f3rio 1|Accessorio 1|Accessoire 1\nAccesorio 2|Accessory 2|Accessoire 2|Acess\u00f3rio 2|Accessorio 2|Accessoire 2\nForma|Shape|Forme|Forma|Forma|Form\nColor|Color|Couleur|Cor|Colore|Farbe\n(\u2605 = colores del tema)|(\u2605 = theme colors)|(\u2605 = couleurs du th\u00e8me)|(\u2605 = cores do tema)|(\u2605 = colori del tema)|(\u2605 = Themenfarben)\nColor de los detalles (lazos, cintur\u00f3n\u2026)|Detail color (bows, belt\u2026)|Couleur des d\u00e9tails (n\u0153uds, ceinture\u2026)|Cor dos detalhes (la\u00e7os, cinto\u2026)|Colore dei dettagli (fiocchi, cintura\u2026)|Farbe der Details (Schleifen, G\u00fcrtel\u2026)\nEstampado|Pattern|Motif|Estampa|Fantasia|Muster\nMangas|Sleeves|Manches|Mangas|Maniche|\u00c4rmel\nNormales|Normal|Normales|Normais|Normali|Normal\nCortas|Short|Courtes|Curtas|Corte|Kurz\nLargas|Long|Longues|Compridas|Lunghe|Lang\n\u00bfQu\u00e9 accesorio?|Which accessory?|Quel accessoire ?|Que acess\u00f3rio?|Quale accessorio?|Welches Accessoire?\nNombre de tu look|Your look's name|Nom de ta tenue|Nome do seu look|Nome del tuo look|Name deines Looks\nPonerme el look completo|Wear the full look|Porter la tenue compl\u00e8te|Vestir o look completo|Indossa il look completo|Ganzen Look anziehen\nGuardar en mis dise\u00f1os|Save to my designs|Enregistrer dans mes cr\u00e9ations|Guardar nos meus designs|Salva nei miei design|In meinen Entw\u00fcrfen speichern\nEmpezar de cero|Start over|Recommencer|Come\u00e7ar do zero|Ricomincia da zero|Neu anfangen\nMis dise\u00f1os|My designs|Mes cr\u00e9ations|Os meus designs|I miei design|Meine Entw\u00fcrfe\nA\u00fan no has guardado ning\u00fan look.|You haven't saved any looks yet.|Tu n'as encore enregistr\u00e9 aucune tenue.|Ainda n\u00e3o guardou nenhum look.|Non hai ancora salvato nessun look.|Du hast noch keinen Look gespeichert.\nToca un dise\u00f1o para pon\u00e9rtelo y seguir cambi\u00e1ndolo.|Tap a design to wear it and keep changing it.|Touche une cr\u00e9ation pour la porter et continuer \u00e0 la modifier.|Toque num design para o vestir e continuar a mud\u00e1-lo.|Tocca un design per indossarlo e continuare a modificarlo.|Tippe auf einen Entwurf, um ihn anzuziehen und weiter zu \u00e4ndern.\nLlevas un vestido, as\u00ed que no hace falta la parte de abajo. Elige una forma de \u00abArriba\u00bb que no sea vestido para ponerte algo abajo.|You're wearing a dress, so you don't need a bottom. Pick a top that isn't a dress to wear something below.|Tu portes une robe, donc pas besoin de bas. Choisis un haut qui n'est pas une robe pour porter un bas.|Est\u00e1 de vestido, por isso n\u00e3o precisa da parte de baixo. Escolha uma parte de cima que n\u00e3o seja vestido.|Indossi un vestito, quindi non serve la parte sotto. Scegli un sopra che non sia un vestito.|Du tr\u00e4gst ein Kleid, also brauchst du kein Unterteil. W\u00e4hle ein Oberteil, das kein Kleid ist.\n\u00a1Te has puesto tu look!|You're wearing your look!|Tu portes ta tenue !|J\u00e1 est\u00e1 com o seu look!|Hai indossato il tuo look!|Du tr\u00e4gst deinen Look!\nLook guardado|Look saved|Tenue enregistr\u00e9e|Look guardado|Look salvato|Look gespeichert\nPonerme todo el look|Wear the whole look|Porter toute la tenue|Vestir o look todo|Indossa tutto il look|Ganzen Look anziehen\nPuesto \u2713 (quitar)|Wearing \u2713 (remove)|Port\u00e9 \u2713 (enlever)|Vestido \u2713 (tirar)|Indossato \u2713 (togli)|An \u2713 (ausziehen)\nProbar|Try on|Essayer|Experimentar|Prova|Anprobieren\nColor de la prenda de arriba|Top color|Couleur du haut|Cor da parte de cima|Colore della parte sopra|Farbe des Oberteils\nColor de la prenda de abajo|Bottom color|Couleur du bas|Cor da parte de baixo|Colore della parte sotto|Farbe des Unterteils\nColor de los zapatos|Shoe color|Couleur des chaussures|Cor dos sapatos|Colore delle scarpe|Schuhfarbe\nColor del accesorio|Accessory color|Couleur de l'accessoire|Cor do acess\u00f3rio|Colore dell'accessorio|Farbe des Accessoires\nColor del 2\u00ba accesorio|2nd accessory color|Couleur du 2e accessoire|Cor do 2.\u00ba acess\u00f3rio|Colore del 2\u00ba accessorio|Farbe des 2. Accessoires\nLabios|Lips|L\u00e8vres|L\u00e1bios|Labbra|Lippen\nColorete|Blush|Blush|Blush|Fard|Rouge\nSombra de ojos|Eyeshadow|Fard \u00e0 paupi\u00e8res|Sombra|Ombretto|Lidschatten\nU\u00f1as|Nails|Ongles|Unhas|Unghie|N\u00e4gel\nPru\u00e9bate todo lo que quieras|Try on anything you like|Essaie tout ce que tu veux|Experimente tudo o que quiser|Prova tutto quello che vuoi|Probier alles an, was du willst\nTiernos|Cute|Mignons|Fofos|Dolci|S\u00fc\u00df\nGrandes|Big|Grands|Grandes|Grandi|Gro\u00df\nValientes|Brave|Courageux|Valentes|Coraggiosi|Mutig\nDesfile libre|Free runway|D\u00e9fil\u00e9 libre|Desfile livre|Sfilata libera|Freier Laufsteg\n\u00a1Luce tu look!|Show off your look!|Montre ta tenue !|Mostre o seu look!|Sfoggia il tuo look!|Zeig deinen Look!\n\u00a1Mira qu\u00e9 look!|Look at that outfit!|Regarde cette tenue !|Olha que look!|Guarda che look!|Schau dir diesen Look an!\n\u00a1Es tu turno!|It's your turn!|C'est ton tour !|\u00c9 a sua vez!|Tocca a te!|Du bist dran!\nLas dem\u00e1s te est\u00e1n votando. \u00a1Luce tu look!|The others are voting for you. Show off your look!|Les autres votent pour toi. Montre ta tenue !|As outras est\u00e3o a votar em si. Mostre o seu look!|Le altre ti stanno votando. Sfoggia il tuo look!|Die anderen stimmen f\u00fcr dich ab. Zeig deinen Look!\n\u00bfCu\u00e1ntas estrellas le das a|How many stars do you give|Combien d'\u00e9toiles donnes-tu \u00e0|Quantas estrelas d\u00e1 \u00e0|Quante stelle dai a|Wie viele Sterne gibst du\nVota con las estrellas.|Vote with the stars.|Vote avec les \u00e9toiles.|Vote com as estrelas.|Vota con le stelle.|Stimme mit den Sternen ab.\nTus votos|Your votes|Tes votes|Os seus votos|I tuoi voti|Deine Stimmen\nConsejos para la pr\u00f3xima|Tips for next time|Conseils pour la prochaine fois|Dicas para a pr\u00f3xima|Consigli per la prossima volta|Tipps f\u00fcr das n\u00e4chste Mal\nOtra ronda|Another round|Encore une manche|Outra ronda|Un altro round|Noch eine Runde\n\u00a1Eres la estrella de la moda!|You're the fashion star!|Tu es la star de la mode !|\u00c9 a estrela da moda!|Sei la stella della moda!|Du bist der Modestar!\n\u00a1Segundo puesto!|Second place!|Deuxi\u00e8me place !|Segundo lugar!|Secondo posto!|Zweiter Platz!\n\u00a1Tercer puesto!|Third place!|Troisi\u00e8me place !|Terceiro lugar!|Terzo posto!|Dritter Platz!\nCuarto puesto|Fourth place|Quatri\u00e8me place|Quarto lugar|Quarto posto|Vierter Platz\nC\u00e1mbiate la ropa de inicio y ponte zapatos: a todas les gusta un look completo.|Change out of the starting clothes and put on shoes: everyone loves a full look.|Change les v\u00eatements de d\u00e9part et mets des chaussures : tout le monde aime une tenue compl\u00e8te.|Troque a roupa inicial e calce sapatos: todas gostam de um look completo.|Cambia i vestiti iniziali e metti le scarpe: a tutte piace un look completo.|Zieh die Startkleidung aus und Schuhe an: Alle m\u00f6gen einen ganzen Look.\nUsa colores del tema (los que tienen \u2605 en la paleta).|Use theme colors (the ones with \u2605 in the palette).|Utilise les couleurs du th\u00e8me (celles avec \u2605 dans la palette).|Use cores do tema (as que t\u00eam \u2605 na paleta).|Usa i colori del tema (quelli con \u2605 nella tavolozza).|Nutze Themenfarben (die mit \u2605 in der Palette).\nLos accesorios hacen el look m\u00e1s especial: puedes llevar dos.|Accessories make a look more special: you can wear two.|Les accessoires rendent la tenue plus sp\u00e9ciale : tu peux en porter deux.|Os acess\u00f3rios tornam o look mais especial: pode usar dois.|Gli accessori rendono il look pi\u00f9 speciale: puoi indossarne due.|Accessoires machen den Look besonders: Du kannst zwei tragen.\n\u2605 Navidad en la boutique|\u2605 Christmas at the boutique|\u2605 No\u00ebl \u00e0 la boutique|\u2605 Natal na loja|\u2605 Natale in boutique|\u2605 Weihnachten in der Boutique\nDise\u00f1o guardado|Design saved|Cr\u00e9ation enregistr\u00e9e|Design guardado|Design salvato|Entwurf gespeichert\n{0} (t\u00fa)|{0} (you)|{0} (toi)|{0} (voc\u00ea)|{0} (tu)|{0} (du)\nT\u00fa|You|Toi|Voc\u00ea|Tu|Du\nTu mejor nota: {0} de 5 estrellas.|Your best score: {0} out of 5 stars.|Ton meilleur score : {0} sur 5 \u00e9toiles.|A sua melhor nota: {0} de 5 estrelas.|Il tuo miglior voto: {0} su 5 stelle.|Deine beste Note: {0} von 5 Sternen.\nVer el look \u00ab{0}\u00bb (E)|See the \u00ab{0}\u00bb look (E)|Voir la tenue \u00ab {0} \u00bb (E)|Ver o look \u00ab{0}\u00bb (E)|Vedi il look \u00ab{0}\u00bb (E)|Look \u201e{0}\u201c ansehen (E)\nTema: {0}|Theme: {0}|Th\u00e8me : {0}|Tema: {0}|Tema: {0}|Thema: {0}\nLe diste {0} estrella.|You gave 1 star.|Tu as donn\u00e9 1 \u00e9toile.|Deu 1 estrela.|Hai dato 1 stella.|Du hast 1 Stern gegeben.\nLe diste {0} estrellas.|You gave {0} stars.|Tu as donn\u00e9 {0} \u00e9toiles.|Deu {0} estrelas.|Hai dato {0} stelle.|Du hast {0} Sterne gegeben.\n{0} votos|{0} votes|{0} votes|{0} votos|{0} voti|{0} Stimmen\n{0}: {1} de 5 estrellas en \u00ab{2}\u00bb|{0}: {1} out of 5 stars in \u00ab{2}\u00bb|{0} : {1} sur 5 \u00e9toiles pour \u00ab {2} \u00bb|{0}: {1} de 5 estrelas em \u00ab{2}\u00bb|{0}: {1} su 5 stelle in \u00ab{2}\u00bb|{0}: {1} von 5 Sternen bei \u201e{2}\u201c\nElige prendas que vayan con \u00ab{0}\u00bb: {1}.|Pick clothes that fit \u00ab{0}\u00bb: {1}.|Choisis des v\u00eatements qui vont avec \u00ab {0} \u00bb : {1}.|Escolha pe\u00e7as que combinem com \u00ab{0}\u00bb: {1}.|Scegli capi adatti a \u00ab{0}\u00bb: {1}.|W\u00e4hle Kleidung, die zu \u201e{0}\u201c passt: {1}.\n1 jugadora m\u00e1s conectada|1 more player online|1 joueuse de plus connect\u00e9e|Mais 1 jogadora ligada|1 giocatrice in pi\u00f9 connessa|1 weitere Spielerin online\n{0} jugadoras m\u00e1s conectadas|{0} more players online|{0} joueuses de plus connect\u00e9es|Mais {0} jogadoras ligadas|{0} giocatrici in pi\u00f9 connesse|{0} weitere Spielerinnen online\nJugadora|Player|Joueuse|Jogadora|Giocatrice|Spielerin\nMi look {0}|My look {0}|Mon look {0}|O meu look {0}|Il mio look {0}|Mein Look {0}\nLargo|Long|Longs|Comprido|Lunghi|Lang\nOndas largas|Long waves|Longues ondulations|Ondas compridas|Onde lunghe|Lange Wellen\nColetas|Pigtails|Couettes|Maria-chiquinhas|Codini|Z\u00f6pfchen\nCola alta|High ponytail|Queue haute|Rabo alto|Coda alta|Hoher Pferdeschwanz\nMelena corta|Bob|Carr\u00e9|Bob|Caschetto|Bob\nTrenza|Braid|Tresse|Tran\u00e7a|Treccia|Zopf\nDos trenzas|Two braids|Deux tresses|Duas tran\u00e7as|Due trecce|Zwei Z\u00f6pfe\nMo\u00f1o|Bun|Chignon|Coque|Chignon|Dutt\nDos mo\u00f1itos|Space buns|Deux macarons|Dois coques|Due chignon|Zwei Dutts\nRizos|Curly|Boucl\u00e9s|Carac\u00f3is|Ricci|Locken\nAfro|Afro|Afro|Afro|Afro|Afro\nCorto|Short|Courts|Curto|Corti|Kurz\nDe puntas|Spiky|En pointes|Espetado|A punte|Stachelig\nSalvaje|Wild|Sauvage|Selvagem|Selvaggi|Wild\nNada|None|Rien|Nada|Niente|Nichts\nSombrero de sol|Sun hat|Chapeau de soleil|Chap\u00e9u de sol|Cappello da sole|Sonnenhut\nBoina|Beret|B\u00e9ret|Boina|Basco|Baskenm\u00fctze\nCollar de perlas|Pearl necklace|Collier de perles|Colar de p\u00e9rolas|Collana di perle|Perlenkette\nBolso|Handbag|Sac \u00e0 main|Mala|Borsetta|Handtasche\nGafas de coraz\u00f3n|Heart glasses|Lunettes c\u0153ur|\u00d3culos de cora\u00e7\u00e3o|Occhiali a cuore|Herzbrille\nGafas de sol|Sunglasses|Lunettes de soleil|\u00d3culos de sol|Occhiali da sole|Sonnenbrille\nTiara de cristal|Crystal tiara|Diad\u00e8me de cristal|Tiara de cristal|Tiara di cristallo|Kristalldiadem\nCorona|Crown|Couronne|Coroa|Corona|Krone\nGuantes largos|Long gloves|Gants longs|Luvas compridas|Guanti lunghi|Lange Handschuhe\nLazo|Bow|N\u0153ud|La\u00e7o|Fiocco|Schleife\nFlor|Flower|Fleur|Flor|Fiore|Blume\nCorona de flores|Flower crown|Couronne de fleurs|Coroa de flores|Corona di fiori|Blumenkranz\nDiadema de estrellas|Star tiara|Serre-t\u00eate \u00e9toil\u00e9|Tiara de estrelas|Cerchietto di stelle|Sternen-Haarreif\nAureola|Halo|Aur\u00e9ole|Aur\u00e9ola|Aureola|Heiligenschein\nAlas de hada|Fairy wings|Ailes de f\u00e9e|Asas de fada|Ali da fata|Feenfl\u00fcgel\nCapa|Cape|Cape|Capa|Mantello|Umhang\nOrejas de gato|Cat ears|Oreilles de chat|Orelhas de gato|Orecchie da gatto|Katzenohren\nOrejas de conejo|Bunny ears|Oreilles de lapin|Orelhas de coelho|Orecchie da coniglio|Hasenohren\nOrejas de oso|Bear ears|Oreilles d'ours|Orelhas de urso|Orecchie da orso|B\u00e4renohren\nAntenas de abeja|Bee antennae|Antennes d'abeille|Antenas de abelha|Antenne da ape|Bienenf\u00fchler\nAuriculares|Headphones|Casque audio|Auscultadores|Cuffie|Kopfh\u00f6rer\nGorro de invierno|Winter hat|Bonnet d'hiver|Gorro de inverno|Berretto invernale|Winterm\u00fctze\nGorra|Cap|Casquette|Bon\u00e9|Cappellino|Kappe\nGorro navide\u00f1o|Santa hat|Bonnet de No\u00ebl|Gorro de Natal|Cappello di Natale|Weihnachtsm\u00fctze\nCuernos de reno|Reindeer antlers|Bois de renne|Hastes de rena|Corna di renna|Rentiergeweih\nBufanda|Scarf|\u00c9charpe|Cachecol|Sciarpa|Schal\nCamiseta|T-shirt|T-shirt|T-shirt|Maglietta|T-Shirt\nBlusa con volantes|Ruffle blouse|Blouse \u00e0 volants|Blusa com folhos|Camicetta con volant|R\u00fcschenbluse\nSudadera|Hoodie|Sweat \u00e0 capuche|Camisola com capuz|Felpa|Kapuzenpulli\nChaqueta|Jacket|Veste|Casaco|Giacca|Jacke\nChaleco|Vest|Gilet|Colete|Gilet|Weste\nAbrigo largo|Long coat|Long manteau|Casaco comprido|Cappotto lungo|Langer Mantel\nPeto|Overalls|Salopette|Jardineiras|Salopette|Latzhose\nVestido|Dress|Robe|Vestido|Vestito|Kleid\nKimono|Kimono|Kimono|Quimono|Kimono|Kimono\nVestido de gala|Ball gown|Robe de gala|Vestido de gala|Abito da sera|Ballkleid\nVestido de princesa|Princess dress|Robe de princesse|Vestido de princesa|Abito da principessa|Prinzessinnenkleid\nVestido de hada|Fairy dress|Robe de f\u00e9e|Vestido de fada|Abito da fata|Feenkleid\nVestido sirena|Mermaid gown|Robe sir\u00e8ne|Vestido sereia|Abito a sirena|Meerjungfrauenkleid\nVestido de lentejuelas|Sequin dress|Robe \u00e0 paillettes|Vestido de lantejoulas|Abito di paillettes|Paillettenkleid\nPantal\u00f3n|Pants|Pantalon|Cal\u00e7as|Pantaloni|Hose\nShorts|Shorts|Short|Cal\u00e7\u00f5es|Shorts|Shorts\nFalda corta|Short skirt|Jupe courte|Saia curta|Gonna corta|Kurzer Rock\nFalda larga|Long skirt|Jupe longue|Saia comprida|Gonna lunga|Langer Rock\nTut\u00fa|Tutu|Tutu|Tutu|Tut\u00f9|Tutu\nPantal\u00f3n acampanado|Flared pants|Pantalon pattes d'\u00e9l\u00e9phant|Cal\u00e7as \u00e0 boca de sino|Pantaloni a zampa|Schlaghose\nFalda globo|Bubble skirt|Jupe boule|Saia bal\u00e3o|Gonna a palloncino|Ballonrock\nDescalza|Barefoot|Pieds nus|Descal\u00e7a|Scalza|Barfu\u00df\nTenis|Sneakers|Baskets|T\u00e9nis|Scarpe da ginnastica|Turnschuhe\nBotas|Boots|Bottes|Botas|Stivali|Stiefel\nTacones|Heels|Talons|Saltos altos|Tacchi|Abs\u00e4tze\nSandalias|Sandals|Sandales|Sand\u00e1lias|Sandali|Sandalen\nLiso|Plain|Uni|Liso|Tinta unita|Einfarbig\nRayas|Stripes|Rayures|Riscas|Righe|Streifen\nLunares|Polka dots|Pois|Bolinhas|Pois|Punkte\nEstrellas|Stars|\u00c9toiles|Estrelas|Stelle|Sterne\nCorazones|Hearts|C\u0153urs|Cora\u00e7\u00f5es|Cuori|Herzen\nCuadros|Plaid|Carreaux|Xadrez|Quadri|Karos\nFlores|Flowers|Fleurs|Flores|Fiori|Blumen\nBrillos|Sparkles|Paillettes|Brilhos|Brillantini|Glitzer\nArco\u00edris|Rainbow|Arc-en-ciel|Arco-\u00edris|Arcobaleno|Regenbogen\nD\u00eda de playa|Beach day|Journ\u00e9e \u00e0 la plage|Dia de praia|Giornata al mare|Strandtag\nSol, arena y colores alegres|Sun, sand and happy colors|Soleil, sable et couleurs joyeuses|Sol, areia e cores alegres|Sole, sabbia e colori allegri|Sonne, Sand und fr\u00f6hliche Farben\nGala de noche|Evening gala|Gala du soir|Gala noturna|Serata di gala|Abendgala\nBrillo y mucha elegancia|Sparkle and lots of elegance|Brillant et beaucoup d'\u00e9l\u00e9gance|Brilho e muita eleg\u00e2ncia|Brillantezza e tanta eleganza|Glanz und viel Eleganz\nInvierno en la nieve|Winter in the snow|L'hiver dans la neige|Inverno na neve|Inverno sulla neve|Winter im Schnee\nAbrigada y calentita|Warm and cozy|Bien couverte et au chaud|Agasalhada e quentinha|Coperta e al calduccio|Warm eingepackt\nNavidad m\u00e1gica|Magical Christmas|No\u00ebl magique|Natal m\u00e1gico|Natale magico|Zauberhafte Weihnachten\nRojo, verde, dorado y gorros navide\u00f1os|Red, green, gold and Santa hats|Rouge, vert, dor\u00e9 et bonnets de No\u00ebl|Vermelho, verde, dourado e gorros de Natal|Rosso, verde, oro e cappelli di Natale|Rot, Gr\u00fcn, Gold und Weihnachtsm\u00fctzen\nEstrella del rock|Rock star|Star du rock|Estrela do rock|Stella del rock|Rockstar\nNegro, gafas y mucha actitud|Black, sunglasses and lots of attitude|Noir, lunettes et beaucoup d'attitude|Preto, \u00f3culos e muita atitude|Nero, occhiali e tanta grinta|Schwarz, Sonnenbrille und viel Haltung\nCuento de hadas|Fairy tale|Conte de f\u00e9es|Conto de fadas|Fiaba|M\u00e4rchen\nAlas de hada, coronas, tut\u00fas y magia|Fairy wings, crowns, tutus and magic|Ailes de f\u00e9e, couronnes, tutus et magie|Asas de fada, coroas, tutus e magia|Ali da fata, corone, tut\u00f9 e magia|Feenfl\u00fcgel, Kronen, Tutus und Magie\nD\u00eda de deporte|Sports day|Journ\u00e9e sportive|Dia de desporto|Giornata sportiva|Sporttag\nC\u00f3moda y lista para correr|Comfy and ready to run|\u00c0 l'aise et pr\u00eate \u00e0 courir|Confort\u00e1vel e pronta para correr|Comoda e pronta a correre|Bequem und bereit zum Laufen\nFiesta de cumplea\u00f1os|Birthday party|F\u00eate d'anniversaire|Festa de anos|Festa di compleanno|Geburtstagsparty\nDivertida y llena de color|Fun and full of color|Amusante et pleine de couleurs|Divertida e cheia de cor|Divertente e piena di colore|Lustig und voller Farbe\nPrimer d\u00eda en la oficina|First day at the office|Premier jour au bureau|Primeiro dia no escrit\u00f3rio|Primo giorno in ufficio|Erster Tag im B\u00fcro\nSeria, ordenada y profesional|Serious, neat and professional|S\u00e9rieuse, soign\u00e9e et professionnelle|S\u00e9ria, arrumada e profissional|Seria, ordinata e professionale|Ernst, ordentlich und professionell\nViaje al espacio|Trip to space|Voyage dans l'espace|Viagem ao espa\u00e7o|Viaggio nello spazio|Reise ins All\nFuturista y brillante|Futuristic and shiny|Futuriste et brillante|Futurista e brilhante|Futuristico e brillante|Futuristisch und gl\u00e4nzend\nAnimalitos tiernos|Cute animals|Animaux mignons|Animais fofos|Animaletti teneri|S\u00fc\u00dfe Tierchen\nOrejitas, colores suaves y mucha ternura|Little ears, soft colors and lots of cuteness|Petites oreilles, couleurs douces et beaucoup de tendresse|Orelhinhas, cores suaves e muita fofura|Orecchiette, colori tenui e tanta tenerezza|\u00d6hrchen, sanfte Farben und viel Niedlichkeit\nNavidad roja|Red Christmas|No\u00ebl rouge|Natal vermelho|Natale rosso|Rote Weihnacht\nReno dulce|Sweet reindeer|Doux renne|Rena doce|Renna dolce|S\u00fc\u00dfes Rentier\nCopo de nieve|Snowflake|Flocon de neige|Floco de neve|Fiocco di neve|Schneeflocke\nHada de nieve|Snow fairy|F\u00e9e des neiges|Fada da neve|Fata della neve|Schneefee\nDuende|Elf|Lutin|Duende|Elfo|Wichtel\nInvierno elegante|Elegant winter|Hiver \u00e9l\u00e9gant|Inverno elegante|Inverno elegante|Eleganter Winter\nGala de estrellas|Star gala|Gala des \u00e9toiles|Gala das estrelas|Gala delle stelle|Sternengala\nPrincesa rosa|Pink princess|Princesse rose|Princesa cor-de-rosa|Principessa rosa|Rosa Prinzessin\n\u00c1ngel dorado|Golden angel|Ange dor\u00e9|Anjo dourado|Angelo dorato|Goldener Engel\nSirena brillante|Sparkly mermaid|Sir\u00e8ne brillante|Sereia brilhante|Sirena scintillante|Glitzernde Meerjungfrau\nHada del bosque|Forest fairy|F\u00e9e de la for\u00eat|Fada da floresta|Fata del bosco|Waldfee\nGalaxia|Galaxy|Galaxie|Gal\u00e1xia|Galassia|Galaxie\nHero\u00edna espacial|Space hero|H\u00e9ro\u00efne de l'espace|Hero\u00edna espacial|Eroina spaziale|Weltraumheldin\nDisco|Disco|Disco|Disco|Disco|Disco\nPlaya tropical|Tropical beach|Plage tropicale|Praia tropical|Spiaggia tropicale|Tropenstrand\nKimono floral|Floral kimono|Kimono fleuri|Quimono floral|Kimono floreale|Blumenkimono\nDeportista|Sporty|Sportive|Desportista|Sportiva|Sportlerin\nCumplea\u00f1os|Birthday|Anniversaire|Anivers\u00e1rio|Compleanno|Geburtstag\nOficina chic|Office chic|Bureau chic|Escrit\u00f3rio chique|Ufficio chic|B\u00fcro-Chic\nPaseo por Par\u00eds|Stroll in Paris|Balade \u00e0 Paris|Passeio em Paris|Passeggiata a Parigi|Bummel in Paris\nGatita kawaii|Kawaii kitty|Chaton kawaii|Gatinha kawaii|Gattina kawaii|Kawaii-K\u00e4tzchen\nConejita|Little bunny|Petite lapine|Coelhinha|Coniglietta|H\u00e4schen\nAbeja dulce|Sweet bee|Douce abeille|Abelha doce|Ape dolce|S\u00fc\u00dfe Biene\nDibuja tu propia tela|Draw your own fabric|Dessine ton propre tissu|Desenhe o seu pr\u00f3prio tecido|Disegna il tuo tessuto|Zeichne deinen eigenen Stoff\nPinta cuadritos: tu dibujo se repite por toda la prenda.|Paint little squares: your drawing repeats across the whole garment.|Peins des petits carr\u00e9s : ton dessin se r\u00e9p\u00e8te sur tout le v\u00eatement.|Pinte quadradinhos: o seu desenho repete-se por toda a pe\u00e7a.|Dipingi quadratini: il tuo disegno si ripete su tutto il capo.|Male K\u00e4stchen: Deine Zeichnung wiederholt sich auf dem ganzen Kleidungsst\u00fcck.\nLienzo de dibujo|Drawing canvas|Toile de dessin|Tela de desenho|Tela da disegno|Zeichenfl\u00e4che\nGoma|Eraser|Gomme|Borracha|Gomma|Radiergummi\nRellenar|Fill|Remplir|Preencher|Riempi|F\u00fcllen\nSimetr\u00eda|Mirror|Sym\u00e9trie|Simetria|Simmetria|Spiegeln\nBorrar todo|Clear all|Tout effacer|Apagar tudo|Cancella tutto|Alles l\u00f6schen\n\u270f\ufe0f Dibuja tu prenda|\u270f\ufe0f Draw your garment|\u270f\ufe0f Dessine ton v\u00eatement|\u270f\ufe0f Desenhe a sua pe\u00e7a|\u270f\ufe0f Disegna il tuo capo|\u270f\ufe0f Zeichne dein Kleidungsst\u00fcck\nDibuja tu prenda encima de tu personaje, cuadrito a cuadrito. \u00a1Lo que pintes es tu ropa!|Draw your garment on top of your character, square by square. Whatever you paint is your clothing!|Dessine ton v\u00eatement sur ton personnage, carr\u00e9 par carr\u00e9. Ce que tu peins, c'est ton habit !|Desenhe a sua pe\u00e7a por cima da personagem, quadradinho a quadradinho. O que pintar \u00e9 a sua roupa!|Disegna il tuo capo sopra il personaggio, quadratino per quadratino. Quello che dipingi \u00e8 il tuo vestito!|Zeichne dein Kleidungsst\u00fcck auf deine Figur, K\u00e4stchen f\u00fcr K\u00e4stchen. Was du malst, ist deine Kleidung!\nPincel|Brush|Pinceau|Pincel|Pennello|Pinsel\nConsejo: dibuja el borde y luego usa Rellenar para colorear por dentro.|Tip: draw the outline, then use Fill to color the inside.|Astuce : dessine le contour, puis utilise Remplir pour colorier l'int\u00e9rieur.|Dica: desenhe o contorno e depois use Preencher para colorir por dentro.|Consiglio: disegna il contorno e poi usa Riempi per colorare dentro.|Tipp: Zeichne den Umriss und nutze dann F\u00fcllen, um innen auszumalen.\n1. Elige un modelo para empezar|1. Pick a model to start|1. Choisis un mod\u00e8le pour commencer|1. Escolha um modelo para come\u00e7ar|1. Scegli un modello per iniziare|1. W\u00e4hle eine Vorlage zum Start\n2. P\u00edntalo y dec\u00f3ralo como quieras|2. Paint and decorate it however you like|2. Peins-le et d\u00e9core-le comme tu veux|2. Pinte e decore como quiser|2. Dipingilo e decoralo come vuoi|2. Mal es an und verziere es, wie du willst\n\ud83d\udc55 Camiseta|\ud83d\udc55 T-shirt|\ud83d\udc55 T-shirt|\ud83d\udc55 T-shirt|\ud83d\udc55 Maglietta|\ud83d\udc55 T-Shirt\n\ud83d\udc57 Vestido|\ud83d\udc57 Dress|\ud83d\udc57 Robe|\ud83d\udc57 Vestido|\ud83d\udc57 Vestito|\ud83d\udc57 Kleid\n\ud83d\udc51 Vestido largo|\ud83d\udc51 Long gown|\ud83d\udc51 Robe longue|\ud83d\udc51 Vestido comprido|\ud83d\udc51 Abito lungo|\ud83d\udc51 Langes Kleid\n\ud83e\ude70 Falda|\ud83e\ude70 Skirt|\ud83e\ude70 Jupe|\ud83e\ude70 Saia|\ud83e\ude70 Gonna|\ud83e\ude70 Rock\n\ud83d\udc56 Pantal\u00f3n|\ud83d\udc56 Pants|\ud83d\udc56 Pantalon|\ud83d\udc56 Cal\u00e7as|\ud83d\udc56 Pantaloni|\ud83d\udc56 Hose\n\ud83e\udde5 Abrigo|\ud83e\udde5 Coat|\ud83e\udde5 Manteau|\ud83e\udde5 Casaco|\ud83e\udde5 Cappotto|\ud83e\udde5 Mantel\n\ud83e\uddb8 Capa|\ud83e\uddb8 Cape|\ud83e\uddb8 Cape|\ud83e\uddb8 Capa|\ud83e\uddb8 Mantello|\ud83e\uddb8 Umhang".split('\n').forEach(l=>{const p=l.split('|');DICT[p[0]]=p});
+let LANG='es';try{const s=localStorage.getItem('edlm-lang');const n=(navigator.language||'es').slice(0,2);LANG=LANGS[s]?s:LANGS[n]?n:'es'}catch(e){}
+const tr=k=>LANG==='es'?k:(DICT[k]?.[LIDX[LANG]]??k);
+const T=(k,...a)=>tr(k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+const ORIG=new WeakMap(),AORIG=new WeakMap();
+function i18nWalk(n){
+ if(n.nodeType===3){if(!ORIG.has(n)){const k=n.nodeValue.trim();if(!k||!DICT[k])return;ORIG.set(n,n.nodeValue)}const raw=ORIG.get(n),k=raw.trim();n.nodeValue=raw.replace(k,tr(k));return}
+ if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.namespaceURI==='http://www.w3.org/2000/svg')return;
+ for(const at of['placeholder','aria-label','title']){if(!n.hasAttribute(at))continue;let m=AORIG.get(n);if(!m){m={};AORIG.set(n,m)}if(!(at in m)){const v=n.getAttribute(at);if(!DICT[v])continue;m[at]=v}n.setAttribute(at,tr(m[at]))}
+ for(const c of n.childNodes)i18nWalk(c)}
+new MutationObserver(ms=>{if(LANG==='es')return;for(const m of ms)for(const n of m.addedNodes)i18nWalk(n)}).observe(document.body,{childList:true,subtree:true});
+function setLang(l){LANG=l;try{localStorage.setItem('edlm-lang',l)}catch(e){}document.documentElement.lang=l;i18nWalk(document.body);if(typeof T3!=='undefined'&&T3)location.reload();else if(G.phase==='start')drawMenu()}
+{const s=$('lang');s.innerHTML=Object.entries(LANGS).map(([k,n])=>`<option value="${k}">${n}</option>`).join('');s.value=LANG;s.onchange=()=>setLang(s.value)}
+document.documentElement.lang=LANG;i18nWalk(document.body);
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+const tune=fs=>fs.forEach((f,i)=>setTimeout(()=>beep(f,.14),i*110));
+
+/* ---------- personajes (mismo estilo que Party with Family and Friends) ---------- */
+const BANGS='M-17 -30 Q-19 -51 0 -52 Q19 -51 17 -30 L14.5 -40 L11.5 -37.5 L7.5 -44 L3.5 -38.5 L-.5 -45 L-4.5 -38.5 L-8.5 -44 L-12 -38 L-15 -41Z';
+const SPIKY='M-17 -31 L-24 -40 L-16.5 -43 L-20 -54 L-9 -49.5 L-3 -61 L4 -50.5 L14 -57 L13 -46 L23 -42 L17 -31 L14.5 -40 L11.5 -37.5 L7.5 -44 L3.5 -38.5 L-.5 -45 L-4.5 -38.5 L-8.5 -44 L-12 -38 L-15 -41Z';
+const HAIR={
+ largo:{n:'Largo',back:'<path d="M-18.5 -31 Q-22 -3 -15 3 L15 3 Q22 -3 18.5 -31 Q0 -60 -18.5 -31Z"/>'},
+ ondas:{n:'Ondas largas',back:'<path d="M-18.5 -31 Q-25 -20 -19 -12 Q-25 -3 -18 5 Q-12 9 -8 4 L8 4 Q12 9 18 5 Q25 -3 19 -12 Q25 -20 18.5 -31 Q0 -60 -18.5 -31Z"/>'},
+ coletas:{n:'Coletas',back:'<path d="M-18 -31 Q-20 -12 -13 -9 L13 -9 Q20 -12 18 -31 Q0 -60 -18 -31Z"/><path d="M-15 -44 Q-33 -38 -29 -3 Q-25 0 -23 -9 Q-23 -27 -16 -35Z"/><path d="M15 -44 Q33 -38 29 -3 Q25 0 23 -9 Q23 -27 16 -35Z"/>'},
+ colalta:{n:'Cola alta',back:'<path d="M-19 -31 Q-20 -17 -15 -15 L15 -15 Q20 -17 19 -31 Q0 -60 -19 -31Z"/><path d="M6 -54 Q32 -56 27 -16 Q24 -10 21 -18 Q24 -38 10 -46Z"/>'},
+ bob:{n:'Melena corta',back:'<path d="M-19.5 -31 Q-21 -13 -15.5 -11 L15.5 -11 Q21 -13 19.5 -31 Q0 -60 -19.5 -31Z"/>'},
+ trenza:{n:'Trenza',back:'<path d="M-18 -31 Q-20 -14 -14 -12 L14 -12 Q20 -14 18 -31 Q0 -60 -18 -31Z"/><circle cx="16" cy="-14" r="4.6"/><circle cx="17" cy="-6" r="4.3"/><circle cx="17" cy="2" r="4"/><circle cx="16.5" cy="9" r="3.6"/>'},
+ trenzas:{n:'Dos trenzas',back:'<path d="M-18 -31 Q-20 -14 -14 -12 L14 -12 Q20 -14 18 -31 Q0 -60 -18 -31Z"/>'+[-1,1].map(f=>[[16,-14,4.4],[17,-6,4.1],[17,2,3.8],[16.5,9,3.4]].map(([x,y,r])=>`<circle cx="${x*f}" cy="${y}" r="${r}"/>`).join('')).join('')},
+ 'moño':{n:'Moño',back:'',top:'<circle cx="0" cy="-55" r="7.5"/><path d="M-6 -50 Q0 -47 6 -50" fill="none"/>'},
+ dosmonos:{n:'Dos moñitos',back:'',top:'<circle cx="-14" cy="-50" r="6.5"/><circle cx="14" cy="-50" r="6.5"/>'},
+ rizos:{n:'Rizos',back:'<circle cx="0" cy="-38" r="21"/><circle cx="-17" cy="-25" r="9"/><circle cx="17" cy="-25" r="9"/><circle cx="-17" cy="-14" r="7"/><circle cx="17" cy="-14" r="7"/>'},
+ afro:{n:'Afro',back:'<circle cx="0" cy="-36" r="26"/>'},
+ corto:{n:'Corto',back:''},
+ puntas:{n:'De puntas',back:'',spiky:1},
+ salvaje:{n:'Salvaje',back:'<path d="M-17 -32 L-22 -16 L-15 -21 L-13 -12 L-8 -19 L8 -19 L13 -12 L15 -21 L22 -16 L17 -32Z"/>',spiky:1}
+};
+const HATS={
+ none:{n:'Nada'},
+ pamela:{n:'Sombrero de sol',f:c=>`<ellipse cx="0" cy="-43" rx="28" ry="6.5" fill="${c}"/><path d="M-13.5 -44 Q-12.5 -59 0 -59 Q12.5 -59 13.5 -44Z" fill="${c}"/><path d="M-13.3 -46.5 Q0 -44 13.3 -46.5" stroke="#fff" stroke-width="2.6" fill="none"/>`},
+ boina:{n:'Boina',f:c=>`<ellipse cx="-3" cy="-47" rx="18" ry="6.5" fill="${c}"/><circle cx="-3" cy="-53.5" r="2" fill="${c}"/>`},
+ perlas:{n:'Collar de perlas',f:()=>[[-7,-14.8],[-5.2,-12.6],[-2.7,-11.2],[0,-10.8],[2.7,-11.2],[5.2,-12.6],[7,-14.8]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.35" fill="#fffaf0" stroke-width=".5"/>`).join('')},
+ bolso:{n:'Bolso',f:c=>`<path d="M12.5 3 Q16.5 -5 20.5 3" fill="none" stroke="${shade(c,-.3)}" stroke-width="1.6"/><rect x="10.5" y="2.5" width="12" height="9" rx="2.5" fill="${c}"/><circle cx="16.5" cy="6" r="1" fill="#ffd23f"/>`},
+ gafascor:{n:'Gafas de corazón',f:c=>[-7.4,7.4].map(x=>`<path transform="translate(${x} -27)" d="M0 5 L-5.5 -.5 Q-7 -5 -3 -5.2 Q-.8 -5.2 0 -2.8 Q.8 -5.2 3 -5.2 Q7 -5 5.5 -.5Z" fill="${c}" opacity=".9"/>`).join('')+'<path d="M-2.5 -29 H2.5" stroke-width="1.6"/>'},
+ gafas:{n:'Gafas de sol',f:()=>`<rect x="-14.5" y="-33" width="12.5" height="10" rx="4" fill="#1b1b2f" opacity=".88"/><rect x="2" y="-33" width="12.5" height="10" rx="4" fill="#1b1b2f" opacity=".88"/><path d="M-2 -29 H2" stroke="#1b1b2f" stroke-width="2"/><path d="M-12 -31 l3 0" stroke="#fff" stroke-width="1.5"/><path d="M4.5 -31 l3 0" stroke="#fff" stroke-width="1.5"/>`},
+ tiaracr:{n:'Tiara de cristal',f:c=>`<path d="M-13 -45 L-10 -53 L-5 -47 L0 -56 L5 -47 L10 -53 L13 -45 Q0 -48.5 -13 -45Z" fill="#e8f7ff" stroke-width=".9"/><circle cx="0" cy="-50" r="2.2" fill="${c}" stroke-width=".6"/><circle cx="-8" cy="-48" r="1.3" fill="${c}" stroke-width=".5"/><circle cx="8" cy="-48" r="1.3" fill="${c}" stroke-width=".5"/>`},
+ corona:{n:'Corona',f:c=>`<path d="M-9 -50 L-9 -61 L-4.5 -56 L0 -65 L4.5 -56 L9 -61 L9 -50Z" fill="${c}"/><circle cx="0" cy="-54" r="2" fill="#e63946"/>`},
+ guantes:{n:'Guantes largos',f:c=>`<path d="M-13.4 -6 Q-14.3 -1 -14 2 M13.4 -6 Q14.3 -1 14 2" stroke="${c}" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="-14" cy="3.3" r="2.9" fill="${c}" stroke-width=".8"/><circle cx="14" cy="3.3" r="2.9" fill="${c}" stroke-width=".8"/>`},
+ lazo:{n:'Lazo',f:c=>`<path d="M12 -46 L3 -52 L3 -40Z M12 -46 L21 -52 L21 -40Z" fill="${c}"/><circle cx="12" cy="-46" r="2.8" fill="${shade(c,-.25)}"/>`},
+ flor:{n:'Flor',f:c=>`<g transform="translate(-13 -44)">${[0,72,144,216,288].map(a=>`<circle cx="${(4.2*Math.cos(a*Math.PI/180)).toFixed(2)}" cy="${(4.2*Math.sin(a*Math.PI/180)).toFixed(2)}" r="3.4" fill="${c}"/>`).join('')}<circle r="2.5" fill="#ffd23f"/></g>`},
+ floral:{n:'Corona de flores',f:()=>`${[-15,-9,-3,3,9,15].map((x,i)=>`<circle cx="${x}" cy="${(-44-Math.cos(x/15)*5).toFixed(2)}" r="3.8" fill="${['#ff5fa2','#ffd23f','#ffffff','#b39ddb','#ff9f1c','#ff5fa2'][i]}"/>`).join('')}<circle cx="-6" cy="-48" r="1.6" fill="#38b000" stroke="none"/><circle cx="6" cy="-48" r="1.6" fill="#38b000" stroke="none"/>`},
+ diadema:{n:'Diadema de estrellas',f:c=>`<path d="M-15 -43 Q0 -51 15 -43" stroke="#ffd23f" stroke-width="2.6" fill="none"/>${[-9,0,9].map((x,i)=>`<path transform="translate(${x} ${i===1?-53:-50}) scale(${i===1?1:.75})" d="M0 -5 L1.5 -1.5 L5 -1.5 L2.2 1 L3.2 4.6 L0 2.6 L-3.2 4.6 L-2.2 1 L-5 -1.5 L-1.5 -1.5Z" fill="${c}"/>`).join('')}`},
+ halo:{n:'Aureola',f:()=>`<ellipse cx="0" cy="-62" rx="12" ry="3.5" fill="none" stroke="#ffd23f" stroke-width="3"/>`},
+ alas:{n:'Alas de hada',b:()=>`<path d="M-8 -8 Q-38 -30 -32 0 Q-30 12 -8 2Z M8 -8 Q38 -30 32 0 Q30 12 8 2Z" fill="#d7f0ff" opacity=".9" stroke="#9fd3ff"/><path d="M-8 2 Q-26 8 -22 16 Q-14 16 -8 6Z M8 2 Q26 8 22 16 Q14 16 8 6Z" fill="#ffd6f0" opacity=".9" stroke="#ff9ccf"/>`},
+ capa:{n:'Capa',b:c=>`<path d="M-11 -14 L11 -14 L18 21 Q0 25 -18 21Z" fill="${c}"/><path d="M-11 -14 L11 -14" stroke="#ffd23f" stroke-width="2"/>`},
+ gato:{n:'Orejas de gato',f:(c,ch)=>`<path d="M-16 -42 L-18 -60 L-5 -50Z M16 -42 L18 -60 L5 -50Z" fill="${ch.hc}"/><path d="M-15 -46 L-16 -56 L-9 -50Z M15 -46 L16 -56 L9 -50Z" fill="#ffb3c6" stroke="none"/>`},
+ conejo:{n:'Orejas de conejo',f:()=>`<path d="M-9 -48 Q-16 -76 -6 -74 Q0 -70 -3 -50Z M9 -48 Q16 -76 6 -74 Q0 -70 3 -50Z" fill="#fff"/><path d="M-7.5 -52 Q-11 -70 -6 -69 Q-3 -66 -5 -52Z M7.5 -52 Q11 -70 6 -69 Q3 -66 5 -52Z" fill="#ffb3c6" stroke="none"/>`},
+ oso:{n:'Orejas de oso',f:(c,ch)=>`<circle cx="-14" cy="-49" r="6.5" fill="${ch.hc}"/><circle cx="14" cy="-49" r="6.5" fill="${ch.hc}"/><circle cx="-14" cy="-49" r="3" fill="#f6c6a8" stroke="none"/><circle cx="14" cy="-49" r="3" fill="#f6c6a8" stroke="none"/>`},
+ abeja:{n:'Antenas de abeja',f:()=>`<path d="M-7 -54 Q-10 -64 -14 -67 M7 -54 Q10 -64 14 -67" stroke="#1b1b2f" stroke-width="2" fill="none"/><circle cx="-14" cy="-68" r="3.3" fill="#1b1b2f"/><circle cx="14" cy="-68" r="3.3" fill="#1b1b2f"/>`},
+ auris:{n:'Auriculares',f:c=>`<path d="M-19 -30 Q-20 -57 0 -57 Q20 -57 19 -30" stroke="#1b1b2f" stroke-width="3.5" fill="none"/><rect x="-23" y="-36" width="8" height="13" rx="4" fill="${c}"/><rect x="15" y="-36" width="8" height="13" rx="4" fill="${c}"/>`},
+ gorro:{n:'Gorro de invierno',f:c=>`<path d="M-18.5 -36 Q-18.5 -57 0 -57 Q18.5 -57 18.5 -36Z" fill="${c}"/><rect x="-19.5" y="-40" width="39" height="7" rx="3" fill="#fff"/><circle cy="-59" r="5" fill="#fff"/>`},
+ gorra:{n:'Gorra',f:c=>`<path d="M-17.5 -38 Q-17.5 -56 0 -56 Q17.5 -56 17.5 -38Z" fill="${c}"/><path d="M-4 -39 Q14 -43 27 -37 Q14 -33 -4 -36Z" fill="${shade(c,-.25)}"/><circle cy="-56" r="2.2" fill="${shade(c,-.25)}"/>`},
+ gorronav:{n:'Gorro navideño',f:c=>`<path d="M-17 -41 Q-12 -62 6 -61 Q20 -58 25 -42 Q19 -52 11 -51 L16 -41Z" fill="${c}"/><rect x="-19.5" y="-45" width="38" height="7" rx="3.5" fill="#fff"/><circle cx="25" cy="-40" r="4.5" fill="#fff"/>`},
+ reno:{n:'Cuernos de reno',f:()=>`<path d="M-10 -49 L-14 -64 M-13.5 -58 L-20 -61 M-12 -61 L-8 -67 M10 -49 L14 -64 M13.5 -58 L20 -61 M12 -61 L8 -67" stroke="#8d5a3b" stroke-width="3" stroke-linecap="round" fill="none"/>`},
+ bufanda:{n:'Bufanda',f:c=>`<path d="M-10.5 -15.5 Q0 -10.5 10.5 -15.5 L10.5 -11 Q0 -6 -10.5 -11Z" fill="${c}"/><path d="M4 -10 L7 3 L2 3.5 L.5 -9Z" fill="${c}"/><path d="M2.5 1.5 H7" stroke="#fff" stroke-width="1"/>`}
+};
+const EYESTY={tierno:'Tiernos',chico:'Grandes',cool:'Valientes'};
+const TOPS={tee:'Camiseta',blusa:'Blusa con volantes',sudadera:'Sudadera',chaqueta:'Chaqueta',chaleco:'Chaleco',abrigo:'Abrigo largo',peto:'Peto',vestido:'Vestido',kimono:'Kimono',gala:'Vestido de gala',princesa:'Vestido de princesa',hada:'Vestido de hada',sirena:'Vestido sirena',lentejuelas:'Vestido de lentejuelas'};
+const DRESSES=['vestido','kimono','gala','princesa','hada','sirena','lentejuelas'];
+const BOTS={pantalon:'Pantalón',shorts:'Shorts',falda:'Falda corta',faldalarga:'Falda larga',tutu:'Tutú',acampanado:'Pantalón acampanado',globo:'Falda globo'};
+const SHOETS={no:'Descalza',zapato:'Zapatos',tenis:'Tenis',botas:'Botas',tacones:'Tacones',sandalias:'Sandalias'};
+const PATS={none:'Liso',rayas:'Rayas',lunares:'Lunares',estrellas:'Estrellas',corazones:'Corazones',cuadros:'Cuadros',flores:'Flores',brillos:'Brillos',arcoiris:'Arcoíris'};
+const NAILS=['no','#ff5fa2','#e63946','#ffd23f','#3a86ff','#8e7dff','#38b000','#ffffff','#1b1b2f'],LIPS=['no','#ff7b9c','#e63946','#ff5fa2','#c0392b','#b5651d','#8e44ad'],SHADOWS=['no','#8e7dff','#3a86ff','#ff5fa2','#ffd23f','#38b000','#c68a5e'],BLUSHES=['no','#ff9f1c','#ff5fa2','#e0457b','#ffb3c6'];
+const SKINS=['#ffe6d5','#fde9dc','#fbdcc4','#efbf98','#c99068','#8d5524','#5c3a21'];
+const EYEC=['#8e6cf0','#4fc3f7','#38a838','#e0457b','#d48a1a','#6b3a1e','#3a86ff','#e63946'];
+const HAIRC=['#5a3a22','#2a1a10','#1b1b2f','#f7e07a','#ffa62b','#e63946','#ff9ccf','#b39ddb','#7d6cf0','#3f6fe0','#7be0c3','#e4e9f2'];
+const COL=['#ffffff','#1b1b2f','#c0c7d1','#e0b040','#e63946','#ff5fa2','#ff9ccf','#ff9f1c','#ffd23f','#38b000','#7be0c3','#2ec4b6','#3a86ff','#a8dcff','#8e7dff','#b39ddb','#8d5a3b','#f3e1c7'];
+const HEX=/^#[0-9a-fA-F]{6}$/;
+
+function eye(x,ch,f){const ex=ch.eye;if(ch.eyes==='chico')return `<ellipse cx="${x}" cy="-27.5" rx="5" ry="6" fill="#fff"/><ellipse cx="${x+.3*f}" cy="-27" rx="4.2" ry="5.4" fill="${ex}"/><path d="M${x-4.2} -29 Q${x} -33.5 ${x+4.2} -29 L${x+4.2} -30.5 Q${x} -34.5 ${x-4.2} -30.5Z" fill="${shade(ex,-.45)}"/><ellipse cx="${x+.3*f}" cy="-24" rx="2.8" ry="1.9" fill="${shade(ex,.4)}"/><ellipse cx="${x+.3*f}" cy="-27.3" rx="1.9" ry="2.6" fill="${shade(ex,-.6)}"/><ellipse cx="${x-1.5*f}" cy="-29.6" rx="1.7" ry="2" fill="#fff"/><circle cx="${x+1.6*f}" cy="-24.6" r=".8" fill="#fff"/><path d="M${x-5.2} -31.5 Q${x} -35.8 ${x+5.2} -31.5" stroke="#1b1b2f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x-4} -38.2 Q${x} -39.6 ${x+4} -38.2" stroke="${shade(ch.hc,-.4)}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ if(ch.eyes==='cool')return `<path d="M${x-5.2} -30.5 Q${x} -33 ${x+5.2} -30.5 L${x+5} -24 Q${x} -21.5 ${x-5} -24Z" fill="#fff"/><ellipse cx="${x+.6*f}" cy="-27" rx="3.4" ry="3.9" fill="${ex}"/><ellipse cx="${x+.6*f}" cy="-27" rx="1.6" ry="2.3" fill="${shade(ex,-.6)}"/><circle cx="${x-.6*f}" cy="-28.6" r="1.1" fill="#fff"/><path d="M${x-5.8} -30.2 Q${x} -33.6 ${x+5.8} -30.2" stroke="#1b1b2f" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${x-4.5*f} -35 L${x+5.5*f} -37.8" stroke="${shade(ch.hc,-.4)}" stroke-width="2" stroke-linecap="round"/>`;
+ return `<ellipse cx="${x}" cy="-27.5" rx="5.3" ry="6.6" fill="#fff"/><ellipse cx="${x}" cy="-27" rx="4.6" ry="6" fill="${ex}"/><path d="M${x-4.6} -29 Q${x} -34 ${x+4.6} -29 L${x+4.6} -31 Q${x} -35 ${x-4.6} -31Z" fill="${shade(ex,-.45)}"/><ellipse cx="${x}" cy="-23.6" rx="3.4" ry="2.4" fill="${shade(ex,.45)}"/><ellipse cx="${x}" cy="-27.4" rx="2" ry="2.8" fill="${shade(ex,-.6)}"/><ellipse cx="${x-1.7*f}" cy="-30" rx="1.9" ry="2.2" fill="#fff"/><circle cx="${x+1.8*f}" cy="-24.3" r="1" fill="#fff"/><path d="M${x-5.4} -31.8 Q${x} -37 ${x+5.4} -31.8 M${x+5.4*f} -31.8 l${1.8*f} -1.4" stroke="#1b1b2f" stroke-width="1.7" fill="none" stroke-linecap="round"/>`}
+const SPARK=pts=>pts.map(([x,y],i)=>`<path transform="translate(${x} ${y}) scale(${.6+(i%3)*.2})" d="M0 -2.6 L.7 -.7 L2.6 0 L.7 .7 L0 2.6 L-.7 .7 L-2.6 0 L-.7 -.7Z" fill="#fffbe0" stroke="none"/>`).join('');
+const SP6=[[-9,12],[7,8],[12,16],[-3,17],[2,11],[-13,18]];
+/* ---------- tela dibujada a mano ---------- */
+const FABN=12,FABRE=/^[0-9a-h.]{144}$/,FAB0='.'.repeat(144);
+const fabOk=f=>typeof f==='string'&&FABRE.test(f)&&f!==FAB0;
+let FTOOL='0',FSYM=true;
+function fabUI(){return `<div class="fabw"><h3>✏️ ${tr('Dibuja tu propia tela')}</h3><p class="empty">${tr('Pinta cuadritos: tu dibujo se repite por toda la prenda.')}</p>
+ <div class="fabRow"><svg id="fabPrev" viewBox="-27 -20 54 48" aria-hidden="true"></svg><canvas id="fabCv" width="240" height="240" aria-label="${tr('Lienzo de dibujo')}"></canvas>
+ <div><div class="sw" id="fabPal">${COL.map((c,i)=>`<button style="background:${c}" data-t="${i.toString(36)}" class="${FTOOL===i.toString(36)?'on':''}" aria-label="${tr('Color')}"></button>`).join('')}</div>
+ <div class="opt" id="fabTools"><button data-t="." class="${FTOOL==='.'?'on':''}">🧽 ${tr('Goma')}</button><button data-a="fill">🪣 ${tr('Rellenar')}</button><button data-a="sym" class="${FSYM?'on':''}">🪞 ${tr('Simetría')}</button><button data-a="clear">🗑️ ${tr('Borrar todo')}</button></div></div></div></div>`}
+function fabInit(d,key,baseKey,onChange){
+ const cv=$('fabCv');if(!cv)return;const x=cv.getContext('2d'),S=240/FABN;
+ let f=(fabOk(d[key])?d[key]:FAB0).split('');
+ const draw=()=>{x.fillStyle=d[baseKey];x.fillRect(0,0,240,240);f.forEach((v,i)=>{if(v!=='.'){x.fillStyle=COL[parseInt(v,36)];x.fillRect((i%FABN)*S,Math.floor(i/FABN)*S,S,S)}});x.strokeStyle='rgba(27,27,47,.18)';x.lineWidth=1;for(let k=1;k<FABN;k++){x.beginPath();x.moveTo(k*S+.5,0);x.lineTo(k*S+.5,240);x.moveTo(0,k*S+.5);x.lineTo(240,k*S+.5);x.stroke()}};
+ const commit=()=>{const s=f.join('');d[key]=s===FAB0?'':s;onChange()};
+ const live=()=>{d[key]=f.join('')===FAB0?'':f.join('');onChange()};
+ const paint=e=>{const r=cv.getBoundingClientRect(),cx=Math.floor((e.clientX-r.left)/r.width*FABN),cy=Math.floor((e.clientY-r.top)/r.height*FABN);if(cx<0||cy<0||cx>=FABN||cy>=FABN)return;f[cy*FABN+cx]=FTOOL;if(FSYM)f[cy*FABN+(FABN-1-cx)]=FTOOL;draw();live()};
+ let down=false;cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);paint(e)});cv.addEventListener('pointermove',e=>{if(down)paint(e)});
+ const up=()=>{if(down){down=false;commit()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ $('fabPal').onclick=e=>{const b=e.target.closest('button');if(!b)return;FTOOL=b.dataset.t;$('fabPal').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));$('fabTools').querySelector('[data-t]').classList.remove('on')};
+ $('fabTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){FTOOL='.';b.classList.add('on');$('fabPal').querySelectorAll('button').forEach(z=>z.classList.remove('on'));return}
+  if(b.dataset.a==='sym'){FSYM=!FSYM;b.classList.toggle('on',FSYM);return}
+  if(b.dataset.a==='fill'){f=f.map(()=>FTOOL)}if(b.dataset.a==='clear')f=FAB0.split('');draw();commit()};
+ draw();$('fabPrev').innerHTML=toon(wearLook(meCh(),d),true)}
+function fabDef(id,base,f){let r='';for(let i=0;i<144;i++)if(f[i]!=='.')r+=`<rect x="${(i%12)*.75}" y="${Math.floor(i/12)*.75}" width=".78" height=".78" fill="${COL[parseInt(f[i],36)]}"/>`;return `<pattern id="${id}" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="${base}"/>${r}</pattern>`}
+/* ---------- prenda dibujada a mano ---------- */
+const DW=32,DH=36,DC=1.25,DX0=-20,DY0=-17.5,DRE=/^[0-9a-h.]{1152}$/,DRW0='.'.repeat(1152);
+const drwOk=f=>typeof f==='string'&&DRE.test(f)&&f!==DRW0;
+let DTOOL='5',DSYM=true,DFILL=false;
+function drwSvg(f){let r='';for(let i=0;i<1152;i++)if(f[i]!=='.')r+=`<rect x="${(DX0+(i%DW)*DC).toFixed(2)}" y="${(DY0+Math.floor(i/DW)*DC).toFixed(2)}" width="1.3" height="1.3" fill="${COL[parseInt(f[i],36)]}"/>`;return `<g stroke="none">${r}</g>`}
+const DTPL={
+ camiseta:['👕 Camiseta',(x,y)=>(Math.abs(x)<=11.5&&y>=-15.5&&y<=9)||(Math.abs(x)<=15.5&&y>=-14.5&&y<=-7.5)],
+ vestido:['👗 Vestido',(x,y)=>(Math.abs(x)<=11.5&&y>=-15.5&&y<=3)||(Math.abs(x)<=15&&y>=-14.5&&y<=-9)||(y>3&&y<=16.5&&Math.abs(x)<=11.5+(y-3)*.45)],
+ largo:['👑 Vestido largo',(x,y)=>(Math.abs(x)<=11.5&&y>=-15.5&&y<=3)||(y>3&&y<=23&&Math.abs(x)<=11.5+(y-3)*.42)],
+ falda:['🩰 Falda',(x,y)=>y>=3.5&&y<=12.5&&Math.abs(x)<=11.5+(y-3.5)*.4],
+ pantalon:['👖 Pantalón',(x,y)=>(y>=3.5&&y<=8&&Math.abs(x)<=11.5)||(y>8&&y<=18&&Math.abs(x)>=1.2&&Math.abs(x)<=7.8)],
+ abrigo:['🧥 Abrigo',(x,y)=>(Math.abs(x)<=12.5&&y>=-16&&y<=15.5)||(Math.abs(x)<=16.5&&y>=-14.5&&y<=3)],
+ capa:['🦸 Capa',(x,y)=>y>=-16&&y<=21&&Math.abs(x)<=10+(y+16)*.28&&!(Math.abs(x)<=9&&y>-14)]};
+function drwTpl(k,col){const fn=DTPL[k][1],m=[];for(let i=0;i<1152;i++){const x=DX0+(i%DW+.5)*DC,y=DY0+(Math.floor(i/DW)+.5)*DC;m.push(fn(x,y))}
+ return m.map((v,i)=>{if(!v)return '.';const cx=i%DW,cy=Math.floor(i/DW),e=(cx===0||!m[i-1])||(cx===DW-1||!m[i+1])||(cy===0||!m[i-DW])||(cy===DH-1||!m[i+DW]);return e?'1':col}).join('')}
+function drwUI(){return `<p class="empty">${tr('Dibuja tu prenda encima de tu personaje, cuadrito a cuadrito. ¡Lo que pintes es tu ropa!')}</p>
+ <h3>${tr('1. Elige un modelo para empezar')}</h3><div class="opt" id="drwTpl">${Object.entries(DTPL).map(([k,v])=>`<button data-k="${k}">${tr(v[0])}</button>`).join('')}</div><h3>${tr('2. Píntalo y decóralo como quieras')}</h3>
+ <div class="fabRow"><canvas id="drwCv" width="256" height="288" aria-label="${tr('Lienzo de dibujo')}"></canvas>
+ <div><div class="sw" id="drwPal">${COL.map((c,i)=>`<button style="background:${c}" data-t="${i.toString(36)}" class="${DTOOL===i.toString(36)?'on':''}" aria-label="${tr('Color')}"></button>`).join('')}</div>
+ <div class="opt" id="drwTools"><button data-a="pen" class="${DFILL||DTOOL==='.'?'':'on'}">✏️ ${tr('Pincel')}</button><button data-a="fill" class="${DFILL?'on':''}">🪣 ${tr('Rellenar')}</button><button data-a="erase" class="${DTOOL==='.'&&!DFILL?'on':''}">🧽 ${tr('Goma')}</button><button data-a="sym" class="${DSYM?'on':''}">🪞 ${tr('Simetría')}</button><button data-a="clear">🗑️ ${tr('Borrar todo')}</button></div>
+ <p class="empty">${tr('Consejo: dibuja el borde y luego usa Rellenar para colorear por dentro.')}</p></div></div>`}
+function drwInit(d,onChange){
+ const cv=$('drwCv');if(!cv)return;const x=cv.getContext('2d'),S=8;
+ let f=(drwOk(d.drw)?d.drw:DRW0).split(''),bg=null;
+ const c0=Object.assign(meCh(),{top:'tee',shirt:G.ch.skin,sleeve:'corta',pat:'none',fab:'',fab2:'',bot:'none',shoet:'no',hat:'none',hat2:'none',drw:''});
+ const img=new Image();img.onload=()=>{bg=img;draw()};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${DX0} ${DY0} ${DW*DC} ${DH*DC}" width="256" height="288">${toon(c0,false)}</svg>`);
+ const draw=()=>{x.fillStyle='#fff';x.fillRect(0,0,256,288);if(bg){x.globalAlpha=.8;x.drawImage(bg,0,0,256,288);x.globalAlpha=1}
+  f.forEach((v,i)=>{if(v!=='.'){x.fillStyle=COL[parseInt(v,36)];x.fillRect((i%DW)*S,Math.floor(i/DW)*S,S,S)}});
+  x.strokeStyle='rgba(27,27,47,.12)';x.lineWidth=1;x.beginPath();for(let k=1;k<DW;k++){x.moveTo(k*S+.5,0);x.lineTo(k*S+.5,288)}for(let k=1;k<DH;k++){x.moveTo(0,k*S+.5);x.lineTo(256,k*S+.5)}x.stroke();
+  if(DSYM){x.strokeStyle='rgba(255,95,162,.6)';x.setLineDash([4,4]);x.beginPath();x.moveTo(128,0);x.lineTo(128,288);x.stroke();x.setLineDash([])}};
+ const live=()=>{const s=f.join('');d.drw=s===DRW0?'':s;onChange()};
+ const flood=(i0,t)=>{const from=f[i0];if(from===t)return;const st=[i0];while(st.length){const i=st.pop();if(f[i]!==from)continue;f[i]=t;const cx=i%DW,cy=Math.floor(i/DW);if(cx>0)st.push(i-1);if(cx<DW-1)st.push(i+1);if(cy>0)st.push(i-DW);if(cy<DH-1)st.push(i+DW)}};
+ const cell=e=>{const r=cv.getBoundingClientRect(),cx=Math.floor((e.clientX-r.left)/r.width*DW),cy=Math.floor((e.clientY-r.top)/r.height*DH);return cx<0||cy<0||cx>=DW||cy>=DH?null:[cx,cy]};
+ let last=null;const put=(cx,cy)=>{f[cy*DW+cx]=DTOOL;if(DSYM)f[cy*DW+DW-1-cx]=DTOOL};
+ const paint=e=>{const p=cell(e);if(!p)return;let [cx,cy]=p;
+  if(DFILL){flood(cy*DW+cx,DTOOL);if(DSYM)flood(cy*DW+DW-1-cx,DTOOL);draw();return}
+  if(last){let [x0,y0]=last;while(x0!==cx||y0!==cy){if(Math.abs(cx-x0)>=Math.abs(cy-y0))x0+=Math.sign(cx-x0);else y0+=Math.sign(cy-y0);put(x0,y0)}}else put(cx,cy);last=[cx,cy];draw()};
+ let down=false;cv.addEventListener('pointerdown',e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);paint(e);if(DFILL){down=false;live()}});cv.addEventListener('pointermove',e=>{if(down)paint(e)});
+ const up=()=>{if(down){down=false;live()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ const tb=()=>$('drwTools').querySelectorAll('button').forEach(z=>{const a=z.dataset.a;z.classList.toggle('on',a==='sym'?DSYM:a==='fill'?DFILL:a==='erase'?DTOOL==='.'&&!DFILL:a==='pen'?!DFILL&&DTOOL!=='.':false)});
+ $('drwTpl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=DTOOL==='.'||DTOOL==='1'?'5':DTOOL;f=drwTpl(b.dataset.k,c).split('');DFILL=false;if(DTOOL==='.')DTOOL='5';tb();draw();live()};
+ $('drwPal').onclick=e=>{const b=e.target.closest('button');if(!b)return;DTOOL=b.dataset.t;$('drwPal').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z===b));tb()};
+ $('drwTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='pen'){DFILL=false;if(DTOOL==='.')DTOOL='5'}if(a==='fill'){DFILL=true;if(DTOOL==='.')DTOOL='5'}if(a==='erase'){DFILL=false;DTOOL='.'}if(a==='sym')DSYM=!DSYM;
+  if(a==='clear'){f=DRW0.split('');live()}
+  $('drwPal').querySelectorAll('button').forEach(z=>z.classList.toggle('on',z.dataset.t===DTOOL));tb();draw()};
+ draw()}
+let gid=0;
+function toon(ch,anim=true){
+ const M=ch.mani,s=ch.skin,sh=shade(s,-.12),H=HAIR[ch.hair]||HAIR.corto,hat=HATS[ch.hat]||HATS.none,hat2=HATS[ch.hat2]||HATS.none,hc=ch.hc,a=ch.acc,hA=ch.hatc||a,hB=ch.hat2c||a,u='g'+(++gid)+'_';
+ const pat=ch.pat==='cuadros'?`<path d="M-11 -9 H11 M-11.5 -2 H11.5 M-11.5 5 H11.5 M-5 -15.5 V8.5 M2 -15.5 V9.5" stroke="#1b1b2f" stroke-width="1.3" opacity=".35" fill="none"/><path d="M-11 -5.5 H11 M-11.5 1.5 H11.5 M-1.5 -16 V9.5 M5.5 -15 V9" stroke="#fff" stroke-width="1" opacity=".45" fill="none"/>`
+  :ch.pat==='flores'?[[-5,-7],[5,-3],[-3,4]].map(([x,y])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(q=>`<circle cx="${(1.9*Math.cos(q*Math.PI/180)).toFixed(1)}" cy="${(1.9*Math.sin(q*Math.PI/180)).toFixed(1)}" r="1.4" fill="#ff9ccf"/>`).join('')}<circle r="1.1" fill="#ffd23f"/></g>`).join('')
+  :ch.pat==='brillos'?`<g fill="#fff">${[[-6,-8],[4,-6],[-2,0],[6,3],[-6,5]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -2.6 L.7 -.7 L2.6 0 L.7 .7 L0 2.6 L-.7 .7 L-2.6 0 L-.7 -.7Z"/>`).join('')}</g>`
+  :ch.pat==='arcoiris'?`<g opacity=".8">${['#e63946','#ff9f1c','#ffd23f','#38b000','#3a86ff','#8e7dff'].map((c,i)=>`<rect x="-11.3" y="${-12+i*3.4}" width="22.6" height="3.4" fill="${c}"/>`).join('')}</g>`
+  :ch.pat==='estrellas'?`<g fill="#ffd23f" stroke="#1b1b2f" stroke-width=".5">${[[-5,-6],[5,-3],[-3,4]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -3.5 L1 -1 L3.5 -1 L1.5 .7 L2.2 3.3 L0 1.8 L-2.2 3.3 L-1.5 .7 L-3.5 -1 L-1 -1Z"/>`).join('')}</g>`
+  :ch.pat==='corazones'?`<g fill="#ff5fa2" stroke="#fff" stroke-width=".5">${[[-5,-6],[5,-2],[-2,4]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 2.5 L-3 -.5 Q-3.5 -3 -1.2 -3 Q0 -3 0 -1.6 Q0 -3 1.2 -3 Q3.5 -3 3 -.5Z"/>`).join('')}</g>`
+  :ch.pat==='rayas'?`<path d="M-11 -7 H11 V-3 H-11Z M-11.5 1 H11.5 V5 H-11.5Z" fill="#1b1b2f" opacity=".85"/>`
+  :ch.pat==='lunares'?`<g fill="#fff" opacity=".85"><circle cx="-5" cy="-6" r="1.6"/><circle cx="4" cy="-8" r="1.6"/><circle cx="6" cy="2" r="1.6"/><circle cx="-6" cy="3" r="1.6"/><circle cx="0" cy="-1" r="1.6"/></g>`:'';
+ const top=ch.top||'tee',bot=DRESSES.includes(top)?'none':(ch.bot||'pantalon'),P=ch.pants,SH=ch.shirt,sd=shade(SH,-.25);
+ const FT=fabOk(ch.fab)?`url(#${u}ft)`:null,FB=fabOk(ch.fab2)?`url(#${u}fb)`:null;
+ const skinLegs=`<rect x="-6.5" y="6" width="4.5" height="12" rx="2.2" fill="${s}"/><rect x="2" y="6" width="4.5" height="12" rx="2.2" fill="${s}"/>`;
+ const legs=bot==='acampanado'?`<path d="M-7 6 H-1.5 L-1 18 H-9Z" fill="${FB||P}"/><path d="M1.5 6 H7 L9 18 H1Z" fill="${FB||P}"/>`:bot==='pantalon'||top==='peto'?`<rect x="-7" y="6" width="5.5" height="12" rx="2.5" fill="${FB||P}"/><rect x="1.5" y="6" width="5.5" height="12" rx="2.5" fill="${FB||P}"/>`:bot==='shorts'?skinLegs+`<rect x="-7.5" y="5" width="6.5" height="7" rx="2" fill="${FB||P}"/><rect x="1" y="5" width="6.5" height="7" rx="2" fill="${FB||P}"/>`:skinLegs;
+ const slv=ch.sleeve||(['tee','vestido','peto','gala','princesa','chaleco','hada','sirena','lentejuelas'].includes(top)?'corta':'larga');
+ let over='',defs=(FT?fabDef(u+'ft',SH,ch.fab):'')+(FB?fabDef(u+'fb',P,ch.fab2):'');
+ const G=c=>{if(FT&&c===SH)return FT;if(FB&&c===P)return FB;const id=u+c.replace('#','');if(!defs.includes(id))defs+=`<linearGradient id="${id}" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="${shade(c,.35)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.15)}"/></linearGradient>`;return `url(#${id})`};
+ const puff=()=>slv==='corta'?`<circle cx="-11.3" cy="-11.5" r="4.6" fill="${G(SH)}" stroke="#1b1b2f" stroke-width=".9"/><circle cx="11.3" cy="-11.5" r="4.6" fill="${G(SH)}" stroke="#1b1b2f" stroke-width=".9"/><path d="M-13.5 -12.5 Q-11.3 -10 -9 -12.5 M13.5 -12.5 Q11.3 -10 9 -12.5" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/>`:'';
+ if(top==='sudadera')over=`<path d="M-7 1 H7 L6 7.5 H-6Z" fill="${sd}" stroke="#1b1b2f" stroke-width=".8"/><path d="M-9.5 -14.5 Q0 -9 9.5 -14.5" stroke="${sd}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M-2.5 -12 V-5 M2.5 -12 V-5" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/>`;
+ if(top==='chaqueta')over=`<path d="M-4 -15.5 L4 -15.5 L3.5 9.6 L-3.5 9.6Z" fill="#ffffff" stroke="#1b1b2f" stroke-width=".8"/><path d="M-4 -15.5 L-1 -9 L-4 -6 M4 -15.5 L1 -9 L4 -6" stroke="${sd}" stroke-width="1.6" fill="none"/>`;
+ if(top==='peto')over=`<path d="M-7 -4 H7 V8.8 Q0 10 -7 8.8Z" fill="${FB||P}" stroke="#1b1b2f" stroke-width=".8"/><path d="M-7 -4 L-8.5 -14.5 M7 -4 L8.5 -14.5" stroke="${P}" stroke-width="2.4"/><circle cx="-5" cy="-2" r="1.1" fill="#ffd23f"/><circle cx="5" cy="-2" r="1.1" fill="#ffd23f"/>`;
+ if(top==='vestido')over=`<path d="M-11.5 3 H11.5 L16.5 15 Q0 18.5 -16.5 15Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-5 5 L-8 16 M0 5 V17 M5 5 L8 16" stroke="${sd}" stroke-width=".7" opacity=".6"/>${[...Array(11)].map((_,i)=>`<circle cx="${(-15.5+i*3.1).toFixed(1)}" cy="16.4" r="1.35" fill="#fff" stroke-width=".4"/>`).join('')}<rect x="-11.8" y="1.6" width="23.6" height="3.2" rx="1.4" fill="${a}" stroke-width=".7"/><path d="M7 3.2 L3.5 .6 L3.5 5.8Z M7 3.2 L10.5 .6 L10.5 5.8Z" fill="${a}" stroke-width=".7"/><circle cx="7" cy="3.2" r="1.2" fill="${shade(a,-.3)}" stroke="none"/>`;
+ if(top==='kimono')over=`<path d="M-11.5 3 H11.5 L12.5 16 Q0 17.5 -12.5 16Z" fill="${FT||SH}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-6 -15 L4 0 M6 -15 L-1 -5" stroke="#fff" stroke-width="1.6" fill="none"/><rect x="-11.8" y="-2.5" width="23.6" height="5" fill="${a}" stroke="#1b1b2f" stroke-width=".8"/>`;
+ if(top==='gala')over=`<path d="M-11.5 3 H11.5 Q14 12 20 21.5 Q0 25 -20 21.5 Q-14 12 -11.5 3Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-6 4 Q-10 14 -16 21.8 Q-6 23.5 0 23.5 Q-3 12 -6 4Z" fill="#fff" opacity=".22" stroke="none"/><path d="M-11 -4 Q-5.5 -9 0 -4.5 Q5.5 -9 11 -4" stroke="#fff" stroke-width="1" fill="none" opacity=".7"/>${[-9,-6,-3,0,3,6,9].map(x=>`<circle cx="${x}" cy="3" r="1.1" fill="#fff3b0" stroke-width=".4"/>`).join('')}${SPARK(SP6)}<path d="M-19.5 21 Q-16 24.5 -12.5 22.5 Q-9 25.5 -5 23.3 Q-1.5 26 2 23.4 Q6 25.6 9.5 23 Q13 25 16.5 22.4 Q19 23.5 19.8 21" stroke="#fff" stroke-width="1.3" fill="none" opacity=".85"/>${puff()}`;
+ if(top==='princesa')over=`<path d="M-11.5 3 H11.5 Q23 12 17.5 19 Q0 23 -17.5 19 Q-23 12 -11.5 3Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-14.5 9 Q-11 12.5 -7 10 Q-3.5 13.5 0 10.5 Q3.5 13.5 7 10 Q11 12.5 14.5 9" stroke="${shade(SH,-.2)}" stroke-width="1.1" fill="none"/><path d="M-18 16 Q-13.5 20 -9 17 Q-4.5 21 0 17.5 Q4.5 21 9 17 Q13.5 20 18 16" stroke="#fff" stroke-width="1.7" fill="none"/>${[...Array(13)].map((_,i)=>`<circle cx="${(-16+i*2.667).toFixed(1)}" cy="19.6" r="1.35" fill="#fff" stroke-width=".4"/>`).join('')}<path d="M-11.8 1.6 H11.8 V4.6 H-11.8Z" fill="${a}" stroke-width=".7"/><path d="M0 3 L-6 -.5 L-6 6.5Z M0 3 L6 -.5 L6 6.5Z" fill="${a}" stroke="#1b1b2f" stroke-width=".7"/><path d="M0 3 L-3 11 M0 3 L3 11" stroke="${a}" stroke-width="1.4"/><circle cx="0" cy="3" r="1.5" fill="#ffd23f" stroke-width=".5"/>${SPARK(SP6)}${puff()}`;
+ if(top==='blusa')over=`<path d="M-8.5 -14 Q-6.5 -9.5 -3.5 -13 Q0 -8.5 3.5 -13 Q6.5 -9.5 8.5 -14" fill="#fff" stroke="#1b1b2f" stroke-width=".8"/><path d="M-11.8 5.5 Q-8.5 10 -5.5 7 Q-2.5 10.5 .5 7 Q3.5 10.5 6.5 7 Q9.5 10 11.8 5.5 L11.6 8 Q0 10.5 -11.6 8Z" fill="#fff" stroke="#1b1b2f" stroke-width=".8"/>${puff()}`;
+ if(top==='abrigo')over=`<path d="M-11 -14 L11 -14 Q13 0 13.5 15 Q0 17 -13.5 15 Q-13 0 -11 -14Z" fill="${FT||SH}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M0 -13 V15.5 M-4 -14 L0 -7 L4 -14" stroke="${sd}" stroke-width="1.4" fill="none"/>${[-6,0,6].map(y=>`<circle cx="2.6" cy="${y}" r="1.1" fill="${sd}"/>`).join('')}<path d="M-11 -14 Q-12.5 -16.5 -9 -17 Q-6 -19 -3 -16.5 Q0 -18.5 3 -16.5 Q6 -19 9 -17 Q12.5 -16.5 11 -14 Q0 -11.5 -11 -14Z" fill="#fffaf0" stroke="#1b1b2f" stroke-width=".8"/>`;
+ if(top==='chaleco')over=`<path d="M-10.5 -13.5 L-3 -13.5 L-1 8.8 L-11.5 8Z M10.5 -13.5 L3 -13.5 L1 8.8 L11.5 8Z" fill="${a}" stroke="#1b1b2f" stroke-width=".8"/>`;
+ if(top==='hada')over=`<path d="M-11.5 3 H11.5 L13 6 L19 16 L12 13.5 L10 19 L5 14.5 L0 20 L-5 14.5 L-10 19 L-12 13.5 L-19 16 L-13 6Z" fill="${shade(SH,.45)}" stroke="#1b1b2f" stroke-width=".9" opacity=".9"/><path d="M-11.5 3 H11.5 L16 12 L9 10.5 L6 15 L0 11.5 L-6 15 L-9 10.5 L-16 12Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width=".9"/><path d="M-11.8 1.8 Q0 5.5 11.8 1.8" stroke="#38b000" stroke-width="1.8" fill="none"/>${[-8,-2,4,9].map(x=>`<circle cx="${x}" cy="${3.4+Math.abs(x)*.05}" r="1.2" fill="#ff9ccf" stroke-width=".4"/>`).join('')}${SPARK(SP6)}`;
+ if(top==='sirena')over=`<path d="M-11.5 3 H11.5 Q11 11 8 14 Q14 18 18 22 Q0 25 -18 22 Q-14 18 -8 14 Q-11 11 -11.5 3Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width="1.1"/><g fill="none" stroke="#fff" stroke-width=".6" opacity=".55">${[5,8,11].map(y=>[-8,-4,0,4,8].map(x=>`<path d="M${x-2} ${y} Q${x} ${y+2.4} ${x+2} ${y}"/>`).join('')).join('')}</g><path d="M-8 14 Q0 16.5 8 14" stroke="#fff3b0" stroke-width="1.4" fill="none"/><path d="M-17 21.5 Q-12 18.5 -9 22.8 M17 21.5 Q12 18.5 9 22.8 M-4 23.6 Q0 19.5 4 23.6" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/>${SPARK(SP6)}`;
+ if(top==='lentejuelas')over=`<path d="M-11.5 3 H11.5 L14 13 Q0 15.5 -14 13Z" fill="${G(SH)}" stroke="#1b1b2f" stroke-width="1.1"/><g stroke="none">${[...Array(26)].map((_,i)=>{const y=-13+((i*7)%27),x=-10+((i*9)%21);return `<circle cx="${x}" cy="${y}" r=".9" fill="${i%3?'#fff':'#fff3b0'}" opacity=".85"/>`}).join('')}</g>${[...Array(9)].map((_,i)=>`<circle cx="${(-13+i*3.25).toFixed(1)}" cy="13.8" r="1.35" fill="#fff3b0" stroke-width=".4"/>`).join('')}`;
+ if(bot==='globo')over+=`<path d="M-11.5 4 H11.5 Q18 8.5 12.5 12.5 Q0 15.5 -12.5 12.5 Q-18 8.5 -11.5 4Z" fill="${FB||P}" stroke="#1b1b2f" stroke-width="1.1"/>`;
+ if(bot==='falda')over+=`<path d="M-11.5 4 H11.5 L14.5 10.8 Q0 13.2 -14.5 10.8Z" fill="${G(P)}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-6 4.5 L-7.5 11.8 M-1.5 4.5 L-2 12.3 M3 4.5 L3.8 12.3 M7.5 4.5 L9 11.8" stroke="${shade(P,-.3)}" stroke-width=".7" opacity=".7"/>${[...Array(10)].map((_,i)=>`<circle cx="${(-13.5+i*3.0).toFixed(1)}" cy="12.2" r="1.35" fill="#fff" stroke-width=".4"/>`).join('')}`;
+ if(bot==='faldalarga')over+=`<path d="M-11.5 4 H11.5 L15.5 17.5 Q0 20.5 -15.5 17.5Z" fill="${G(P)}" stroke="#1b1b2f" stroke-width="1.1"/><path d="M-6 4.5 L-8.5 18.6 M-1.5 4.5 L-2 19.4 M3 4.5 L4 19.3 M7.5 4.5 L10 18.5" stroke="${shade(P,-.3)}" stroke-width=".7" opacity=".6"/>${[...Array(12)].map((_,i)=>`<circle cx="${(-14.5+i*2.636).toFixed(1)}" cy="18.6" r="1.35" fill="#fff" stroke-width=".4"/>`).join('')}<path d="M-10 6 L-13 3.4 L-13 8.6Z M-10 6 L-7 3.4 L-7 8.6Z" fill="${a}" stroke-width=".6"/>`;
+ if(bot==='tutu')over+=`<path d="M-12 4 Q-21 9 -16.5 13 Q-12 15.5 -8 13 Q-4 16 0 13.5 Q4 16 8 13 Q12 15.5 16.5 13 Q21 9 12 4Z" fill="${shade(P,.35)}" stroke="#1b1b2f" stroke-width="1" opacity=".95"/><path d="M-12 4 Q-18 8 -14.5 11 Q-10.5 13 -7 11 Q-3.5 13.5 0 11.5 Q3.5 13.5 7 11 Q10.5 13 14.5 11 Q18 8 12 4Z" fill="${G(P)}" stroke="#1b1b2f" stroke-width=".9"/>${[[-11,9],[-5,11],[2,10],[8,11.5],[12,8.5],[-14,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".8" fill="#fff" stroke="none"/>`).join('')}`;
+ const arms=slv==='corta'?`<path d="M-10 -12 Q-15 -5 -14 2" stroke="${s}" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M10 -12 Q15 -5 14 2" stroke="${s}" stroke-width="4.6" stroke-linecap="round" fill="none"/><path d="M-10 -12.5 Q-12.5 -9.5 -13.4 -6.5" stroke="${SH}" stroke-width="6.4" stroke-linecap="round" fill="none"/><path d="M10 -12.5 Q12.5 -9.5 13.4 -6.5" stroke="${SH}" stroke-width="6.4" stroke-linecap="round" fill="none"/>`:`<path d="M-10 -12 Q-15 -5 -14 2" stroke="${SH}" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M10 -12 Q15 -5 14 2" stroke="${SH}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`;
+ const tie=top==='sudadera'||top==='kimono'||(ch.bow||'no')==='no'?'':`<path d="M0 -12 L-5 -15.5 L-5 -8.5Z M0 -12 L5 -15.5 L5 -8.5Z" fill="${a}" stroke="#1b1b2f" stroke-width=".8"/><circle cx="0" cy="-12" r="1.5" fill="${shade(a,-.3)}"/>`;
+ const torsoF=['vestido','gala','princesa','hada','sirena','lentejuelas','blusa','abrigo'].includes(top)?G(SH):(FT||SH);
+ const shoes=(()=>{const Z=ch.shoe,t=ch.shoet||'zapato';
+  if(t==='no')return `<ellipse cx="-4.4" cy="18.6" rx="3.3" ry="2.1" fill="${s}"/><ellipse cx="4.4" cy="18.6" rx="3.3" ry="2.1" fill="${s}"/>`;
+  if(t==='botas')return `<rect x="-8" y="11.5" width="6.5" height="8.5" rx="2" fill="${Z}"/><rect x="1.5" y="11.5" width="6.5" height="8.5" rx="2" fill="${Z}"/><ellipse cx="-4.6" cy="19.5" rx="4.8" ry="2.8" fill="${Z}"/><ellipse cx="4.6" cy="19.5" rx="4.8" ry="2.8" fill="${Z}"/>`;
+  if(t==='tacones')return `<path d="M-7.5 20 V23 M7.5 20 V23" stroke="${Z}" stroke-width="1.8"/><ellipse cx="-4.4" cy="19" rx="4" ry="2.4" fill="${Z}"/><ellipse cx="4.4" cy="19" rx="4" ry="2.4" fill="${Z}"/>`;
+  if(t==='sandalias')return `<ellipse cx="-4.6" cy="19" rx="4.4" ry="2.7" fill="${s}"/><ellipse cx="4.6" cy="19" rx="4.4" ry="2.7" fill="${s}"/><path d="M-8.5 18.3 H-1 M1 18.3 H8.5" stroke="${Z}" stroke-width="1.7"/>`;
+  return `<ellipse cx="-4.6" cy="19" rx="4.6" ry="3" fill="${Z}"/><ellipse cx="4.6" cy="19" rx="4.6" ry="3" fill="${Z}"/>`+(t==='tenis'?`<path d="M-8.6 20.3 H-.8 M.8 20.3 H8.6" stroke="#fff" stroke-width="1.3"/><path d="M-6 17.8 L-3.5 17.8 M3.5 17.8 L6 17.8" stroke="#fff" stroke-width=".9"/>`:'')})();
+ const face=M?`<ellipse cx="-6" cy="-38" rx="5" ry="3" fill="#fff" opacity=".5"/>`:`${ch.shadow&&ch.shadow!=='no'?`<path d="M-12.5 -31 Q-7.2 -38.5 -1.9 -31 Q-7.2 -35 -12.5 -31Z M12.5 -31 Q7.2 -38.5 1.9 -31 Q7.2 -35 12.5 -31Z" fill="${ch.shadow}" opacity=".7"/>`:''}${eye(-7.2,ch,-1)}${eye(7.2,ch,1)}
+${(()=>{const bl=ch.blush&&ch.blush!=='no'?ch.blush:'#ff7b9c',op=ch.blush&&ch.blush!=='no'?.8:.55;return `<ellipse cx="-12" cy="-20.5" rx="3.5" ry="1.9" fill="${bl}" opacity="${op}"/><ellipse cx="12" cy="-20.5" rx="3.5" ry="1.9" fill="${bl}" opacity="${op}"/>`})()}
+${ch.lips&&ch.lips!=='no'?`<path d="M-3 -19.4 Q-1.5 -20.8 0 -19.8 Q1.5 -20.8 3 -19.4 Q1.5 -17 0 -17.2 Q-1.5 -17 -3 -19.4Z" fill="${ch.lips}" stroke="#8a3b4b" stroke-width=".6"/>`:`<path d="M-2.4 -19.6 Q-1.2 -18.2 0 -19.4 Q1.2 -18.2 2.4 -19.6" stroke="#8a3b4b" stroke-width="1.1" fill="none" stroke-linecap="round"/>`}
+<g fill="${hc}" stroke="#1b1b2f" stroke-width="1.1" stroke-linejoin="round"><path d="${H.spiky?SPIKY:BANGS}"/>${H.top||''}<path d="M1 -51.5 Q7 -60 2 -63 Q5 -57 -1 -52Z"/></g>
+<path d="M-9 -48 Q0 -51 9 -48" stroke="${shade(hc,.55)}" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".9"/>`;
+ return `${defs?`<defs>${defs}</defs>`:''}<ellipse cy="22" rx="14" ry="4" fill="rgba(0,0,0,.3)"/><g${anim?' class="bob"':''}><g stroke="#1b1b2f" stroke-width="1.1" stroke-linejoin="round">
+${hat.b?hat.b(hA,ch):''}${hat2.b?hat2.b(hB,ch):''}${M?'':`<g fill="${hc}">${H.back}</g>`}
+${M?`<rect x="-1.4" y="5" width="2.8" height="15" fill="#8d6e4a"/><ellipse cx="0" cy="20.5" rx="8" ry="2.4" fill="#8d6e4a"/>`:''}${M&&legs===skinLegs?'':legs}
+${M?'':shoes}
+${arms}
+<circle cx="-14" cy="3.3" r="2.8" fill="${s}"/><circle cx="14" cy="3.3" r="2.8" fill="${s}"/>${ch.nail&&ch.nail!=='no'?`<circle cx="-14.6" cy="5" r="1.3" fill="${ch.nail}" stroke-width=".5"/><circle cx="-12.6" cy="5.4" r="1.1" fill="${ch.nail}" stroke-width=".5"/><circle cx="14.6" cy="5" r="1.3" fill="${ch.nail}" stroke-width=".5"/><circle cx="12.6" cy="5.4" r="1.1" fill="${ch.nail}" stroke-width=".5"/>`:''}
+<path d="M-10 -14 Q0 -17 10 -14 Q12.5 -3 11.5 8 Q0 10.5 -11.5 8 Q-12.5 -3 -10 -14Z" fill="${torsoF}"/></g>${pat}${over}
+<path d="M4 -15 Q10 -15 10 -14 Q12.5 -3 11.5 8 Q8 9 4 9.5Z" fill="rgba(0,0,0,.1)"/>
+${tie}${drwOk(ch.drw)?drwSvg(ch.drw):''}
+<g stroke="#1b1b2f" stroke-width="1.1"><ellipse cx="0" cy="-30" rx="17.5" ry="16" fill="${s}"/></g>
+<path d="M10 -43 Q17.5 -38 17.5 -30 Q17 -19 8 -14.6 Q15 -24 10 -43Z" fill="${sh}" opacity=".5"/>
+${face}
+<g stroke="#1b1b2f" stroke-width="1.1" stroke-linejoin="round">${hat.f?hat.f(hA,ch):''}${hat2.f?hat2.f(hB,ch):''}</g></g>`}
+const VB='-40 -78 80 104';
+const svg=(ch,anim=false)=>`<svg viewBox="${VB}">${toon(ch,anim)}</svg>`;
+
+/* ---------- etiquetas para los temas ---------- */
+const TAGS={
+ tee:['deporte','playa','fiesta'],sudadera:['deporte','invierno','animal'],chaqueta:['rock','formal'],vestido:['fiesta','playa','navidad','animal'],peto:['animal','fiesta'],kimono:['fantasia','fiesta'],gala:['elegante','noche'],princesa:['fantasia','elegante'],blusa:['formal','fiesta','playa'],abrigo:['invierno','formal','navidad'],chaleco:['formal','rock','espacio'],hada:['fantasia'],sirena:['elegante','noche','fantasia'],lentejuelas:['fiesta','noche','espacio','rock'],
+ pantalon:['formal','deporte','invierno','espacio'],shorts:['playa','deporte'],falda:['fiesta','navidad','animal'],faldalarga:['elegante','formal'],tutu:['fantasia','fiesta','animal'],acampanado:['rock','fiesta'],globo:['fiesta','animal'],
+ zapato:['formal'],tenis:['deporte','fiesta','animal'],botas:['invierno','rock','navidad','espacio'],tacones:['elegante','noche','fiesta'],sandalias:['playa','fantasia'],no:[],
+ boina:['formal','rock'],pamela:['playa'],perlas:['elegante','formal'],bolso:['formal','fiesta','elegante'],gafascor:['fiesta','playa'],tiaracr:['elegante','fantasia','noche'],guantes:['elegante','noche','invierno'],lazo:['fiesta','navidad','animal'],flor:['playa','fantasia'],gato:['animal','fiesta'],conejo:['animal','fantasia'],oso:['animal','invierno'],abeja:['animal'],corona:['fantasia','elegante'],auris:['deporte','espacio','rock'],gorro:['invierno','navidad'],gorra:['deporte','playa'],gafas:['rock','playa','espacio'],diadema:['espacio','fiesta','fantasia'],floral:['fantasia','playa'],alas:['fantasia'],capa:['espacio','fantasia'],halo:['fantasia','espacio','elegante'],gorronav:['navidad','invierno'],reno:['navidad','animal'],bufanda:['invierno','navidad'],none:[]
+};
+const THEMES=[
+ {n:'Día de playa',tags:['playa'],bad:['invierno','elegante','navidad'],cols:['#ffd23f','#2ec4b6','#ff9f1c','#ff5fa2','#ffffff','#a8dcff'],hint:'Sol, arena y colores alegres'},
+ {n:'Gala de noche',tags:['elegante','noche'],bad:['deporte','playa'],cols:['#1b1b2f','#e0b040','#e63946','#c0c7d1','#8e7dff'],hint:'Brillo y mucha elegancia'},
+ {n:'Invierno en la nieve',tags:['invierno'],bad:['playa'],cols:['#ffffff','#a8dcff','#3a86ff','#c0c7d1','#e63946'],hint:'Abrigada y calentita'},
+ {n:'Navidad mágica',tags:['navidad','invierno'],bad:['playa'],cols:['#e63946','#38b000','#ffffff','#e0b040'],hint:'Rojo, verde, dorado y gorros navideños'},
+ {n:'Estrella del rock',tags:['rock'],bad:['fantasia','formal'],cols:['#1b1b2f','#e63946','#c0c7d1','#8e7dff'],hint:'Negro, gafas y mucha actitud'},
+ {n:'Cuento de hadas',tags:['fantasia'],bad:['deporte','rock'],cols:['#ff9ccf','#b39ddb','#e0b040','#7be0c3','#a8dcff'],hint:'Alas de hada, coronas, tutús y magia'},
+ {n:'Día de deporte',tags:['deporte'],bad:['elegante','noche'],cols:['#3a86ff','#38b000','#ffffff','#ff9f1c'],hint:'Cómoda y lista para correr'},
+ {n:'Fiesta de cumpleaños',tags:['fiesta'],bad:['formal','invierno'],cols:['#ff5fa2','#ffd23f','#2ec4b6','#b39ddb','#ff9f1c'],hint:'Divertida y llena de color'},
+ {n:'Primer día en la oficina',tags:['formal'],bad:['playa','fiesta','fantasia'],cols:['#1b1b2f','#ffffff','#3a86ff','#8d5a3b','#f3e1c7'],hint:'Seria, ordenada y profesional'},
+ {n:'Viaje al espacio',tags:['espacio'],bad:['playa','formal'],cols:['#c0c7d1','#8e7dff','#3a86ff','#1b1b2f'],hint:'Futurista y brillante'},
+ {n:'Animalitos tiernos',tags:['animal'],bad:['formal','elegante'],cols:['#ff9ccf','#8d5a3b','#ffffff','#b39ddb','#ffd23f'],hint:'Orejitas, colores suaves y mucha ternura'}
+];
+
+/* ---------- 24 looks en los maniquís ---------- */
+const lk=(n,o)=>Object.assign({n,drw:'',fab:'',fab2:'',bot:'none',pants:'#1b1b2f',shoet:'zapato',shoe:'#1b1b2f',hat:'none',hatc:'#ff5fa2',hat2:'none',hat2c:'#ff5fa2',acc:'#ff5fa2',pat:'none',sleeve:''},o);
+const LOOKS=[
+ lk('Navidad roja',{top:'vestido',shirt:'#e63946',acc:'#ffffff',shoet:'botas',shoe:'#1b1b2f',hat:'gorronav',hatc:'#e63946',hat2:'bufanda',hat2c:'#38b000'}),
+ lk('Reno dulce',{top:'sudadera',shirt:'#8d5a3b',bot:'falda',pants:'#e63946',shoet:'botas',shoe:'#8d5a3b',hat:'reno',hat2:'bufanda',hat2c:'#e63946'}),
+ lk('Copo de nieve',{top:'abrigo',shirt:'#ffffff',bot:'pantalon',pants:'#a8dcff',shoet:'botas',shoe:'#ffffff',hat:'gorro',hatc:'#a8dcff',hat2:'guantes',hat2c:'#ffffff'}),
+ lk('Hada de nieve',{top:'hada',shirt:'#a8dcff',shoet:'botas',shoe:'#ffffff',hat:'alas',hat2:'tiaracr',hat2c:'#a8dcff'}),
+ lk('Duende',{top:'chaleco',shirt:'#ffffff',acc:'#38b000',bot:'tutu',pants:'#38b000',shoet:'botas',shoe:'#e63946',hat:'gorronav',hatc:'#38b000',hat2:'lazo',hat2c:'#e63946'}),
+ lk('Invierno elegante',{top:'abrigo',shirt:'#e63946',bot:'pantalon',pants:'#1b1b2f',shoet:'botas',shoe:'#1b1b2f',hat:'boina',hatc:'#1b1b2f',hat2:'guantes',hat2c:'#e63946'}),
+ lk('Gala de estrellas',{top:'gala',shirt:'#1b1b2f',shoet:'tacones',shoe:'#e0b040',hat:'tiaracr',hatc:'#e0b040',hat2:'guantes',hat2c:'#1b1b2f'}),
+ lk('Princesa rosa',{top:'princesa',shirt:'#ff9ccf',acc:'#ffd23f',shoet:'tacones',shoe:'#ff5fa2',hat:'corona',hatc:'#ffd23f'}),
+ lk('Ángel dorado',{top:'gala',shirt:'#ffffff',shoet:'tacones',shoe:'#e0b040',hat:'alas',hat2:'halo'}),
+ lk('Sirena brillante',{top:'sirena',shirt:'#2ec4b6',shoet:'tacones',shoe:'#a8dcff',hat:'tiaracr',hatc:'#2ec4b6',hat2:'perlas'}),
+ lk('Hada del bosque',{top:'hada',shirt:'#7be0c3',shoet:'sandalias',shoe:'#38b000',hat:'alas',hat2:'floral'}),
+ lk('Galaxia',{top:'lentejuelas',shirt:'#8e7dff',shoet:'botas',shoe:'#c0c7d1',hat:'diadema',hatc:'#ffd23f',hat2:'halo'}),
+ lk('Heroína espacial',{top:'chaleco',shirt:'#c0c7d1',acc:'#3a86ff',bot:'pantalon',pants:'#3a86ff',shoet:'botas',shoe:'#c0c7d1',hat:'capa',hatc:'#8e7dff',hat2:'auris',hat2c:'#c0c7d1'}),
+ lk('Estrella del rock',{top:'chaqueta',shirt:'#1b1b2f',bot:'acampanado',pants:'#1b1b2f',shoet:'botas',shoe:'#e63946',hat:'gafas',hat2:'auris',hat2c:'#e63946'}),
+ lk('Disco',{top:'blusa',shirt:'#ff9f1c',sleeve:'larga',bot:'acampanado',pants:'#e0b040',shoet:'tacones',shoe:'#e0b040',hat:'gafas'}),
+ lk('Playa tropical',{top:'blusa',shirt:'#ffd23f',bot:'shorts',pants:'#2ec4b6',shoet:'sandalias',shoe:'#ff9f1c',hat:'pamela',hatc:'#f3e1c7',hat2:'gafascor',hat2c:'#ff5fa2'}),
+ lk('Kimono floral',{top:'kimono',shirt:'#ff9ccf',acc:'#e63946',shoet:'sandalias',shoe:'#e63946',hat:'flor',hatc:'#ffffff'}),
+ lk('Deportista',{top:'tee',shirt:'#3a86ff',pat:'rayas',bot:'shorts',pants:'#ffffff',shoet:'tenis',shoe:'#ffffff',hat:'gorra',hatc:'#3a86ff'}),
+ lk('Cumpleaños',{top:'tee',shirt:'#ff9ccf',pat:'lunares',bot:'tutu',pants:'#ffd23f',shoet:'tenis',shoe:'#ff5fa2',hat:'lazo',hatc:'#ff5fa2',hat2:'gafascor',hat2c:'#ffd23f'}),
+ lk('Oficina chic',{top:'blusa',shirt:'#ffffff',sleeve:'larga',bot:'faldalarga',pants:'#1b1b2f',shoet:'zapato',shoe:'#1b1b2f',hat:'perlas',hat2:'bolso',hat2c:'#8d5a3b'}),
+ lk('Paseo por París',{top:'blusa',shirt:'#ffffff',pat:'rayas',bot:'falda',pants:'#e63946',shoet:'zapato',shoe:'#1b1b2f',hat:'boina',hatc:'#e63946'}),
+ lk('Gatita kawaii',{top:'sudadera',shirt:'#b39ddb',bot:'globo',pants:'#ff9ccf',shoet:'tenis',shoe:'#b39ddb',hat:'gato',hat2:'lazo',hat2c:'#ff9ccf'}),
+ lk('Conejita',{top:'vestido',shirt:'#ffffff',acc:'#ff9ccf',shoet:'zapato',shoe:'#ff9ccf',hat:'conejo',hat2:'bolso',hat2c:'#ff9ccf'}),
+ lk('Abeja dulce',{top:'tee',shirt:'#ffd23f',pat:'rayas',bot:'falda',pants:'#1b1b2f',shoet:'tenis',shoe:'#ffd23f',hat:'abeja',hat2:'alas'})
+];
+const RIVALS=['Luna','Mía','Kiara','Nora','Lía','Abril','Zoe','Gala','Noa','Vera'];
+const VOTERS=['Sofi','Mila','Dani','Alba'];
+
+/* ---------- estado ---------- */
+const BASE={drw:'',fab:'',fab2:'',sex:'nina',top:'tee',shirt:'#ffffff',sleeve:'',pat:'none',bot:'shorts',pants:'#3a86ff',shoet:'no',shoe:'#ffffff',hat:'none',hatc:'#ff5fa2',hat2:'none',hat2c:'#ff5fa2',acc:'#ff5fa2',bow:'no'};
+const G={name:'',mode:'comp',phase:'start',theme:0,left:120,scale:1,
+ ch:Object.assign({skin:SKINS[0],hair:'largo',hc:'#5a3a22',eye:'#8e6cf0',eyes:'tierno',lips:'no',blush:'no',nail:'no',shadow:'no'},BASE),
+ me:{x:540,y:660},sel:-1,focus:null};
+let best=0;try{best=+localStorage.getItem('edlm-best-2d')||0}catch(e){}
+const meCh=()=>Object.assign({},G.ch);
+
+/* ---------- menú ---------- */
+function swatches(el,list,cur,on,label){el.innerHTML=list.map(c=>`<button style="background:${c==='no'?'#fff':c}" data-c="${c}" class="${c===cur?'on':''}" aria-label="${label(c)}">${c==='no'?'✕':''}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;on(b.dataset.c)}}
+function opts(el,obj,cur,on){el.innerHTML=Object.entries(obj).map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;on(b.dataset.k)}}
+function hairThumbs(el){el.innerHTML=Object.entries(HAIR).map(([k,h])=>`<button data-k="${k}" class="${k===G.ch.hair?'on':''}"><svg viewBox="-34 -74 68 80">${toon(Object.assign(meCh(),{hair:k}),false)}</svg>${h.n}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;G.ch.hair=b.dataset.k;refresh()}}
+function drawMenu(){
+ $('menuPrev').innerHTML=toon(meCh(),true);
+ swatches($('skinSw'),SKINS,G.ch.skin,c=>{G.ch.skin=c;refresh()},()=>'Tono de piel');
+ opts($('eyeSt'),EYESTY,G.ch.eyes,k=>{G.ch.eyes=k;refresh()});
+ swatches($('eyeSw'),EYEC,G.ch.eye,c=>{G.ch.eye=c;refresh()},()=>'Color de ojos');
+ hairThumbs($('hairTh0'));
+ swatches($('hairSw0'),HAIRC,G.ch.hc,c=>{G.ch.hc=c;refresh()},()=>'Color de pelo');
+ $('recTxt').textContent=best?T('Tu mejor nota: {0} de 5 estrellas.',best):'';
+}
+function refresh(){
+ if(G.phase==='start')drawMenu();
+ if(G.phase==='dress'){drawMirror();drawLook();if(!$('mHair').hidden)drawHair();if(!$('mMake').hidden)drawMake();if(!$('mDes').hidden)drawDesign()}
+ sendPresence();
+}
+$('nm').addEventListener('input',e=>{G.name=e.target.value.trim().slice(0,14);sendPresence()});
+$('recP').textContent='★ Navidad en la boutique';
+
+/* ---------- pantallas ---------- */
+function screen(id){for(const s of['sStart','sDress','sShow','sRes'])$(s).hidden=s!==id;window.scrollTo(0,0)}
+function phase(p){G.phase=p;screen({start:'sStart',spin:'sStart',dress:'sDress',show:'sShow',results:'sRes'}[p]);sendPresence()}
+
+/* ---------- ruleta de tema ---------- */
+async function spinTheme(){
+ phase('spin');$('mSpin').hidden=false;$('spinHint').textContent='';
+ let i=Math.floor(Math.random()*THEMES.length);const steps=14+Math.floor(Math.random()*THEMES.length);
+ for(let k=0;k<steps;k++){i=(i+1)%THEMES.length;$('spinName').textContent=THEMES[i].n;beep(500+k*30,.04);await sleep(60+k*k*1.4)}
+ G.theme=i;$('spinHint').textContent=THEMES[i].hint;tune([659,784,988]);await sleep(1500);$('mSpin').hidden=true;startDress();
+}
+function needName(){if(!G.name){G.name='Estrella';$('nm').value=G.name}}
+$('goComp').onclick=()=>{needName();G.mode='comp';Object.assign(G.ch,BASE);spinTheme()};
+$('goFree').onclick=()=>{needName();G.mode='libre';startDress()};
+
+/* ---------- boutique en 3D (mismo mapa que el modo 2D) ---------- */
+const MW=1080,MH=680;
+const STANDS=LOOKS.map((l,i)=>{const r=Math.floor(i/8),c=i%8;return{x:90+c*112+(r%2?24:0),y:322+r*150}});
+const SC=45,WX=x=>(x-540)/SC,WZ=y=>(y-430)/SC;
+let T3=null;const KEYS={};
+function svgTex(ch,cb){const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=320;c.height=416;c.getContext('2d').drawImage(img,0,0,320,416);const t=new THREE.CanvasTexture(c);t.anisotropy=4;cb(t)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VB}" width="320" height="416">${toon(ch,false)}</svg>`)}
+function setSprite(sp,ch){const key=JSON.stringify(ch);if(sp.userData.k===key)return;sp.userData.k=key;svgTex(ch,t=>{if(sp.userData.k!==key){t.dispose();return}const old=sp.material.map;sp.material.map=t;sp.material.needsUpdate=true;if(old)old.dispose()})}
+function charSprite(ch,h){const sp=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,alphaTest:.08}));sp.center.set(.5,.04);sp.scale.set(h*80/104,h,1);sp.userData.h=h;setSprite(sp,ch);return sp}
+function textTex(txt,o={}){const w=o.w||512,h=o.h||96,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=o.bg||'#1b1b2f';x.strokeStyle='#1b1b2f';x.lineWidth=8;const r=o.r??h/2;x.beginPath();x.roundRect?x.roundRect(4,4,w-8,h-8,r):x.rect(4,4,w-8,h-8);x.fill();if(o.stroke)x.stroke();x.fillStyle=o.fg||'#fff';x.font=o.font||'800 50px "Baloo 2",system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';if(o.shadow){x.fillStyle='#1b1b2f';x.fillText(txt,w/2,h/2+5);x.fillStyle=o.fg||'#fff'}x.fillText(txt,w/2,h/2+2);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+function label(txt,o,sw){const t=textTex(txt,o);const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));sp.scale.set(sw,sw*(o.h||96)/(o.w||512),1);return sp}
+function canvasTex(w,h,draw,rx=1,ry=1){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=4;return t}
+const MAT=(c,o={})=>new THREE.MeshLambertMaterial(Object.assign({color:c},o));
+function addMesh(g,geo,mat,p=[0,0,0],r=[0,0,0]){const m=new THREE.Mesh(geo,mat);m.position.set(...p);m.rotation.set(...r);g.add(m);return m}
+function buildMap(){
+ const box=$('v3');const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));box.prepend(R.domElement);
+ const S=new THREE.Scene();S.background=new THREE.Color('#f6d2e4');
+ const cam=new THREE.PerspectiveCamera(50,1,.1,100);
+ S.add(new THREE.AmbientLight('#ffffff',.78));const dl=new THREE.DirectionalLight('#ffffff',.45);dl.position.set(4,10,6);S.add(dl);
+ const W=WX(MW)-WX(0)+1,ZB=WZ(170),ZF=WZ(MH)+3.5,D=ZF-ZB;
+ // suelo de cuadros rosa y blanco
+ const floorT=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#fff4fa';x.fillRect(0,0,w,h);x.fillStyle='#ffe2f0';x.fillRect(0,0,64,64);x.fillRect(64,64,64,64)},W/2.5,D/2.5);
+ const floor=addMesh(S,new THREE.PlaneGeometry(W,D),MAT('#ffffff',{map:floorT}),[0,0,ZB+D/2],[-Math.PI/2,0,0]);
+ // paredes con rayas
+ const stripe=(rx)=>canvasTex(120,8,(x,w,h)=>{x.fillStyle='#ff9cc8';x.fillRect(0,0,60,h);x.fillStyle='#ffb3d4';x.fillRect(60,0,60,h)},rx,1);
+ addMesh(S,new THREE.PlaneGeometry(W,6.2),MAT('#ffffff',{map:stripe(W*SC/120)}),[0,3.1,ZB]);
+ for(const sx of[-1,1])addMesh(S,new THREE.PlaneGeometry(D,6.2),MAT('#ffffff',{map:stripe(D*SC/120)}),[sx*W/2,3.1,ZB+D/2],[0,-sx*Math.PI/2,0]);
+ addMesh(S,new THREE.BoxGeometry(W,.3,.12),MAT('#c8487e'),[0,.15,ZB+.06]);
+ for(const sx of[-1,1])addMesh(S,new THREE.BoxGeometry(.12,.3,D),MAT('#c8487e'),[sx*(W/2-.06),.15,ZB+D/2]);
+ // ventanas con nieve
+ const winT=canvasTex(240,200,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2c3f63');g.addColorStop(1,'#6b86b8');x.fillStyle='#fff';x.beginPath();x.moveTo(0,h);x.lineTo(0,w/2);x.arc(w/2,w/2,w/2,Math.PI,0);x.lineTo(w,h);x.fill();x.fillStyle=g;x.beginPath();x.moveTo(12,h-12);x.lineTo(12,w/2);x.arc(w/2,w/2,w/2-12,Math.PI,0);x.lineTo(w-12,h-12);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(w/2,h-12,w/2-12,24,0,Math.PI,0);x.fill();for(let k=0;k<26;k++){x.beginPath();x.arc(20+(k*37)%200,30+(k*53)%130,3,0,7);x.fill()}});
+ for(const X of[210,390,810])addMesh(S,new THREE.PlaneGeometry(2.6,2.17),new THREE.MeshBasicMaterial({map:winT,transparent:true}),[WX(X),2.6,ZB+.02]);
+ // cartel
+ const sign=addMesh(S,new THREE.PlaneGeometry(4.6,.9),new THREE.MeshBasicMaterial({map:textTex('Boutique Estrella',{w:640,h:124,bg:'#ff5fa2',stroke:1,shadow:1,r:30,font:'800 64px "Baloo 2",system-ui,sans-serif'}),transparent:true}),[1.2,2.9,ZB+.03]);
+ // guirnalda con luces
+ const pts=[];for(let i=0;i<=40;i++){const x=-W/2+W*i/40;pts.push(new THREE.Vector3(x,5.6-Math.abs(Math.sin(i*Math.PI/4))*.45,ZB+.12))}
+ addMesh(S,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,.09,6),MAT('#2f9e44'));
+ const bulbs=[],BC=['#e63946','#ffd23f','#38b000','#3a86ff','#ff5fa2'];
+ for(let i=0;i<40;i++){const p=pts[i];const b=addMesh(S,new THREE.SphereGeometry(.11,10,8),new THREE.MeshBasicMaterial({color:BC[i%5]}),[p.x+.2,p.y-.16,p.z+.05]);b.userData.c=new THREE.Color(BC[i%5]);bulbs.push(b)}
+ // coronas
+ const wreath=(x,y)=>{const g=new THREE.Group();g.position.set(x,y,ZB+.1);S.add(g);addMesh(g,new THREE.TorusGeometry(.5,.17,10,24),MAT('#2f9e44'));for(let k=0;k<6;k++)addMesh(g,new THREE.SphereGeometry(.08,8,6),MAT('#e63946'),[.5*Math.cos(k*1.05),.5*Math.sin(k*1.05),.16]);addMesh(g,new THREE.ConeGeometry(.16,.3,4),MAT('#e63946'),[0,-.55,.1],[0,0,Math.PI])};
+ wreath(WX(75),3.4);wreath(WX(1005),3.4);wreath(1.2,4.3);
+ // árbol de Navidad
+ const tree=new THREE.Group();tree.position.set(WX(1015),0,WZ(300));S.add(tree);
+ addMesh(tree,new THREE.CylinderGeometry(.22,.26,.6,10),MAT('#8d5a3b'),[0,.3,0]);
+ [[1.35,1.5,1.2],[1.05,1.3,2.0],[.72,1.1,2.7]].forEach(([r,h,y])=>addMesh(tree,new THREE.ConeGeometry(r,h,14),MAT('#2f9e44'),[0,y,0]));
+ const OC=['#e63946','#3a86ff','#ffd23f','#ff5fa2'];for(let k=0;k<16;k++){const y=.9+(k%4)*.55+Math.floor(k/4)*.1,a=k*2.4,r=1.25-(y-.8)*.38;addMesh(tree,new THREE.SphereGeometry(.1,10,8),MAT(OC[k%4]),[Math.cos(a)*r,y,Math.sin(a)*r])}
+ const stS=new THREE.Shape();for(let k=0;k<10;k++){const r=k%2?.14:.32,a=Math.PI/2+k*Math.PI/5;k?stS.lineTo(Math.cos(a)*r,Math.sin(a)*r):stS.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+ const star=addMesh(tree,new THREE.ExtrudeGeometry(stS,{depth:.08,bevelEnabled:false}),new THREE.MeshBasicMaterial({color:'#ffd23f'}),[0,3.35,-.04]);
+ // regalos
+ const gift=(X,Y,w,h,c,r)=>{const g=new THREE.Group();g.position.set(WX(X),0,WZ(Y));g.rotation.y=(X%7)*.2;S.add(g);addMesh(g,new THREE.BoxGeometry(w,h,w),MAT(c),[0,h/2,0]);addMesh(g,new THREE.BoxGeometry(w+.02,h+.02,.14),MAT(r),[0,h/2,0]);addMesh(g,new THREE.BoxGeometry(.14,h+.02,w+.02),MAT(r),[0,h/2,0]);addMesh(g,new THREE.TorusGeometry(.12,.05,6,12),MAT(r),[-.1,h+.08,0],[0,0,.6]);addMesh(g,new THREE.TorusGeometry(.12,.05,6,12),MAT(r),[.1,h+.08,0],[0,0,-.6])};
+ gift(965,500,.8,.7,'#e63946','#ffd23f');gift(1030,520,.95,.75,'#3a86ff','#ffffff');gift(990,600,1,.85,'#ffd23f','#e63946');gift(1052,640,.65,.6,'#38b000','#ff5fa2');
+ // muñeco de nieve
+ const sm=new THREE.Group();sm.position.set(WX(38),0,WZ(610));S.add(sm);
+ addMesh(sm,new THREE.SphereGeometry(.55,16,12),MAT('#ffffff'),[0,.5,0]);addMesh(sm,new THREE.SphereGeometry(.38,16,12),MAT('#ffffff'),[0,1.25,0]);
+ addMesh(sm,new THREE.ConeGeometry(.06,.3,8),MAT('#ff9f1c'),[0,1.25,.48],[Math.PI/2,0,0]);for(const e of[-.12,.12])addMesh(sm,new THREE.SphereGeometry(.04,6,6),MAT('#1b1b2f'),[e,1.36,.34]);
+ addMesh(sm,new THREE.TorusGeometry(.3,.07,6,16),MAT('#e63946'),[0,.98,0],[Math.PI/2,0,0]);addMesh(sm,new THREE.CylinderGeometry(.28,.28,.05,16),MAT('#1b1b2f'),[0,1.58,0]);addMesh(sm,new THREE.CylinderGeometry(.18,.18,.36,16),MAT('#1b1b2f'),[0,1.78,0]);
+ // maniquís (los mismos 24 looks)
+ const pick3=[];
+ LOOKS.forEach((l,i)=>{const g=new THREE.Group();g.position.set(WX(STANDS[i].x),0,WZ(STANDS[i].y)-.4);S.add(g);
+  const ped=addMesh(g,new THREE.CylinderGeometry(.55,.6,.16,24),MAT('#ffffff'),[0,.08,0]);addMesh(g,new THREE.TorusGeometry(.56,.04,6,24),MAT('#ff5fa2'),[0,.16,0],[Math.PI/2,0,0]);
+  const sp=charSprite(mani(l),2.3);sp.position.y=.14;g.add(sp);
+  const lb=label(tr(l.n),{w:420,h:90,bg:'rgba(255,255,255,.95)',fg:'#1b1b2f',stroke:1,font:'800 44px "Baloo 2",system-ui,sans-serif'},1.25);lb.position.y=2.55;g.add(lb);
+  const ring=addMesh(g,new THREE.TorusGeometry(.75,.06,8,32),new THREE.MeshBasicMaterial({color:'#ffd23f'}),[0,.05,0],[Math.PI/2,0,0]);ring.visible=false;
+  for(const o of[ped,sp])o.userData.stand=i;pick3.push(ped,sp);g.userData={ring,i}});
+ // nieve
+ const N=360,pos=new Float32Array(N*3);for(let k=0;k<N;k++){pos[k*3]=(Math.random()-.5)*W;pos[k*3+1]=Math.random()*6;pos[k*3+2]=ZB+Math.random()*D}
+ const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ const snow=new THREE.Points(sg,new THREE.PointsMaterial({color:'#ffffff',size:3,sizeAttenuation:false,transparent:true,opacity:.9}));S.add(snow);
+ // jugadora
+ const me=charSprite(meCh(),1.75);S.add(me);const meL=label(G.name||tr('Tú'),{w:360,h:84,bg:'#ff5fa2',font:'800 46px "Baloo 2",system-ui,sans-serif'},.95);S.add(meL);
+ T3={R,S,cam,floor,bulbs,star,snow,me,meL,meName:G.name,pick3,peers:new Map(),t:0,cx:0,cz:5,tgt:null,ray:new THREE.Raycaster(),stands:S.children.filter(o=>o.userData&&o.userData.ring)};
+ const cv=R.domElement;let down=null;
+ cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY}});
+ cv.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>10)return;down=null;const r=cv.getBoundingClientRect();
+  const v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);T3.ray.setFromCamera(v,cam);
+  const hs=T3.ray.intersectObjects(T3.pick3);if(hs.length){const i=hs[0].object.userData.stand;goStand(i);return}
+  const hf=T3.ray.intersectObject(floor);if(hf.length){const p=hf[0].point;T3.tgt={x:p.x*SC+540,y:p.z*SC+430}}});
+ requestAnimationFrame(loop3);
+}
+function mani(l){return Object.assign({},BASE,l,{mani:true,skin:'#f1e4d6',hc:'#d9c3ad',eye:'#888888'})}
+function goStand(i){T3.tgt={x:STANDS[i].x,y:STANDS[i].y+20,stand:i}}
+function fitMap(){if(!T3)return;const w=$('v3').clientWidth,h=Math.round(Math.max(360,Math.min(600,w*.7)));T3.R.setSize(w,h);T3.cam.aspect=w/h;T3.cam.updateProjectionMatrix()}
+addEventListener('resize',()=>{if(G.phase==='dress')fitMap()});
+const AZ={z:'w',q:'a'};
+addEventListener('keydown',e=>{if(G.phase!=='dress'||e.target.closest('input,select'))return;const k0=e.key.toLowerCase(),k=AZ[k0]||k0;if(['arrowup','arrowdown','arrowleft','arrowright','w','a','s','d'].includes(k)){KEYS[k]=1;T3&&(T3.tgt=null);e.preventDefault()}if(k==='e'&&T3&&T3.near>=0)selectLook(T3.near)});
+addEventListener('keyup',e=>{const k0=e.key.toLowerCase();KEYS[AZ[k0]||k0]=0});
+document.querySelectorAll('#pad [data-d]').forEach(b=>{const d=b.dataset.d;const on=e=>{e.preventDefault();KEYS[d]=1;T3&&(T3.tgt=null)},off=()=>{KEYS[d]=0};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointerleave',off);b.addEventListener('pointercancel',off)});
+$('nearB').onclick=()=>{if(T3&&T3.near>=0)selectLook(T3.near)};
+let lastSend=0;
+function loop3(now){
+ requestAnimationFrame(loop3);
+ if(G.phase!=='dress'||!T3)return;
+ const dt=Math.min(.05,(now-(T3.last||now))/1000);T3.last=now;T3.t+=dt;
+ let vx=(KEYS.d||KEYS.arrowright?1:0)-(KEYS.a||KEYS.arrowleft?1:0),vy=(KEYS.s||KEYS.arrowdown?1:0)-(KEYS.w||KEYS.arrowup?1:0);
+ if(!vx&&!vy&&T3.tgt){const dx=T3.tgt.x-G.me.x,dy=T3.tgt.y-G.me.y,d=Math.hypot(dx,dy);if(d<6){if(T3.tgt.stand!=null)selectLook(T3.tgt.stand);T3.tgt=null}else{vx=dx/d;vy=dy/d}}
+ const mv=vx||vy;if(mv){const l=Math.hypot(vx,vy);G.me.x=Math.max(30,Math.min(MW-30,G.me.x+vx/l*260*dt));G.me.y=Math.max(215,Math.min(MH+120,G.me.y+vy/l*260*dt));if(vx)T3.face=vx<0?-1:1}
+ // ¿cerca de un maniquí?
+ let near=-1,nd=1e9;STANDS.forEach((s,i)=>{const d=Math.hypot(s.x-G.me.x,s.y+20-G.me.y);if(d<nd){nd=d;near=i}});if(nd>75)near=-1;
+ if(near!==T3.near){T3.near=near;$('nearB').hidden=near<0;if(near>=0)$('nearB').textContent=T('Ver el look «{0}» (E)',tr(LOOKS[near].n))}
+ T3.stands.forEach(g=>{g.userData.ring.visible=g.userData.i===G.sel||g.userData.i===near});
+ // personaje
+ if(G.name!==T3.meName){T3.meName=G.name;T3.meL.material.map.dispose();T3.meL.material.map=textTex(G.name||tr('Tú'),{w:360,h:84,bg:'#ff5fa2',font:'800 46px "Baloo 2",system-ui,sans-serif'})}
+ const x=WX(G.me.x),z=WZ(G.me.y),hop=mv?Math.abs(Math.sin(T3.t*11))*.14:0;
+ T3.me.position.set(x,hop,z);T3.me.scale.x=Math.abs(T3.me.scale.x)*(T3.face||1);T3.meL.position.set(x,2.05+hop,z);
+ // otras jugadoras
+ for(const[k,p]of PEERS){let e=T3.peers.get(k);if(!e){e={sp:charSprite(p.ch,1.75),x:WX(p.x),z:WZ(p.y)};e.lb=label(p.nm,{w:360,h:84,font:'800 46px "Baloo 2",system-ui,sans-serif'},.95);T3.S.add(e.sp,e.lb);T3.peers.set(k,e)}
+  setSprite(e.sp,p.ch);const tx=WX(p.x),tz=WZ(p.y),m=Math.hypot(tx-e.x,tz-e.z)>.02;e.x+=(tx-e.x)*Math.min(1,dt*6);e.z+=(tz-e.z)*Math.min(1,dt*6);const hp=m?Math.abs(Math.sin(T3.t*11))*.14:0;
+  e.sp.position.set(e.x,hp,e.z);e.lb.position.set(e.x,2.05+hp,e.z);e.sp.visible=e.lb.visible=p.inMap}
+ for(const[k,e]of T3.peers)if(!PEERS.has(k)){T3.S.remove(e.sp,e.lb);T3.peers.delete(k)}
+ // cámara que sigue
+ T3.cx+=(x-T3.cx)*Math.min(1,dt*4);T3.cz+=(z-T3.cz)*Math.min(1,dt*4);
+ T3.cam.position.set(T3.cx*.85,8.2,T3.cz+7.4);T3.cam.lookAt(T3.cx*.85,.9,T3.cz-1.4);
+ // luces, estrella y nieve
+ T3.bulbs.forEach((b,i)=>{const on=Math.sin(T3.t*4+i*1.7)>-.2;b.material.color.copy(b.userData.c).multiplyScalar(on?1:.45)});
+ T3.star.rotation.y=Math.sin(T3.t)*.5;
+ const P=T3.snow.geometry.attributes.position;for(let k=0;k<P.count;k++){let y=P.getY(k)-dt*.8;if(y<0)y=6;P.setY(k,y);P.setX(k,P.getX(k)+Math.sin(T3.t+k)*dt*.12)}P.needsUpdate=true;
+ if(mv&&now-lastSend>150){lastSend=now;sendPresence()}
+ T3.R.render(T3.S,T3.cam);
+}
+function walkTo(){}
+function drawWalkers(){if(T3)setSprite(T3.me,meCh())}
+
+/* ---------- probarse ropa ---------- */
+function pieces(l){const p=[{k:'top',n:TOPS[l.top],c:l.shirt}];if(!DRESSES.includes(l.top))p.push({k:'bot',n:BOTS[l.bot],c:l.pants});p.push({k:'shoe',n:SHOETS[l.shoet],c:l.shoe});if(l.hat!=='none')p.push({k:'hat',n:HATS[l.hat].n,c:l.hatc});if(l.hat2!=='none')p.push({k:'hat2',n:HATS[l.hat2].n,c:l.hat2c});return p}
+function wearing(l,k){const c=G.ch;
+ if(k==='top')return c.top===l.top&&c.shirt===l.shirt&&c.pat===l.pat;
+ if(k==='bot')return!DRESSES.includes(c.top)&&c.bot===l.bot&&c.pants===l.pants;
+ if(k==='shoe')return c.shoet===l.shoet&&c.shoe===l.shoe;
+ const id=k==='hat'?l.hat:l.hat2;return c.hat===id||c.hat2===id}
+function putOn(l,k){const c=G.ch;
+ if(k==='top'){const wasDress=DRESSES.includes(c.top);Object.assign(c,{top:l.top,shirt:l.shirt,pat:l.pat,sleeve:l.sleeve,acc:l.acc,fab:''});if(wasDress&&!DRESSES.includes(l.top))Object.assign(c,{bot:BASE.bot,pants:BASE.pants});G.focus='shirt'}
+ if(k==='bot'){if(DRESSES.includes(c.top))Object.assign(c,{top:'tee',shirt:'#ffffff',pat:'none',sleeve:''});Object.assign(c,{bot:l.bot,pants:l.pants,fab2:''});G.focus='pants'}
+ if(k==='shoe'){Object.assign(c,{shoet:l.shoet,shoe:l.shoe});G.focus='shoe'}
+ if(k==='hat'||k==='hat2'){const id=k==='hat'?l.hat:l.hat2,col=k==='hat'?l.hatc:l.hat2c;
+  if(c.hat===id){c.hatc=col;G.focus='hatc'}else if(c.hat2===id){c.hat2c=col;G.focus='hat2c'}
+  else if(c.hat==='none'){c.hat=id;c.hatc=col;G.focus='hatc'}else{c.hat2=id;c.hat2c=col;G.focus='hat2c'}}
+}
+function takeOff(l,k){const c=G.ch;
+ if(k==='top'){const wasDress=DRESSES.includes(c.top);Object.assign(c,{top:BASE.top,shirt:BASE.shirt,pat:'none',sleeve:''});if(wasDress)Object.assign(c,{bot:BASE.bot,pants:BASE.pants})}
+ if(k==='bot')Object.assign(c,{bot:BASE.bot,pants:BASE.pants});
+ if(k==='shoe')c.shoet='no';
+ if(k==='hat'||k==='hat2'){const id=k==='hat'?l.hat:l.hat2;if(c.hat===id){c.hat=c.hat2;c.hatc=c.hat2c;c.hat2='none'}else if(c.hat2===id)c.hat2='none'}
+ G.focus=null}
+function dressIn(c,l){Object.assign(c,{drw:'',fab:'',fab2:'',top:l.top,shirt:l.shirt,pat:l.pat,sleeve:l.sleeve,acc:l.acc,shoet:l.shoet,shoe:l.shoe,hat:l.hat,hatc:l.hatc,hat2:l.hat2,hat2c:l.hat2c});if(!DRESSES.includes(l.top))Object.assign(c,{bot:l.bot,pants:l.pants});return c}
+function selectLook(i){if(G.sel===i&&G.phase==='dress'&&$('lookUI').querySelector('h3'))return;G.sel=i;G.focus=null;drawLook();beep(880,.05);
+ if(innerWidth<900)$('lookUI').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function drawLook(){
+ const box=$('lookUI'),th=G.mode==='libre'?null:THEMES[G.theme];
+ let h='';
+ if(G.sel<0)h='<p class="empty">Toca un maniquí para ver su look y probártelo.</p>';
+ else{const l=LOOKS[G.sel];
+  h=`<h3>${esc(l.n)}</h3><button class="pk allb" id="allB">Ponerme todo el look</button><div class="pieces">${pieces(l).map(p=>{const on=wearing(l,p.k);return `<button data-k="${p.k}" class="${on?'on':''}"><i style="background:${p.c}"></i>${esc(p.n)}<small>${on?'Puesto ✓ (quitar)':'Probar'}</small></button>`}).join('')}</div>`}
+ const f=G.focus;
+ if(f){const lab={shirt:'Color de la prenda de arriba',pants:'Color de la prenda de abajo',shoe:'Color de los zapatos',hatc:'Color del accesorio',hat2c:'Color del 2º accesorio'}[f];
+  const ok=!(f==='shoe'&&G.ch.shoet==='no')&&!(f==='pants'&&DRESSES.includes(G.ch.top))&&!(f==='hatc'&&G.ch.hat==='none')&&!(f==='hat2c'&&G.ch.hat2==='none');
+  if(ok){h+=`<div class="cbar"><h3>${lab}${th?' <small>(★ = colores del tema)</small>':''}</h3><div class="sw" id="colSw">${COL.map(c=>`<button style="background:${c}" data-c="${c}" class="${c===G.ch[f]?'on':''}${th&&th.cols.includes(c)?' star':''}" aria-label="Color"></button>`).join('')}</div>`;
+   if(f==='shirt')h+=`<h3>Estampado</h3><div class="opt" id="patO">${Object.entries(PATS).map(([k,n])=>`<button data-k="${k}" class="${k===G.ch.pat?'on':''}">${n}</button>`).join('')}</div>`;
+   h+='</div>'}}
+ box.innerHTML=h;
+ const all=$('allB');if(all)all.onclick=()=>{dressIn(G.ch,LOOKS[G.sel]);G.focus='shirt';tune([784,988,1175]);refresh()};
+ box.querySelector('.pieces')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const l=LOOKS[G.sel],k=b.dataset.k;if(wearing(l,k))takeOff(l,k);else{putOn(l,k);beep(988,.06)}refresh()});
+ $('colSw')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.ch[G.focus]=b.dataset.c;refresh()});
+ $('patO')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;G.ch.pat=b.dataset.k;refresh()});
+}
+function drawMirror(){$('mirror').innerHTML=toon(meCh(),true);$('mirN').textContent=G.name||'Tú';drawWalkers()}
+
+/* ---------- peinados y maquillaje ---------- */
+function drawHair(){hairThumbs($('hairTh'));swatches($('hairSw'),HAIRC,G.ch.hc,c=>{G.ch.hc=c;refresh()},()=>'Color de pelo');opts($('eyeSt2'),EYESTY,G.ch.eyes,k=>{G.ch.eyes=k;refresh()});swatches($('eyeSw2'),EYEC,G.ch.eye,c=>{G.ch.eye=c;refresh()},()=>'Color de ojos')}
+function drawMake(){const rows=[['Labios','lips',LIPS],['Colorete','blush',BLUSHES],['Sombra de ojos','shadow',SHADOWS],['Uñas','nail',NAILS]];
+ $('makeBox').innerHTML=`<div style="display:grid;place-items:center"><svg viewBox="-26 -60 52 66" style="width:170px;height:216px">${toon(meCh(),false)}</svg></div>`+rows.map(([n,k])=>`<h3>${n}</h3><div class="sw" data-mk="${k}"></div>`).join('');
+ rows.forEach(([n,k,list])=>swatches($('makeBox').querySelector(`[data-mk="${k}"]`),list,G.ch[k],c=>{G.ch[k]=c;refresh()},c=>c==='no'?'Sin '+n.toLowerCase():n))}
+$('bHair').onclick=()=>{$('mHair').hidden=false;drawHair()};
+$('bMake').onclick=()=>{$('mMake').hidden=false;drawMake()};
+/* ---------- taller: crea tu look completo ---------- */
+const LKEYS=['drw','fab','fab2','top','shirt','acc','pat','sleeve','bot','pants','shoet','shoe','hat','hatc','hat2','hat2c'];
+const DTABS={draw:'✏️ Dibuja tu prenda',top:'Arriba o vestido',bot:'Abajo',shoe:'Zapatos',hat:'Accesorio 1',hat2:'Accesorio 2'};
+const ACCS=Object.fromEntries(Object.entries(HATS).map(([k,h])=>[k,h.n]));
+const fromCh=c=>{const l={name:''};for(const k of LKEYS)l[k]=c[k];for(const k of['fab','fab2'])if(!fabOk(l[k]))l[k]='';if(!drwOk(l.drw))l.drw='';if(!l.bot||l.bot==='none')l.bot=BASE.bot;return l};
+let DS=null,DTAB='top',DESIGNS=[];
+function okLook(d){if(d&&typeof d==='object'){for(const k of['fab','fab2'])if(!fabOk(d[k]))d[k]='';if(!drwOk(d.drw))d.drw=''}return d&&typeof d==='object'&&typeof d.name==='string'&&TOPS.hasOwnProperty(d.top)&&BOTS.hasOwnProperty(d.bot)&&SHOETS.hasOwnProperty(d.shoet)&&HATS.hasOwnProperty(d.hat)&&HATS.hasOwnProperty(d.hat2)&&PATS.hasOwnProperty(d.pat)&&['','corta','larga'].includes(d.sleeve)&&['shirt','acc','pants','shoe','hatc','hat2c'].every(k=>HEX.test(d[k]))}
+function oldToLook(d){const c=Object.assign({},BASE);if(d.kind==='top'||d.kind==='dress')Object.assign(c,{top:d.id,shirt:d.c,acc:d.c2,pat:d.pat,sleeve:d.sleeve});if(d.kind==='bot')Object.assign(c,{bot:d.id,pants:d.c});if(d.kind==='shoe')Object.assign(c,{shoet:d.id,shoe:d.c});if(d.kind==='acc')Object.assign(c,{hat:d.id,hatc:d.c});const l=fromCh(c);l.name=String(d.name||'Mi diseño').slice(0,20);return l}
+try{DESIGNS=(JSON.parse(localStorage.getItem('edlm-designs')||'[]')||[]).map(d=>d&&d.kind?oldToLook(d):d).filter(okLook).slice(0,16)}catch(e){DESIGNS=[]}
+function saveDesigns(){try{localStorage.setItem('edlm-designs',JSON.stringify(DESIGNS))}catch(e){}}
+function wearLook(c,l){for(const k of LKEYS)c[k]=l[k];if(DRESSES.includes(l.top)){c.bot=l.bot;c.pants=l.pants}return c}
+function drawDesign(){
+ const d=DS,box=$('desBox'),dress=DRESSES.includes(d.top);
+ const th=G.mode==='libre'||G.phase!=='dress'?null:THEMES[G.theme];
+ const sw=(id,cur)=>`<div class="sw" id="${id}">${COL.map(c=>`<button style="background:${c}" data-c="${c}" class="${c===cur?'on':''}${th&&th.cols.includes(c)?' star':''}" aria-label="Color"></button>`).join('')}</div>`;
+ const opt=(id,obj,cur)=>`<div class="opt" id="${id}">${Object.entries(obj).map(([k,n])=>`<button data-k="${k}" class="${k===cur?'on':''}">${esc(n)}</button>`).join('')}</div>`;
+ let body='';
+ if(DTAB==='top')body=`<h3>Forma</h3>${opt('dShape',TOPS,d.top)}<h3>Color${th?' <small>(★ = colores del tema)</small>':''}</h3>${sw('dCol',d.shirt)}<h3>Color de los detalles (lazos, cinturón…)</h3>${sw('dCol2',d.acc)}<h3>Estampado</h3>${opt('dPat',PATS,d.pat)}<h3>Mangas</h3>${opt('dSl',{'':'Normales',corta:'Cortas',larga:'Largas'},d.sleeve)}${fabUI()}`;
+ if(DTAB==='bot')body=dress?`<p class="empty">Llevas un vestido, así que no hace falta la parte de abajo. Elige una forma de «Arriba» que no sea vestido para ponerte algo abajo.</p>`:`<h3>Forma</h3>${opt('dShape',BOTS,d.bot)}<h3>Color${th?' <small>(★ = colores del tema)</small>':''}</h3>${sw('dCol',d.pants)}${fabUI()}`;
+ if(DTAB==='draw')body=drwUI();
+ if(DTAB==='shoe')body=`<h3>Forma</h3>${opt('dShape',SHOETS,d.shoet)}${d.shoet==='no'?'':`<h3>Color${th?' <small>(★ = colores del tema)</small>':''}</h3>${sw('dCol',d.shoe)}`}`;
+ if(DTAB==='hat'||DTAB==='hat2'){const k=DTAB,ck=k+'c';body=`<h3>¿Qué accesorio?</h3>${opt('dShape',ACCS,d[k])}${d[k]==='none'?'':`<h3>Color</h3>${sw('dCol',d[ck])}`}`}
+ box.innerHTML=`<div class="des">
+  <div class="desPrev"><svg viewBox="${VB}">${toon(wearLook(meCh(),d),true)}</svg></div>
+  <div><div class="opt dtabs" id="dTabs">${Object.entries(DTABS).map(([k,n])=>`<button data-k="${k}" class="${k===DTAB?'on':''}">${n}</button>`).join('')}</div>${body}
+   <h3>Nombre de tu look</h3><input id="dName" maxlength="20" placeholder="Mi look"></div></div>
+  <div class="acts"><button class="pk" id="dWear">Ponerme el look completo</button><button class="gr" id="dSave">Guardar en mis diseños</button><button class="alt" id="dNew">Empezar de cero</button></div>
+  <h3>Mis diseños ${DESIGNS.length?`<small>(${DESIGNS.length})</small>`:''}</h3>
+  ${DESIGNS.length?`<div class="thumbs" id="dList">${DESIGNS.map((x,i)=>`<div class="dItem"><button data-i="${i}" title="Ponérmelo"><svg viewBox="${VB}">${toon(wearLook(meCh(),x),false)}</svg><span></span></button><button class="dDel" data-del="${i}" aria-label="Borrar diseño">✕</button></div>`).join('')}</div><p class="empty">Toca un diseño para ponértelo y seguir cambiándolo.</p>`:'<p class="empty">Aún no has guardado ningún look.</p>'}`;
+ $('dName').value=d.name;
+ if(DTAB==='draw')drwInit(d,()=>{box.querySelector('.desPrev svg').innerHTML=toon(wearLook(meCh(),d),true)});
+ if(DTAB==='top'||DTAB==='bot')fabInit(d,DTAB==='top'?'fab':'fab2',DTAB==='top'?'shirt':'pants',()=>{const t=toon(wearLook(meCh(),d),true);box.querySelector('.desPrev svg').innerHTML=t;$('fabPrev').innerHTML=t});
+ box.querySelectorAll('#dList [data-i] span').forEach(s=>{s.textContent=DESIGNS[+s.parentNode.dataset.i].name||'Mi look'});
+ const on=(id,f)=>$(id)?.addEventListener('click',e=>{const b=e.target.closest('button');if(b)f(b)});
+ on('dTabs',b=>{DTAB=b.dataset.k;drawDesign()});
+ on('dShape',b=>{const k=b.dataset.k;if(DTAB==='top'){const was=DRESSES.includes(d.top);d.top=k;if(was&&!DRESSES.includes(k)&&(!d.bot||d.bot==='none'))d.bot=BASE.bot}if(DTAB==='bot')d.bot=k;if(DTAB==='shoe')d.shoet=k;if(DTAB==='hat'||DTAB==='hat2')d[DTAB]=k;drawDesign()});
+ on('dCol',b=>{const c=b.dataset.c;d[{top:'shirt',bot:'pants',shoe:'shoe',hat:'hatc',hat2:'hat2c'}[DTAB]]=c;drawDesign()});
+ on('dCol2',b=>{d.acc=b.dataset.c;drawDesign()});
+ on('dPat',b=>{d.pat=b.dataset.k;drawDesign()});on('dSl',b=>{d.sleeve=b.dataset.k;drawDesign()});
+ $('dName').addEventListener('input',e=>{d.name=e.target.value.slice(0,20)});
+ $('dWear').onclick=()=>{wearLook(G.ch,d);tune([784,988,1175]);toast('¡Te has puesto tu look!');refresh()};
+ $('dSave').onclick=()=>{const x=Object.assign({},d,{name:d.name.trim()||T('Mi look {0}',DESIGNS.length+1)});DESIGNS.unshift(x);DESIGNS=DESIGNS.slice(0,16);saveDesigns();d.name='';tune([659,784,988]);toast('Look guardado');drawDesign()};
+ $('dNew').onclick=()=>{DS=fromCh(BASE);DTAB='top';drawDesign()};
+ on('dList',b=>{if(b.dataset.del!=null){DESIGNS.splice(+b.dataset.del,1);saveDesigns();drawDesign();return}const x=DESIGNS[+b.dataset.i];if(!x)return;DS=Object.assign({},x);wearLook(G.ch,x);beep(988,.06);refresh()});
+}
+$('bDes').onclick=()=>{DS=fromCh(G.ch);DTAB='draw';$('mDes').hidden=false;drawDesign()};
+
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(m.id==='mSpin')return;if(e.target===m||e.target.hasAttribute('data-close'))m.hidden=true}));
+
+/* ---------- fase de vestir ---------- */
+let timerId=null;
+function startDress(){
+ phase('dress');G.sel=-1;G.focus=null;
+ const free=G.mode==='libre',th=THEMES[G.theme];
+ $('thName').textContent=free?'Vestir libre':th.n;$('thHint').textContent=free?'Pruébate todo lo que quieras':th.hint;
+ $('timer').hidden=free;$('ready').textContent=free?'¡Desfilar!':'¡Lista!';
+ if(!T3)buildMap();
+  G.me={x:540,y:660};fitMap();drawMirror();drawLook();
+ clearInterval(timerId);
+ if(!free){G.left=120;tick();timerId=setInterval(()=>{G.left--;tick();if(G.left<=0)finish()},1000)}
+}
+function tick(){const l=Math.max(0,G.left),m=Math.floor(l/60),s=l%60;$('timer').textContent=`${m}:${String(s).padStart(2,'0')}`;$('timer').classList.toggle('low',l<=15);if(l<=5&&l>0)beep(440,.06)}
+$('toMenu').onclick=()=>{clearInterval(timerId);phase('start');drawMenu()};
+$('ready').onclick=()=>finish();
+
+/* ---------- evaluación y votos ---------- */
+function evaluate(c,th){
+ const items=[c.top,DRESSES.includes(c.top)?null:c.bot,c.shoet,c.hat,c.hat2].filter(x=>x&&x!=='none'&&x!=='no');
+ let fit=0,bad=0;for(const it of items){const t=TAGS[it]||[];if(t.some(x=>th.tags.includes(x)))fit++;if(t.some(x=>th.bad.includes(x)))bad++}
+ const cols=[c.shirt,DRESSES.includes(c.top)?null:c.pants,c.shoet!=='no'?c.shoe:null,c.hat!=='none'?c.hatc:null].filter(Boolean);
+ const colHit=cols.filter(x=>th.cols.includes(x)).length;
+ const complete=c.shoet!=='no'&&(DRESSES.includes(c.top)||c.top!=='tee'||c.bot!=='shorts');
+ const accN=[c.hat,c.hat2].filter(x=>x!=='none').length;
+ const total=fit*2.2-bad*1.6+colHit*1.1+(complete?2:0)+accN*.8;
+ return{total,fitR:items.length?fit/items.length:0,colR:cols.length?colHit/cols.length:0,complete,accN}}
+function botVote(m,th){const e=evaluate(m.ch,th);const v=2.6+e.total/12*2.4+(Math.random()-.5)*.9;return Math.max(e.complete?2:1,Math.min(5,Math.round(v)))}
+function rivalCh(th,usedL){
+ const good=LOOKS.filter(l=>!usedL.has(l)&&[l.top,l.bot,l.hat,l.hat2].some(x=>(TAGS[x]||[]).some(t=>th.tags.includes(t))));
+ const l=Math.random()<.75&&good.length?pick(good):pick(LOOKS.filter(x=>!usedL.has(x)));usedL.add(l);
+ const c=dressIn(Object.assign({},BASE,{skin:pick(SKINS),hair:pick(Object.keys(HAIR).slice(0,11)),hc:pick(HAIRC),eye:pick(EYEC),eyes:pick(['tierno','tierno','chico','cool']),lips:'no',blush:'no',nail:'no',shadow:'no'}),l);
+ if(Math.random()<.4)c.lips=pick(LIPS.slice(1));if(Math.random()<.3)c.blush=pick(BLUSHES.slice(1));
+ if(Math.random()<.35){const o=pick(LOOKS);c.shoet=o.shoet;c.shoe=o.shoe}
+ return c}
+
+/* ---------- pasarela ---------- */
+let cast=[],myVotes={},curVote=null,skip=false;
+function finish(){
+ if(G.phase!=='dress')return;clearInterval(timerId);
+ const th=THEMES[G.theme],free=G.mode==='libre';
+ const real=[...PEERS.entries()].filter(([k,p])=>p.inMap).slice(0,3).map(([k,p])=>({key:k,n:p.nm,ch:p.ch}));
+ const me={key:'me',me:true,n:G.name||'Tú',ch:meCh()};
+ if(free){cast=real.concat([me]);runShow();return}
+ const used=new Set(real.map(r=>r.n)),usedL=new Set();
+ const bots=shuffle(RIVALS).filter(n=>!used.has(n)).slice(0,Math.max(0,3-real.length)).map(n=>({key:'bot-'+n,n,ch:rivalCh(th,usedL)}));
+ cast=shuffle(real.concat(bots));cast.push(me);runShow();
+}
+const TREE_SVG=`<svg viewBox="0 -6 120 200"><rect x="52" y="168" width="16" height="22" fill="#8d5a3b"/><path d="M60 8 L104 70 L84 70 L112 118 L88 118 L118 170 L2 170 L32 118 L8 118 L36 70 L16 70Z" fill="#2f9e44" stroke="#1b1b2f" stroke-width="3"/>${[[44,60,'#e63946'],[74,82,'#3a86ff'],[40,128,'#ffd23f'],[86,132,'#ff5fa2'],[60,150,'#e63946']].map(([x,y,c])=>`<circle class="bulb" cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('')}<path d="M60 -4 L65 8 L78 8 L68 16 L72 29 L60 21 L48 29 L52 16 L42 8 L55 8Z" fill="#ffd23f"/></svg>`;
+function waitVote(m,ms){return new Promise(res=>{const t0=performance.now();const chk=()=>{const now=performance.now();if(skip||(myVotes[m.key]!==undefined&&now-m.vt>700)||now-t0>ms)return res();setTimeout(chk,100)};chk()})}
+async function runShow(){
+ skip=false;myVotes={};phase('show');
+ const th=THEMES[G.theme],free=G.mode==='libre';
+ $('skip').textContent=free?'Volver a la boutique':'Ver resultados';
+ for(const m of cast){
+  if(skip||G.phase!=='show')break;
+  curVote=m.me||free?null:m;
+  const flashes=Array.from({length:8},(_,k)=>`<i class="flash" style="left:${(k*137)%92+2}%;top:${55+(k*53)%35}%;animation-delay:${k*.17}s"></i>`).join('');
+  $('cw').innerHTML=`<div class="beam b1"></div><div class="beam b2"></div><div class="strip"></div><div class="tree t1">${TREE_SVG}</div><div class="tree t2">${TREE_SVG}</div>${flashes}<div class="model">${svg(m.ch,true)}</div><div class="mname"></div><div class="sth"></div>`;
+  $('cw').querySelector('.mname').textContent=m.me?T('{0} (tú)',m.n):m.n;$('cw').querySelector('.sth').textContent=free?tr('Desfile libre'):T('Tema: {0}',tr(th.n));
+  tune([523,659,784]);
+  if(free)$('voteBox').innerHTML=`<b>${m.me?'¡Luce tu look!':'¡Mira qué look!'}</b>`;
+  else if(m.me)$('voteBox').innerHTML='<b>¡Es tu turno!</b><p>Las demás te están votando. ¡Luce tu look!</p>';
+  else{$('voteBox').innerHTML=`<b>¿Cuántas estrellas le das a <span id="vname"></span>?</b><div class="vstars">${[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-pressed="false" aria-label="${v} estrellas">★</button>`).join('')}</div><span id="vmsg">Vota con las estrellas.</span>`;$('vname').textContent=m.n}
+  await sleep(2700);
+  if(skip||G.phase!=='show')break;
+  if(!free&&!m.me)await waitVote(m,6000);else await sleep(m.me?1500:600);
+ }
+ curVote=null;
+ if(G.phase==='show')free?startDress():results();
+}
+$('voteBox').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b||!curVote)return;const v=+b.dataset.v;myVotes[curVote.key]=v;curVote.vt=performance.now();
+ $('voteBox').querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v<=v));$('vmsg').textContent=T(v>1?'Le diste {0} estrellas.':'Le diste {0} estrella.',v);beep(700+v*80,.07);sendPresence()});
+$('skip').onclick=()=>{skip=true;if(G.mode==='libre')startDress();else results()};
+
+/* ---------- resultados ---------- */
+const stars=v=>{const r=Math.round(v);return `<span class="st" aria-label="${v} de 5">${'★'.repeat(r)}${'☆'.repeat(5-r)}</span>`};
+function tally(th){
+ const mp=myPeer(),peers=room?room.peers():[];
+ for(const m of cast){m.got=[];
+  if(!m.me&&myVotes[m.key])m.got.push({by:T('{0} (tú)',G.name||tr('Tú')),v:myVotes[m.key]});
+  for(const p of peers){if(p.sameTab||p.kind!=='viewer')continue;const vt=p.presence&&p.presence.vt;if(!vt||typeof vt!=='object')continue;const key=m.me?mp:m.key;const v=key&&vt[key];
+   if(typeof v==='number'&&v>=1&&v<=5){const e=PEERS.get(p.peer);m.got.push({by:e?e.nm:'Jugadora',v:Math.round(v)})}}
+  for(const n of VOTERS)m.got.push({by:n,v:botVote(m,th)});
+  for(const o of cast)if(o!==m&&o.key.startsWith('bot-'))m.got.push({by:o.n,v:botVote(m,th)});
+  m.avg=Math.round(m.got.reduce((a,g)=>a+g.v,0)/m.got.length*10)/10}
+}
+function results(){
+ if(G.phase==='results'||!cast.some(m=>m.me))return;
+ const th=THEMES[G.theme];tally(th);
+ const rank=cast.slice().sort((a,b)=>b.avg-a.avg||(a.me?-1:1));
+ const pos=rank.findIndex(m=>m.me)+1,me=rank[pos-1],ev=evaluate(me.ch,th);
+ if(me.avg>best){best=me.avg;try{localStorage.setItem('edlm-best-2d',best)}catch(e){}}
+ const title=pos===1?'¡Eres la estrella de la moda!':pos===2?'¡Segundo puesto!':pos===3?'¡Tercer puesto!':'Cuarto puesto';
+ const tips=[];
+ if(!ev.complete)tips.push('Cámbiate la ropa de inicio y ponte zapatos: a todas les gusta un look completo.');
+ if(ev.fitR<.5)tips.push(T('Elige prendas que vayan con «{0}»: {1}.',tr(th.n),tr(th.hint).toLowerCase()));
+ if(ev.colR<.5)tips.push('Usa colores del tema (los que tienen ★ en la paleta).');
+ if(ev.accN<2)tips.push('Los accesorios hacen el look más especial: puedes llevar dos.');
+ const podO=[1,0,2].filter(i=>rank[i]),H={0:110,1:80,2:56},C={0:'#ffd23f',1:'#ff9ccf',2:'#b39ddb'};
+ $('resBox').innerHTML=`<h2 style="text-align:center">${title}</h2><p style="text-align:center" id="resSub"></p>
+ <div class="pod">${podO.map(i=>`<div>${svg(rank[i].ch,true)}<small class="pn" data-i="${i}"></small><span style="height:${H[i]}px;background:${C[i]}">${i+1}º</span></div>`).join('')}</div>
+ <div class="rank">${rank.map((m,i)=>`<div class="rk${m.me?' me':''}"><b>${i+1}</b>${svg(m.ch)}<div><b class="rn" data-i="${i}"></b><br>${stars(m.avg)} <small>${T('{0} votos',m.got.length)}</small></div><span class="tot">${m.avg} ★</span></div>`).join('')}</div>
+ <h3>Tus votos</h3><ul id="gotList"></ul>${tips.length?`<h3>Consejos para la próxima</h3><ul>${tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
+ <div class="acts"><button class="pk" id="again">Otra ronda</button><button class="alt" id="restart">Menú</button></div>`;
+ $('resSub').textContent=T('{0}: {1} de 5 estrellas en «{2}»',me.n,me.avg,tr(th.n));
+ $('resBox').querySelectorAll('.rn').forEach(b=>{const m=rank[+b.dataset.i];b.textContent=m.me?T('{0} (tú)',m.n):m.n});
+ $('resBox').querySelectorAll('.pn').forEach(b=>{b.textContent=rank[+b.dataset.i].n});
+ me.got.forEach(g=>{const li=document.createElement('li');li.innerHTML=stars(g.v)+' ';li.append(g.by);$('gotList').append(li)});
+ phase('results');if(pos===1)tune([784,988,1175,1568]);
+ $('again').onclick=()=>{Object.assign(G.ch,BASE);spinTheme()};
+ $('restart').onclick=()=>{Object.assign(G.ch,BASE);phase('start');drawMenu()};
+}
+
+/* ---------- multijugador ---------- */
+const PEERS=new Map();let room=null,lastPres='';
+const num=v=>typeof v==='number'&&isFinite(v)?v:0;
+function cleanCh(o){if(!o||typeof o!=='object')return null;const r={};
+ const en=(k,tab,d)=>{r[k]=typeof o[k]==='string'&&Object.prototype.hasOwnProperty.call(tab,o[k])?o[k]:d};
+ en('top',TOPS,'tee');en('bot',BOTS,'shorts');en('shoet',SHOETS,'no');en('hat',HATS,'none');en('hat2',HATS,'none');en('hair',HAIR,'largo');en('eyes',EYESTY,'tierno');en('pat',PATS,'none');
+ r.drw=drwOk(o.drw)?o.drw:'';r.fab=fabOk(o.fab)?o.fab:'';r.fab2=fabOk(o.fab2)?o.fab2:'';
+ r.sleeve=o.sleeve==='corta'||o.sleeve==='larga'?o.sleeve:'';r.sex='nina';r.bow='no';
+ const D={skin:'#ffe6d5',hc:'#5a3a22',eye:'#8e6cf0',shirt:'#ffffff',acc:'#ff5fa2',pants:'#3a86ff',shoe:'#ffffff',hatc:'#ff5fa2',hat2c:'#ff5fa2'};
+ for(const k in D)r[k]=typeof o[k]==='string'&&HEX.test(o[k])?o[k]:D[k];
+ for(const k of['lips','blush','nail','shadow'])r[k]=typeof o[k]==='string'&&HEX.test(o[k])?o[k]:'no';
+ return r}
+function myPeer(){try{return room?.peers().find(p=>p.sameTab)?.peer||null}catch(e){return null}}
+function syncPeers(list){
+ const seen=new Set();
+ for(const p of list){if(p.sameTab||p.kind!=='viewer')continue;const pr=p.presence||{};const ch=cleanCh(pr.ch);if(!ch)continue;seen.add(p.peer);
+  const nm=(typeof pr.nm==='string'&&pr.nm.trim()?pr.nm.trim():'Jugadora').slice(0,14);
+  PEERS.set(p.peer,{ch,nm,key:JSON.stringify(ch)+nm,x:Math.max(20,Math.min(MW-20,num(pr.x))),y:Math.max(250,Math.min(MH,num(pr.y))),inMap:pr.ph==='dress'})}
+ for(const k of[...PEERS.keys()])if(!seen.has(k))PEERS.delete(k);
+ const n=PEERS.size;$('online').hidden=!n;$('online').textContent=n===1?tr('1 jugadora más conectada'):T('{0} jugadoras más conectadas',n);
+ if(G.phase==='dress')drawWalkers()}
+function sendPresence(){if(!room)return;
+ const vt={};for(const[k,v]of Object.entries(myVotes))if(!k.startsWith('bot-')&&k!=='me')vt[k]=v;
+ const st={nm:G.name||'',ch:G.ch,x:G.me.x,y:G.me.y,ph:G.phase,vt};
+ const j=JSON.stringify(st);if(j!==lastPres){lastPres=j;room.presence(st).catch(()=>{})}}
+// Sin servidor de salas: "room" queda vacío y se juega contra las rivales automáticas.
+function connectRoom(){if(!room)return;room.onPeers(c=>syncPeers(c.peers),()=>{room=null;PEERS.clear();$('online').hidden=true});sendPresence()}
+
+/* ---------- arranque ---------- */
+function start(d){
+ if(d&&typeof d==='object'){if(typeof d.name==='string'){G.name=d.name.slice(0,14);$('nm').value=G.name}if(d.ch){const c=cleanCh(d.ch);Object.assign(G.ch,{skin:c.skin,hair:c.hair,hc:c.hc,eye:c.eye,eyes:c.eyes})}}
+ phase('start');drawMenu();connectRoom();
+}
+const boot=()=>start({});
+(document.fonts?.ready||Promise.resolve()).then(boot,boot);
+}
+</script>
+</body>
+</html>
