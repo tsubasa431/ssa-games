@@ -1,0 +1,327 @@
+// Los juegos que salen en la página cuando se abre fuera de Claude.
+// Para añadir uno, copia un bloque { … } y cambia sus datos. "nombres" es el nombre en cada idioma y "tr" son las traducciones: [de qué trata, jugadores].
+const JUEGOS_LOCALES=[
+ {
+  "id": "bestikart",
+  "nombre": "Bestikart: carrera",
+  "enlace": "https://claude.ai/artifact/GMefHYEG1aeT1kWPHfGQqu",
+  "texto": "Carreras de karts con animales que se transforman en robot.",
+  "tipo": "carreras",
+  "jugadores": "1 o 2 jugadores",
+  "portada": "portadas/carrera.jpg",
+  "creado": 1,
+  "tr": {
+   "en": [
+    "Kart races with animals that turn into robots.",
+    "1 or 2 players"
+   ],
+   "fr": [
+    "Des courses de karts avec des animaux qui se transforment en robots.",
+    "1 ou 2 joueurs"
+   ],
+   "pt": [
+    "Corridas de kart com animais que se transformam em robôs.",
+    "1 ou 2 jogadores"
+   ],
+   "de": [
+    "Kartrennen mit Tieren, die sich in Roboter verwandeln.",
+    "1 oder 2 Spieler"
+   ],
+   "it": [
+    "Gare di kart con animali che si trasformano in robot.",
+    "1 o 2 giocatori"
+   ],
+   "ru": [
+    "Гонки на картах со зверями, которые превращаются в роботов.",
+    "1 или 2 игрока"
+   ],
+   "ar": [
+    "سباقات كارت مع حيوانات تتحول إلى روبوتات.",
+    "لاعب أو لاعبان"
+   ],
+   "hi": [
+    "जानवरों की कार्ट रेस, जो रोबोट बन जाते हैं।",
+    "1 या 2 खिलाड़ी"
+   ],
+   "zh": [
+    "动物开卡丁车比赛，还能变身机器人。",
+    "1 或 2 名玩家"
+   ],
+   "ja": [
+    "ロボットに変身する動物たちのカートレース。",
+    "1人または2人"
+   ],
+   "ko": [
+    "로봇으로 변신하는 동물들의 카트 경주.",
+    "1~2명"
+   ]
+  },
+  "nombres": {
+   "es": "Bestikart: carrera",
+   "en": "Bestikart: Racing",
+   "fr": "Bestikart : la course",
+   "pt": "Bestikart: corrida",
+   "de": "Bestikart: Rennen",
+   "it": "Bestikart: la corsa",
+   "ru": "Bestikart: гонка",
+   "ar": "Bestikart: السباق",
+   "hi": "Bestikart: रेस",
+   "zh": "Bestikart：赛车",
+   "ja": "Bestikart：レース",
+   "ko": "Bestikart: 레이스"
+  }
+ },
+ {
+  "id": "bestikart-futbol",
+  "nombre": "Bestikart Fútbol",
+  "enlace": "https://claude.ai/artifact/NKHd2kyaViSUtkqYT16HKo",
+  "texto": "Clubes, selecciones, Modo Historia y una Mini Copa del Mundo.",
+  "tipo": "deportes",
+  "jugadores": "1 o 2 jugadores",
+  "portada": "portadas/futbol.jpg",
+  "creado": 2,
+  "tr": {
+   "en": [
+    "Clubs, national teams, Story Mode and a Mini World Cup.",
+    "1 or 2 players"
+   ],
+   "fr": [
+    "Clubs, sélections, mode Histoire et une mini Coupe du monde.",
+    "1 ou 2 joueurs"
+   ],
+   "pt": [
+    "Clubes, seleções, Modo História e uma Mini Copa do Mundo.",
+    "1 ou 2 jogadores"
+   ],
+   "de": [
+    "Vereine, Nationalteams, Story-Modus und eine Mini-Weltmeisterschaft.",
+    "1 oder 2 Spieler"
+   ],
+   "it": [
+    "Club, nazionali, Modalità Storia e un Mini Mondiale.",
+    "1 o 2 giocatori"
+   ],
+   "ru": [
+    "Клубы, сборные, режим истории и мини-чемпионат мира.",
+    "1 или 2 игрока"
+   ],
+   "ar": [
+    "أندية ومنتخبات وطور القصة وكأس عالم مصغرة.",
+    "لاعب أو لاعبان"
+   ],
+   "hi": [
+    "क्लब, राष्ट्रीय टीमें, स्टोरी मोड और मिनी वर्ल्ड कप।",
+    "1 या 2 खिलाड़ी"
+   ],
+   "zh": [
+    "俱乐部、国家队、故事模式和迷你世界杯。",
+    "1 或 2 名玩家"
+   ],
+   "ja": [
+    "クラブ、代表チーム、ストーリーモード、ミニワールドカップ。",
+    "1人または2人"
+   ],
+   "ko": [
+    "클럽, 국가대표, 스토리 모드, 미니 월드컵.",
+    "1~2명"
+   ]
+  },
+  "nombres": {
+   "es": "Bestikart Fútbol",
+   "en": "Bestikart Football",
+   "fr": "Bestikart Football",
+   "pt": "Bestikart Futebol",
+   "de": "Bestikart Fußball",
+   "it": "Bestikart Calcio",
+   "ru": "Bestikart Футбол",
+   "ar": "Bestikart كرة القدم",
+   "hi": "Bestikart फ़ुटबॉल",
+   "zh": "Bestikart 足球",
+   "ja": "Bestikart サッカー",
+   "ko": "Bestikart 축구"
+  }
+ },
+ {
+  "id": "estrella-de-la-moda",
+  "nombre": "Estrella de la moda",
+  "enlace": "https://claude.ai/artifact/4oi67GnWa7ctkdDLyGznAn",
+  "texto": "Elige tu look en la boutique, desfila en la pasarela y vota con estrellas.",
+  "tipo": "moda",
+  "jugadores": "Multijugador",
+  "portada": "portadas/moda.jpg",
+  "creado": 3,
+  "tr": {
+   "en": [
+    "Choose your look in the boutique, walk the runway and vote with stars.",
+    "Multiplayer"
+   ],
+   "fr": [
+    "Choisis ton look à la boutique, défile sur le podium et vote avec des étoiles.",
+    "Multijoueur"
+   ],
+   "pt": [
+    "Escolha seu look na boutique, desfile na passarela e vote com estrelas.",
+    "Multijogador"
+   ],
+   "de": [
+    "Such dir in der Boutique einen Look aus, lauf über den Laufsteg und stimme mit Sternen ab.",
+    "Mehrspieler"
+   ],
+   "it": [
+    "Scegli il tuo look in boutique, sfila in passerella e vota con le stelle.",
+    "Multigiocatore"
+   ],
+   "ru": [
+    "Выбери образ в бутике, пройдись по подиуму и голосуй звёздами.",
+    "Многопользовательская"
+   ],
+   "ar": [
+    "اختر إطلالتك في المتجر، وسر على منصة العرض، وصوّت بالنجوم.",
+    "متعددة اللاعبين"
+   ],
+   "hi": [
+    "बुटीक में अपना लुक चुनो, रैंप पर चलो और सितारों से वोट दो।",
+    "मल्टीप्लेयर"
+   ],
+   "zh": [
+    "在精品店挑选造型，走上T台，用星星投票。",
+    "多人游戏"
+   ],
+   "ja": [
+    "ブティックでコーデを選び、ランウェイを歩いて、星で投票しよう。",
+    "マルチプレイ"
+   ],
+   "ko": [
+    "부티크에서 옷을 고르고 런웨이를 걷고 별로 투표하세요.",
+    "멀티플레이"
+   ]
+  },
+  "nombres": {
+   "es": "Estrella de la moda",
+   "en": "Fashion Star",
+   "fr": "Star de la mode",
+   "pt": "Estrela da moda",
+   "de": "Modestar",
+   "it": "Stella della moda",
+   "ru": "Звезда моды",
+   "ar": "نجمة الموضة",
+   "hi": "फ़ैशन स्टार",
+   "zh": "时尚之星",
+   "ja": "ファッションスター",
+   "ko": "패션 스타"
+  }
+ },
+ {
+  "id": "party",
+  "nombre": "The Cool Party",
+  "enlace": "https://claude.ai/artifact/2XdgXavNBmbADUgBgNWmtT",
+  "texto": "Un tablero de fiesta con minijuegos, estrellas y gemas.",
+  "tipo": "fiesta",
+  "jugadores": "1 a 4 jugadores",
+  "portada": "portadas/fiesta.jpg",
+  "creado": 4,
+  "tr": {
+   "en": [
+    "A party board game with minigames, stars and gems.",
+    "1 to 4 players"
+   ],
+   "fr": [
+    "Un jeu de plateau festif avec des mini-jeux, des étoiles et des gemmes.",
+    "1 à 4 joueurs"
+   ],
+   "pt": [
+    "Um tabuleiro de festa com minijogos, estrelas e gemas.",
+    "1 a 4 jogadores"
+   ],
+   "de": [
+    "Ein Party-Brettspiel mit Minispielen, Sternen und Edelsteinen.",
+    "1 bis 4 Spieler"
+   ],
+   "it": [
+    "Un gioco da tavolo di festa con minigiochi, stelle e gemme.",
+    "Da 1 a 4 giocatori"
+   ],
+   "ru": [
+    "Настольная вечеринка с мини-играми, звёздами и самоцветами.",
+    "От 1 до 4 игроков"
+   ],
+   "ar": [
+    "لوحة لعب احتفالية مع ألعاب صغيرة ونجوم وجواهر.",
+    "من لاعب إلى 4 لاعبين"
+   ],
+   "hi": [
+    "मिनीगेम, सितारों और रत्नों वाला पार्टी बोर्ड गेम।",
+    "1 से 4 खिलाड़ी"
+   ],
+   "zh": [
+    "派对棋盘游戏，有小游戏、星星和宝石。",
+    "1 至 4 名玩家"
+   ],
+   "ja": [
+    "ミニゲームと星と宝石のパーティーすごろく。",
+    "1〜4人"
+   ],
+   "ko": [
+    "미니게임과 별, 보석이 있는 파티 보드게임.",
+    "1~4명"
+   ]
+  }
+ },
+ {
+  "id": "hide-and-seek",
+  "nombre": "Hide and Seek",
+  "enlace": "https://claude.ai/artifact/GzRtrobpyy5WALPEZF4Gon",
+  "texto": "Escóndete o busca en 3D: transfórmate, píntate para camuflarte y explora cuatro mapas.",
+  "tipo": "aventura",
+  "jugadores": "1 jugador",
+  "portada": "portadas/escondite.jpg",
+  "creado": 5,
+  "sinBorrar": true,
+  "tr": {
+   "en": [
+    "Hide or seek in 3D: transform, paint yourself to blend in and explore four maps.",
+    "1 player"
+   ],
+   "fr": [
+    "Cache-toi ou cherche en 3D : transforme-toi, peins-toi pour te camoufler et explore quatre cartes.",
+    "1 joueur"
+   ],
+   "pt": [
+    "Esconda-se ou procure em 3D: transforme-se, pinte-se para se camuflar e explore quatro mapas.",
+    "1 jogador"
+   ],
+   "de": [
+    "Versteck dich oder such in 3D: Verwandle dich, bemal dich zur Tarnung und entdecke vier Karten.",
+    "1 Spieler"
+   ],
+   "it": [
+    "Nasconditi o cerca in 3D: trasformati, dipingiti per mimetizzarti ed esplora quattro mappe.",
+    "1 giocatore"
+   ],
+   "ru": [
+    "Прячься или ищи в 3D: превращайся, раскрашивай себя для маскировки и исследуй четыре карты.",
+    "1 игрок"
+   ],
+   "ar": [
+    "اختبئ أو ابحث بالأبعاد الثلاثية: تحوّل، ولوّن نفسك للتمويه، واستكشف أربع خرائط.",
+    "لاعب واحد"
+   ],
+   "hi": [
+    "3D में छुपो या खोजो: रूप बदलो, छिपने के लिए खुद को रंगो और चार नक्शे घूमो।",
+    "1 खिलाड़ी"
+   ],
+   "zh": [
+    "在3D世界里躲藏或寻找：变身、涂色伪装，探索四张地图。",
+    "1 名玩家"
+   ],
+   "ja": [
+    "3Dでかくれんぼ：変身したり、体をぬってまぎれたり、4つのマップで遊ぼう。",
+    "1人"
+   ],
+   "ko": [
+    "3D 숨바꼭질: 변신하고, 몸을 칠해 위장하고, 네 개의 맵을 탐험하세요.",
+    "1명"
+   ]
+  }
+ }
+];

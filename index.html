@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SSA Games</title>
+<meta name="claude:search" content="Portal de juegos SSA Games en español, con forma de salón recreativo: cada juego es una máquina arcade de colores con su pantalla y su botón Jugar. Se busca y se filtra por tipo, se juega dentro de la página, se recomienda o se copia el enlace de cada juego, y solo quien creó la página sube, edita o quita juegos. Se puede ver en 12 idiomas pegando su enlace. También: catálogo de juegos, sala arcade, página de minijuegos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#1fb6c4,#0c4353);--wall2:light-dark(#18a5b3,#0a3a48);--onwall:light-dark(#14213d,#eefcff);--ink:#14213d;--sun:#ffd23f;--red:#e8353f;--fl1:light-dark(#ffd23f,#8f6a08);--fl2:light-dark(#fff3c9,#3a2c08);--panel:light-dark(#fff,#16283a);--ptext:light-dark(#14213d,#eefcff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;display:flex;flex-direction:column;min-height:100vh;background:repeating-linear-gradient(90deg,var(--wall) 0 70px,var(--wall2) 70px 140px);color:var(--onwall);font:600 16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header,main,.in{width:100%;max-width:1272px;margin-inline:auto;padding-inline:max(16px,2vw)}
+header{padding-block:26px 6px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,8vw,52px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink)}
+header p{margin:8px 0 0;font-size:17px;font-weight:800}
+button,.btn{font:400 18px/1.1 "Lilita One",system-ui,sans-serif;min-height:46px;padding:9px 20px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
+.sun{background:var(--sun)}.red{background:var(--red);color:#fff}
+.der{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#idi{width:auto;font-weight:800}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px;align-items:center}
+#q{flex:1 1 200px;max-width:320px}
+input,select,textarea{font:600 16px/1.3 Nunito,system-ui,sans-serif;min-height:46px;width:100%;padding:9px 14px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-size:16px;padding:6px 14px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+#sala{list-style:none;margin:0;padding:0 0 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:34px 26px}
+.maq{position:relative;display:flex;flex-direction:column;background:var(--c);border:4px solid var(--ink);border-radius:26px 26px 10px 10px;padding:12px;box-shadow:inset 9px 0 0 rgba(255,255,255,.28),inset -9px 0 0 rgba(0,0,0,.16),0 14px 0 -2px rgba(10,20,45,.38)}
+.rot{background:var(--sun);border:3px solid var(--ink);border-radius:16px;min-height:70px;padding:8px 12px;display:grid;place-items:center;text-align:center;color:var(--ink);box-shadow:inset 0 0 0 4px #fff3b8}
+.rot h2{font-size:23px;overflow-wrap:anywhere}
+.pan{margin:12px 6px 0;border:9px solid var(--ink);border-radius:16px;overflow:hidden;aspect-ratio:16/11;background:#0a1226;position:relative}
+.pan svg,.pan img{display:block;width:100%;height:100%;object-fit:cover}
+.pan::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.26) 0 18%,transparent 18.5%);pointer-events:none}
+.txt{margin:0 6px;background:var(--ink);color:#fff;padding:6px 12px 12px;border-radius:0 0 12px 12px;flex:1}
+.txt p{margin:0;font-size:15px;line-height:1.4}.txt b{display:block;color:var(--sun);font-size:14px;margin-top:5px}
+.man{margin:12px -4px 0;background:#e9eef5;border:3px solid var(--ink);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px}
+.joy{flex:none;width:34px;height:48px;position:relative}
+.joy::before{content:"";position:absolute;left:3px;bottom:0;width:28px;height:12px;border-radius:50%;background:var(--ink)}
+.joy::after{content:"";position:absolute;left:5px;top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9aa0 0 18%,var(--red) 20%)}
+.joy i{position:absolute;left:14px;top:18px;width:6px;height:24px;background:#6d7890}
+.man .red{flex:1;font-size:21px}
+.pie{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pie button{flex:1 1 auto;font-size:15px;min-height:44px;padding:6px 10px;box-shadow:0 3px 0 var(--ink)}
+.pie .rec{font-size:17px}.pie .rec,.pie .rec+button{flex-basis:100%}.rec[aria-pressed=true]{background:#7dff8a}
+.nueva{grid-column:1/-1;background:none;border-style:dashed;border-color:var(--onwall);box-shadow:none;align-items:center;justify-content:center;text-align:center;gap:14px;padding:26px 20px}
+.nueva h2{font-size:27px}.nueva p{margin:0;max-width:60ch}
+#estado{font-size:18px;font-weight:800;margin:0 0 30px}
+footer{margin-top:auto;border-top:8px solid var(--ink);background:conic-gradient(var(--fl1) 25%,var(--fl2) 0 50%,var(--fl1) 0 75%,var(--fl2) 0) 0 0/76px 76px;padding-block:30px}
+footer p{display:inline-block;margin:0;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;max-width:75ch}
+#juego{padding-block:18px 34px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.barra h2{font-size:clamp(24px,4vw,34px);flex:1 1 220px}
+#marco>div{min-height:300px}
+#marco a{color:inherit}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:4px solid var(--ink);border-radius:24px;padding:22px;background:var(--panel);color:var(--ptext)}
+dialog::backdrop{background:rgba(8,16,36,.7)}
+dialog h2{font-size:29px;margin-bottom:12px}
+form{display:grid;gap:14px}label{display:grid;gap:4px;font-weight:800}label small{font-weight:600;font-size:14px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px}
+.fin{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.err{margin:0;font-weight:800;color:light-dark(#b3131f,#ff9aa0)}
+#aviso{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border:3px solid #fff;border-radius:14px;padding:10px 18px;font-weight:800;width:max-content;max-width:calc(100% - 32px);overflow-wrap:anywhere;z-index:9}
+:is(:lang(ru),:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko)) :is(button,.b,h2,h3){font-weight:800;font-synthesis:none}
+</style></head><body>
+<header><div class="tit"><h1>SSA Games</h1><p data-t="sub">Los juegos que creamos nosotros. Elige una máquina y juega.</p></div><div class="der"><select id="idi" aria-label="Idioma"></select><button class="sun" id="subir" data-t="subir" hidden>Subir un juego</button></div></header>
+<main>
+<section id="salon">
+<div class="tools"><input id="q" data-tp="buscar" type="search" placeholder="Buscar un juego" aria-label="Buscar un juego"><div class="chips" id="chips"></div></div>
+<p id="estado" data-t="cargando" role="status">Encendiendo las máquinas…</p>
+<ul id="sala"></ul>
+</section>
+<section id="juego" hidden>
+<div class="barra"><button id="volver" data-t="volver">Volver al salón</button><h2 id="jn"></h2><span id="jrec"></span><button id="jotra" data-t="otra">Empezar de nuevo</button><button id="jcopia" data-t="copiar">Copiar enlace</button><a class="btn" id="jabre" data-t="grande" target="_blank" rel="noopener">Abrir en grande</a></div>
+<div id="marco"></div>
+</section>
+</main>
+<footer><div class="in"><p id="pie" data-t="hecho">Hecho por SSA Games.</p></div></footer>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" data-t="subir">Subir un juego</h2>
+<form id="f" novalidate>
+<label><span data-t="fNombre">Nombre del juego</span><input id="fn" maxlength="50" autocomplete="off"></label>
+<label><span data-t="fEnlace">Enlace del juego</span><input id="fl" dir="ltr" type="url" inputmode="url" placeholder="https://claude.ai/artifact/…" autocomplete="off"><small data-t="fEnlaceA">Abre el juego en Claude, copia su enlace y pégalo aquí.</small></label>
+<label><span data-t="fTexto">De qué trata</span><textarea id="fd" rows="2" maxlength="140"></textarea></label>
+<div class="dos"><label><span data-t="fTipo">Tipo</span><select id="ft"></select></label><label><span data-t="fJug">Jugadores</span><input id="fj" data-tp="fJugP" maxlength="30" placeholder="1 o 2 jugadores" autocomplete="off"></label></div>
+<label id="fil"><span data-t="fImg">Imagen de portada (opcional)</span><input id="fi" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small data-t="fImgA">Sin imagen, la máquina usa el dibujo de su tipo.</small></label>
+<p class="err" id="fe" role="alert" hidden></p>
+<div class="fin"><button type="button" id="fx" data-t="cancelar">Cancelar</button><button class="red" id="fok" data-t="guardar">Guardar juego</button></div>
+</form></dialog>
+<dialog id="dq" aria-labelledby="dqt"><h2 id="dqt" data-t="quitaT">¿Quitar este juego?</h2><p id="dqp"></p><div class="fin"><button id="dqn" data-t="quitaNo">No, dejarlo</button><button class="red" id="dqs" data-t="quitaSi">Sí, quitarlo</button></div></dialog>
+<dialog id="db" aria-labelledby="dbt"><h2 id="dbt" data-t="otra">Empezar de nuevo</h2><p id="dbp"></p><div class="fin"><button id="dbn" data-t="reNo">No, seguir jugando</button><button class="red" id="dbs" data-t="reSi">Sí, borrar mi progreso</button></div></dialog>
+<div id="aviso" role="status" hidden></div>
+<script src="idiomas.js"></script>
+<script src="juegos.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),I='stroke="#14213d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const S=(sky,b)=>`<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="220" fill="${sky}"/>${b}</svg>`;
+const TIPOS={
+carreras:{c:'#2f6fed',a:S('#8fe3ff',`<circle cx="262" cy="42" r="22" fill="#ffd23f"/><path d="M0 120 60 62l48 50 50-66 70 72 40-34 52 46v30H0z" fill="#6fa8c9"/><path d="M0 118q80-22 160 0t160-4v106H0z" fill="#4cc850"/><path d="M118 122h84l130 98H-12z" fill="#59627a"/><path d="m118 122-130 98h30L126 122zM202 122l130 98h-30L194 122z" fill="#fff"/><path d="m96 138-24 18h12l22-18zm-48 36-28 21h15l26-21zm176-36 24 18h-12l-22-18zm48 36 28 21h-15l-26-21z" fill="#e8353f"/><g ${I}><rect x="86" y="160" width="32" height="42" rx="10" fill="#26304a"/><rect x="202" y="160" width="32" height="42" rx="10" fill="#26304a"/><path d="M108 186q4-40 52-40t52 40v12H108z" fill="#e8353f"/><path d="m126 92 4-34 24 20zm68 0-4-34-24 20z" fill="#8d9ab5"/><circle cx="160" cy="108" r="37" fill="#a9b5cc"/><path d="M138 120q22-18 44 0-4 22-22 22t-22-22z" fill="#fff"/><path d="M146 172h28" /></g><circle cx="146" cy="102" r="6" fill="#14213d"/><circle cx="174" cy="102" r="6" fill="#14213d"/><ellipse cx="160" cy="119" rx="8" ry="6" fill="#14213d"/>`)},
+deportes:{c:'#28a745',a:S('#7fd4ff',`<path d="M0 34h320v70H0z" fill="#33508f"/><g fill="#ffd23f">${[...Array(13)].map((_,i)=>`<circle cx="${14+i*25}" cy="${52+i%2*8}" r="8"/>`).join('')}</g><g fill="#ff8b8f">${[...Array(12)].map((_,i)=>`<circle cx="${26+i*25}" cy="${80-i%2*7}" r="8"/>`).join('')}</g><path d="M0 100h320v120H0z" fill="#3fbf57"/><path d="M0 132h320v26H0zm0 56h320v32H0z" fill="#35ab4c"/><path d="M58 146V50h204v96" fill="none" stroke="#fff" stroke-width="9"/><path d="M64 78h192M64 104h192M64 130h192M92 54v92m34-92v92m34-92v92m34-92v92m34-92v92" stroke="#fff" stroke-width="2" opacity=".75"/><ellipse cx="164" cy="204" rx="48" ry="8" fill="#1f7a33"/><g ${I}><circle cx="160" cy="162" r="42" fill="#fff"/><path d="m160 143 18 13-7 21h-22l-7-21z" fill="#14213d"/><path d="M160 143v-22M178 156l21-7M171 177l13 18M149 177l-13 18M142 156l-21-7" fill="none"/></g>`)},
+moda:{c:'#ff5fa2',a:S('#4a2a78',`<path d="M40 0 4 220h112L74 0zm206 0-42 220h112L280 0z" fill="#ff9ccf" opacity=".4"/><path d="M124 120h72l64 100H60z" fill="#ff5fa2"/><path d="M136 120h48l34 100H102z" fill="#ffb3d4"/><g ${I}><path d="M122 66q-6-48 38-48t38 48l8 46h-92z" fill="#7a3f24"/><path d="m140 100 20 10 20-10 8 34 34 64q-62 20-124 0l34-64z" fill="#ffd23f"/><circle cx="160" cy="68" r="31" fill="#ffd9b8"/><path d="M129 66q4-34 34-32 26 2 28 32-26-2-36-18-6 14-26 18z" fill="#7a3f24"/><path d="M130 136h60" stroke="#e8353f" stroke-width="9"/></g><circle cx="149" cy="73" r="5" fill="#14213d"/><circle cx="171" cy="73" r="5" fill="#14213d"/><path d="M153 86q7 6 14 0" fill="none" stroke="#e8353f" stroke-width="4" stroke-linecap="round"/><g fill="#ffd23f"><path id="s" d="m52 52 6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z"/><path d="m268 84 5 11 12 2-9 8 2 12-10-6-11 6 2-12-8-8 12-2z"/></g>`)},
+fiesta:{c:'#ff8a1f',a:S('#9be0ff',`<path d="M0 110q60-50 130-14t190-22v146H0z" fill="#57c46a"/><path d="M-6 200q70-70 130-40t100-20 104-34" fill="none" stroke="#14213d" stroke-width="42"/><path d="M-6 200q70-70 130-40t100-20 104-34" fill="none" stroke="#fff3c9" stroke-width="33"/><g ${I} stroke-width="4"><circle cx="40" cy="170" r="13" fill="#e8353f"/><circle cx="84" cy="153" r="13" fill="#2f6fed"/><circle cx="206" cy="152" r="13" fill="#ffd23f"/><circle cx="250" cy="126" r="13" fill="#e8353f"/><circle cx="296" cy="114" r="13" fill="#2f6fed"/></g><g ${I}><path d="m150 62 52 20-14 56-54-16z" fill="#fff"/><path d="m150 62 36-20 48 18-32 22z" fill="#f1f5fb"/><path d="m202 82 32-22-12 54-34 24z" fill="#c9d4e6"/></g><g fill="#14213d"><circle cx="155" cy="84" r="6"/><circle cx="168" cy="101" r="6"/><circle cx="181" cy="118" r="6"/><circle cx="192" cy="61" r="5"/><circle cx="214" cy="88" r="5"/><circle cx="206" cy="112" r="5"/></g><path d="m66 28 10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#ffd23f" ${I}/>`)},
+aventura:{c:'#8a5cf0',a:S('#ffb45e',`<circle cx="160" cy="112" r="52" fill="#fff0b3"/><path d="M0 150 70 74l62 70 54-44 60 50 74-60v130H0z" fill="#b2527a"/><path d="M0 170q80-34 160-8t160-10v68H0z" fill="#5b2f6e"/><g ${I}><path d="M126 176V96h14v12h12V96h16v12h12V96h14v80z" fill="#e6ecf5"/><path d="M150 176v-22q10-16 20 0v22z" fill="#14213d"/><path d="M160 96V56" /><path d="m160 56 32 11-32 12z" fill="#e8353f"/></g>`)},
+otro:{c:'#e8353f',a:S('#ffd23f',`<path d="M0 0h80L0 80zm160 0h80L0 240v-80zm160 0v80L160 240H80z" fill="#ffe27a"/><g ${I}><path d="M92 74h136q44 0 52 74 2 34-24 34-16 0-36-36H100q-20 36-36 36-26 0-24-34 8-74 52-74z" fill="#fff"/><path d="M92 94h16v14h14v16h-14v14H92v-14H78v-16h14z" fill="#14213d"/><circle cx="212" cy="102" r="10" fill="#e8353f"/><circle cx="236" cy="120" r="10" fill="#2f6fed"/></g>`)}};
+const guarda=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const hay=l=>IDIOMAS.some(x=>x[0]===l);
+let L=[guarda('ssa-idioma'),...(navigator.languages||[]).map(l=>l.slice(0,2).toLowerCase())].find(hay)||'es';
+const T=(k,n)=>(TEXTOS[L][k]??TEXTOS.es[k]).replace('{n}',()=>n);
+const pon=(e,k)=>{e.dataset.t=k;e.textContent=T(k)};
+const dice=(g,c)=>{const i=c==='texto'?0:1,v=Object.hasOwn(g.tr||{},L)?g.tr[L]?.[i]:null;return typeof v==='string'&&v?v:g[c]||''};
+const nom=g=>{const v=Object.hasOwn(g.nombres||{},L)?g.nombres[L]:null;return typeof v==='string'&&v?v:g.nombre||''};
+const LOCAL=typeof JUEGOS_LOCALES!=='undefined'&&!window.claude?JUEGOS_LOCALES:null;
+const tipo=g=>TIPOS[Object.hasOwn(TIPOS,g.tipo)?g.tipo:'otro'];
+let espera=null,juegos=[],recs=null,yo=null,puede=true,ocupado=false,listo=false,edit=false,filtro='',db,assets,emb,actual=null,vista=null,editando=null,quitando=null,crono;
+const col=()=>db.collection('juegos');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const boton=(x,c,fn)=>{const b=el('button',c,x);b.type='button';b.onclick=fn;return b};
+const url=s=>{try{const u=new URL(String(s).trim());return u.protocol==='https:'?u:null}catch{return null}};
+const esClaude=u=>u&&(u.hostname==='claude.ai'||u.hostname==='www.claude.ai')&&/artifact/.test(u.pathname);
+const plano=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function avisa(t){$('aviso').textContent=t;$('aviso').hidden=false;clearTimeout(crono);crono=setTimeout(()=>$('aviso').hidden=true,4000)}
+async function copia(g){const u=url(g.enlace);if(!u)return;try{await navigator.clipboard.writeText(u.href);avisa(T('copiado'))}catch{avisa(T('copiaM')+' '+u.href)}}
+const mio=()=>recs?.find(d=>d.id===yo)?.juegos||{};
+const cuenta=g=>(recs||[]).filter(d=>d.juegos&&Object.hasOwn(d.juegos,g.id)&&d.juegos[g.id]===true).length;
+async function recomienda(g){
+ if(ocupado)return;const u=url(g.enlace),ya=mio()[g.id]===true;let copiado=false;
+ if(!ya&&u)try{await navigator.clipboard.writeText(T('msg',nom(g))+' '+u.href);copiado=true}catch{}
+ let guardado=false;
+ if(db&&yo&&recs&&puede){ocupado=true;const j={...mio()};if(ya)delete j[g.id];else j[g.id]=true;
+  try{await db.doc('recomendaciones/'+yo).set({juegos:j});guardado=true}catch(e){console.log(e);puede=false}ocupado=false}
+ if(ya)avisa(guardado?T('recNo',nom(g)):T('error'));
+ else if(copiado)avisa((guardado?T('recOk')+' ':'')+T('copiadoMsg'));
+ else avisa(guardado?T('recOk'):T('copiaM')+' '+(u?.href||''));}
+function botonRec(g){const n=cuenta(g),ya=mio()[g.id]===true,b=boton(T(ya?'recd':'rec')+(n?' · '+n:''),'sun rec',()=>recomienda(g));b.setAttribute('aria-pressed',ya);b.setAttribute('aria-label',nom(g)+': '+T(ya?'recd':'rec')+(n?', '+n:''));return b}
+function maquina(g){
+ const t=tipo(g),li=el('li','maq');li.style.setProperty('--c',t.c);
+ const r=el('div','rot');r.append(Object.assign(el('h2','',nom(g)),{dir:'auto'}));
+ const p=el('div','pan');
+ if(LOCAL?g.portada:/^[\w-]+$/.test(g.portada||'')){const i=el('img');i.alt='';i.onerror=()=>{p.innerHTML=t.a};i.src=(LOCAL?'':'/_blob/')+g.portada;p.append(i)}else p.innerHTML=t.a;
+ const x=el('div','txt');x.append(el('p','',dice(g,'texto')));if(g.jugadores)x.append(el('b','',dice(g,'jugadores')));
+ const m=el('div','man'),j=el('span','joy');j.append(el('i'));const b=boton(T('jugar'),'red',()=>{location.hash='juego-'+g.id});b.setAttribute('aria-label',T('jugar')+': '+nom(g));m.append(j,b);
+ const f=el('div','pie');f.append(botonRec(g),boton(T('copiar'),'',()=>copia(g)));
+ if(edit)f.append(boton(T('editar'),'',()=>abre(g)),boton(T('quitar'),'',()=>{quitando=g;$('dqp').textContent=T('quitaP',nom(g));$('dq').showModal()}));
+ li.append(r,p,x,m,f);return li}
+function pinta(){
+ const q=plano($('q').value),usa=Object.keys(TIPOS).filter(k=>juegos.some(g=>tipo(g)===TIPOS[k]));
+ if(filtro&&!usa.includes(filtro))filtro='';
+ $('chips').replaceChildren(...(usa.length>1?['',...usa]:[]).map(k=>{const b=boton(T(k||'todos'),'',()=>{filtro=k;pinta()});b.setAttribute('aria-pressed',k===filtro);return b}));
+ const v=juegos.filter(g=>(!filtro||tipo(g)===TIPOS[filtro])&&plano(g.nombre+' '+nom(g)+' '+dice(g,'texto')).includes(q));
+ const f=v.map(maquina);
+ if(edit&&listo&&!q&&!filtro){const n=el('li','maq nueva');n.append(el('h2','',T('cabe')),el('p','',T('cabeP')),boton(T('subir'),'sun',()=>abre()));f.push(n)}
+ $('sala').replaceChildren(...f);
+ $('subir').hidden=!(edit&&listo);
+ if(edit)pon($('pie'),'compartir');
+ if(listo){$('estado').hidden=v.length>0;pon($('estado'),juegos.length?'nada':'vacio')}
+}
+function ruta(){
+ const m=location.hash.match(/^#juego-([\w-]+)$/),g=m&&juegos.find(x=>x.id===m[1]);
+ if(m&&!g&&!listo)return;
+ $('salon').hidden=!!g;$('juego').hidden=!g;
+ if(!g){cierra();return}
+ $('jn').textContent=nom(g);const u=url(g.enlace);
+ $('jrec').replaceChildren(botonRec(g));$('jotra').hidden=!!LOCAL||!esClaude(u)||g.sinBorrar===true;$('jotra').onclick=()=>{$('dbp').textContent=T('reP',nom(g));$('dbs').onclick=()=>{$('db').close();reinicia(g,u.href)};$('db').showModal()};$('jcopia').onclick=()=>copia(g);if(u)$('jabre').href=u.href;else $('jabre').removeAttribute('href');
+ const clave=g.id+' '+g.enlace;if(actual===clave)return;
+ cierra();actual=clave;scrollTo(0,0);
+ const d=el('div');d.title=nom(g);
+ if(!u)d.append(el('p','',T('invalido')));
+ else{const a=el('a','btn sun',T('abrir',nom(g)));a.href=u.href;a.target='_blank';a.rel='noopener';d.append(a);if(!LOCAL&&esClaude(u))monta(d,u.href,clave)}
+ $('marco').replaceChildren(d)}
+function reinicia(g,s){
+ const v=vista,ficha=Date.now()+'-'+Math.random().toString(36).slice(2),falla=()=>{clearTimeout(t);espera=null;$('jotra').disabled=false;avisa(T('reMal',nom(g)))};
+ const t=setTimeout(falla,9000);if(!v?.update)return falla();
+ $('jotra').disabled=true;
+ espera=m=>{const x=m?.progresoBorrado?m:m?.data;if(x?.progresoBorrado!==ficha)return;if(x.ok!==true)return falla();
+  clearTimeout(t);espera=null;$('jotra').disabled=false;avisa(T('reOk'));if(vista===v){actual=null;ruta()}};
+ Promise.resolve(v.update({server:'Artifacts',tool:'render_artifact',input:{slug:s,input:{borrarProgreso:ficha}}})).catch(e=>{console.log(e);if(espera)falla()})}
+async function monta(d,s,clave){
+ try{emb=emb||await claude.use('embed');if(!emb?.render||actual!==clave)return;
+ const v=await emb.render(d,{server:'Artifacts',tool:'render_artifact',input:{slug:s}});
+ if(actual!==clave)v?.remove?.();else{vista=v;v?.onMessage?.(m=>{if(vista===v)espera?.(m)})}}catch(e){console.log('embed',e)}}
+function cierra(){actual=null;try{vista?.remove?.()}catch{}vista=null;$('marco').replaceChildren()}
+const CAMPOS={fn:'nombre',fl:'enlace',fd:'texto',ft:'tipo',fj:'jugadores'};
+function abre(g,borrador){
+ editando=g||null;$('f').reset();pon($('dt'),g?'editarT':'subir');
+ for(const k in CAMPOS)$(k).value=borrador?.[k]??g?.[CAMPOS[k]]??(k==='ft'?'aventura':'');
+ $('fil').hidden=!assets;$('fe').hidden=true;$('dlg').showModal()}
+function falla(t,c){$('fe').textContent=t;$('fe').hidden=false;if(c)$(c).focus()}
+$('f').onsubmit=async e=>{e.preventDefault();
+ const n=$('fn').value.trim(),u=url($('fl').value);
+ if(!n)return falla(T('eNombre'),'fn');
+ if(!u)return falla(T('eEnlace'),'fl');
+ if(juegos.some(g=>g.id!==editando?.id&&url(g.enlace)?.href===u.href))return falla(T('eYa'),'fl');
+ $('fok').disabled=true;pon($('fok'),'guardando');$('fe').hidden=true;
+ try{
+  const g={nombre:n,enlace:u.href,texto:$('fd').value.trim(),tipo:$('ft').value,jugadores:$('fj').value.trim(),portada:editando?.portada||'',creado:editando?.creado||Date.now()};
+  if(editando?.tr&&editando.texto===g.texto&&editando.jugadores===g.jugadores)g.tr=editando.tr;
+  if(editando?.nombres&&editando.nombre===g.nombre)g.nombres=editando.nombres;
+  if(editando?.sinBorrar&&editando.enlace===g.enlace)g.sinBorrar=true;
+  const im=$('fi').files[0];if(im&&assets)g.portada=(await assets.upload(im)).id;
+  const id=editando?.id||(plano(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'juego')+'-'+Date.now().toString(36);
+  await db.doc('juegos/'+id).set(g);
+  $('dlg').close();avisa(T(editando?'cambios':'subido'));
+ }catch(x){falla(T('error')+(x?.message?' ('+x.message+')':''))}
+ $('fok').disabled=false;pon($('fok'),'guardar')};
+$('fx').onclick=()=>$('dlg').close();
+$('dbn').onclick=()=>$('db').close();
+$('dqn').onclick=()=>$('dq').close();
+$('dqs').onclick=async()=>{const g=quitando;$('dq').close();try{await db.doc('juegos/'+g.id).delete();avisa(T('quitado'))}catch{avisa(T('error'))}};
+$('subir').onclick=()=>abre();
+$('volver').onclick=()=>{location.hash='salon'};
+$('q').oninput=pinta;
+function traduce(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=T(e.dataset.t);
+ for(const e of document.querySelectorAll('[data-tp]')){e.placeholder=T(e.dataset.tp);if(e.id==='q')e.setAttribute('aria-label',e.placeholder)}
+ const v=$('ft').value;$('ft').replaceChildren(...Object.keys(TIPOS).map(k=>new Option(T(k),k)));if(v)$('ft').value=v;
+ $('idi').setAttribute('aria-label',T('idioma'))}
+$('idi').replaceChildren(...IDIOMAS.map(([k,n])=>new Option(n,k)));$('idi').value=L;
+$('idi').onchange=()=>{L=$('idi').value;try{localStorage.setItem('ssa-idioma',L)}catch{}traduce();pinta();if(listo)ruta()};
+traduce();
+addEventListener('hashchange',ruta);
+const hot=window.claude?.hot;let pend=null;
+hot?.snapshot?.(()=>$('dlg').open?{id:editando?.id||null,v:Object.fromEntries(Object.keys(CAMPOS).map(k=>[k,$(k).value]))}:{});
+hot?.ready?.(d=>{if(d?.v){pend=d;retoma()}});
+function retoma(){if(pend&&edit&&listo&&!$('dlg').open){const p=pend;pend=null;abre(juegos.find(g=>g.id===p.id),p.v)}}
+async function arranca(){
+ if(LOCAL){juegos=LOCAL;puede=false;listo=true;pinta();ruta();return}
+ const lento=setTimeout(()=>{if(!listo)pon($('estado'),'entra')},10000);
+ if(!window.claude?.use)return;
+ claude.use('user').then(async u=>{edit=!!(await u?.isOwner?.());pinta();retoma();yo=await u?.id?.();pinta()}).catch(()=>{});
+ claude.use('assets').then(a=>{assets=a}).catch(()=>{});
+ db=await claude.use('db');
+ if(!db){clearTimeout(lento);pon($('estado'),'entra');return}
+ db.collection('recomendaciones').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;recs=s.docs.map(d=>({...d.data(),id:d.id}));pinta();if(listo)ruta()},e=>console.log(e));
+ col().onSnapshot(s=>{
+  if(!s.docs.length&&s.metadata?.fromCache)return;
+  clearTimeout(lento);juegos=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.creado||0)-(b.creado||0));listo=true;pinta();ruta();retoma()
+ },()=>{clearTimeout(lento);$('estado').hidden=false;pon($('estado'),'noAhora')})}
+arranca().catch(e=>console.log(e));
+}
+</script></body></html>
