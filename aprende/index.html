@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aprende cómo funciona | SSA Games</title>
+<meta name="description" content="Aprende jugando cómo se crean los juegos de SSA Games: qué es un prompt, cómo trabaja la IA, qué es programar y cómo llega una página a internet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head><body>
+<header>
+ <a class="btn" href="../">Volver a los juegos</a>
+ <h1>Aprende cómo funciona</h1>
+ <p>Ya sabes jugar. Ahora descubre qué pasa por dentro: pulsa los botones y mira.</p>
+ <nav aria-label="Lecciones">
+  <a href="#prompt">💌 Del prompt al juego</a><a href="#palabras">🧠 Cómo escribe la IA</a><a href="#programar">🤖 Programar</a><a href="#pagina">🎨 HTML, CSS y JavaScript</a><a href="#bucle">🔁 El bucle del juego</a><a href="#web">🌐 Abrir una página</a><a href="#publicar">🚀 Publicar</a>
+ </nav>
+</header>
+<main>
+<section id="prompt" style="--c:#8a5cf0">
+ <h2>💌 Del prompt al juego</h2>
+ <p>Un <b>prompt</b> es lo que le pides a una IA con tus palabras. Elige tu idea y síguela hasta que se convierta en un juego.</p>
+ <div class="viaje"></div>
+ <p class="nota">Esto es una demostración: aquí no hablas con Claude de verdad.</p>
+</section>
+
+<section id="palabras" style="--c:#ff5fa2">
+ <h2>🧠 Cómo escribe la IA</h2>
+ <p>La IA leyó muchísimos textos y aprendió qué palabras suelen ir juntas. Escribe <b>trocito a trocito</b>: mira lo que ya hay y elige lo que mejor encaja.</p>
+ <div class="pantalla"><p id="frase" class="frase" role="status"></p><div id="opciones"></div></div>
+ <div class="botones"><button id="elige" class="sun">🎲 Que elija la IA</button><button id="otraFrase">Otra frase</button></div>
+ <p id="ayudaFrase" class="nota">Cuanto más larga es la barra, más fácil es que salga esa opción. Los números son inventados para el ejemplo.</p>
+</section>
+
+<section id="programar" style="--c:#28a745">
+ <h2>🤖 Programar es dar instrucciones</h2>
+ <p>Lleva el robot hasta la estrella. Escribe tu programa con las flechas y pulsa <b>Ejecutar</b>. El robot hace exactamente lo que le dices, ¡aunque te equivoques!</p>
+ <div class="pantalla"><div id="mapa" role="img" aria-label="Tablero de 5 columnas y 4 filas"></div></div>
+ <div class="botones" id="flechas"></div>
+ <p class="etiqueta">Tu programa:</p>
+ <ol id="programa"></ol>
+ <div class="botones"><button id="ejecuta" class="red">Ejecutar</button><button id="borra">Borrar la última</button><button id="vacia">Empezar de nuevo</button></div>
+ <p id="diceRobot" class="dice" role="status"></p>
+</section>
+
+<section id="pagina" style="--c:#ff8a1f">
+ <h2>🎨 HTML, CSS y JavaScript</h2>
+ <p>Las páginas web se hacen con tres lenguajes. Enciéndelos y apágalos para ver qué aporta cada uno.</p>
+ <div class="botones" id="capas">
+  <button aria-pressed="true" data-capa="html">🦴 HTML</button><button aria-pressed="false" data-capa="css">👗 CSS</button><button aria-pressed="false" data-capa="js">🧠 JavaScript</button>
+ </div>
+ <div class="pantalla clara"><div id="muestra"></div></div>
+ <p id="diceCapas" class="dice" role="status"></p>
+ <pre id="codigoCapas" tabindex="0" aria-label="Código del ejemplo"></pre>
+</section>
+
+<section id="bucle" style="--c:#2f6fed">
+ <h2>🔁 El bucle del juego</h2>
+ <p>Un juego repite tres pasos sin parar. Cada vuelta dibuja una imagen. Con pocas va a saltos; con muchas, parece que se mueve de verdad.</p>
+ <div class="tres" id="pasosBucle"><span>🎮 Leer</span><span>🧮 Calcular</span><span>🎨 Dibujar</span></div>
+ <div class="pantalla"><canvas id="pelota" width="640" height="220" role="img" aria-label="Una pelota que rebota"></canvas></div>
+ <label for="fps">Imágenes por segundo: <output id="nfps" for="fps">2</output></label>
+ <input id="fps" type="range" min="1" max="60" value="2">
+ <div class="botones"><button id="pausa" class="sun">Empezar</button></div>
+</section>
+
+<section id="web" style="--c:#1597a5">
+ <h2>🌐 ¿Qué pasa al abrir una página?</h2>
+ <p>Escribes <b>ssagames.net</b> y la página aparece enseguida. Vamos a verlo a cámara lenta.</p>
+ <div class="viaje"></div>
+</section>
+
+<section id="publicar" style="--c:#e8353f">
+ <h2>🚀 Del ordenador a todo el mundo</h2>
+ <p>Tu juego ya funciona en casa. ¿Cómo llega a ssagames.net?</p>
+ <div class="viaje"></div>
+</section>
+
+<section class="fin" style="--c:#ffd23f">
+ <h2>⭐ ¡Ya sabes cómo se hace!</h2>
+ <p>Las ideas las pones tú. La IA te ayuda a construirlas, y tú pruebas y decides si están bien.</p>
+ <ul>
+  <li>Pide un cambio cada vez y pruébalo.</li>
+  <li>La IA se equivoca a veces: compruébalo siempre.</li>
+  <li>No escribas tu dirección, tu colegio ni tus contraseñas.</li>
+  <li>Usa la IA con una persona adulta.</li>
+ </ul>
+ <div class="botones"><a class="btn red" href="../">Jugar</a><a class="btn" href="https://github.com/tsubasa431/ssa-games/blob/main/APRENDE.md">Leer la guía completa</a></div>
+</section>
+</main>
+<footer><p>Hecho por SSA Games.<br>© 2026 Samuel Saavedra Amaya, Sarah Saavedra Amaya &amp; Aurora Amaya Contreras</p></footer>
+<script src="aprende.js"></script>
+</body></html>

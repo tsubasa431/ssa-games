@@ -8,6 +8,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 - `idiomas.js`: todos los textos en 12 idiomas.
 - `juegos.js`: la lista de juegos con sus descripciones traducidas.
 - `portadas/`, `cartel.jpg` y `cartel-ancho.jpg`: las imágenes de la página.
+- `aprende/`: la sección «Aprende cómo funciona», con lecciones animadas en español.
 - `juegos/<id>/index.html`: el código completo de cada juego, con todo lo que necesita en su carpeta.
 
 | Juego | Carpeta |
@@ -182,6 +183,8 @@ Si hubiera que conectarlo de nuevo:
 La dirección `www.ssagames.net` no está configurada. Para usarla habría que añadirla en Firebase como otro dominio.
 
 ## Aprende cómo funciona todo
+
+En https://ssagames.net/aprende/ hay lecciones animadas para aprender jugando.
 
 En [**APRENDE.md**](APRENDE.md) hay una guía con diagramas, para empezar desde cero: cómo funciona una página web, qué es programar, cómo están hechos nuestros juegos, y qué son la IA y los agentes.
 
