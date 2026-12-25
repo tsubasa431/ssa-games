@@ -18,6 +18,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 | The Cool Party | `juegos/party/` |
 | Hide and Seek | `juegos/hide-and-seek/` |
 | Monstris | `juegos/monstris/` |
+| Cocina Estrella | `juegos/cocina-estrella/` |
 
 ## Cómo probarla en tu ordenador
 
@@ -184,6 +185,7 @@ La dirección `www.ssagames.net` no está configurada. Para usarla habría que a
 
 - El progreso se guarda en el navegador de cada persona (localStorage). No pasa de un aparato a otro.
 - Estrella de la moda se juega contra rivales automáticas. Para jugar en línea con otras personas haría falta un servidor de salas.
+- En Cocina Estrella se puede jugar solo o por turnos en el mismo aparato. El modo en línea con código solo funciona en la versión de Claude, porque usa sus salas; aquí el juego lo avisa y ofrece jugar por turnos.
 - Las letras Lilita One, Nunito y Baloo 2 vienen de Google Fonts. Sin internet se usa otra letra.
 - `three.min.js` es la biblioteca three.js (licencia MIT, https://threejs.org).
 
