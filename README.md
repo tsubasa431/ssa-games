@@ -128,7 +128,7 @@ flowchart TD
 3. **Google comprueba quién es.** Solo acepta la rama `main` de este repositorio y da un permiso temporal, así que no hay ninguna clave guardada.
 4. **Firebase Hosting recibe los archivos** y publica la nueva versión en https://ssagames.net. `firebase.json` indica qué archivos no se publican.
 
-Suele tardar alrededor de un minuto. Si no ves el cambio, recarga la página: el navegador puede guardar la versión anterior hasta una hora.
+Suele tardar alrededor de un minuto. Después, basta con recargar la página para ver el cambio: `firebase.json` pide al navegador que compruebe siempre si hay una versión nueva.
 
 Para ver si ha funcionado, abre la pestaña [**Actions**](https://github.com/tsubasa431/ssa-games/actions): verde es publicado y rojo es que algo falló. Si falla, la página sigue mostrando la última versión buena.
 
@@ -191,6 +191,6 @@ La dirección `www.ssagames.net` no está configurada. Para usarla habría que a
 
 ## Derechos de autor
 
-© 2026 Samuel Saavedra Amaya y Sarah Saavedra Amaya. Todos los derechos reservados.
+© 2026 Samuel Saavedra Amaya, Sarah Saavedra Amaya y Aurora Amaya Contreras. Todos los derechos reservados.
 
 La biblioteca three.js y las letras de Google Fonts pertenecen a sus autores y conservan sus propias licencias.
