@@ -400,5 +400,78 @@ const JUEGOS_LOCALES=[
    "ja": "Monstris",
    "ko": "Monstris"
   }
+ },
+ {
+  "id": "cocina-estrella",
+  "nombre": "Cocina Estrella",
+  "enlace": "https://ssagames.net/juegos/cocina-estrella/",
+  "progreso": [
+   "cocina-estrella-v1"
+  ],
+  "texto": "Crea tu chef, cocina platos tiernos paso a paso y explora ciudades y mundos mágicos en 3D.",
+  "tipo": "aventura",
+  "jugadores": "1 a 4 jugadores",
+  "portada": "portadas/cocina.jpg",
+  "creado": 7,
+  "tr": {
+   "en": [
+    "Create your chef, cook cute dishes step by step and explore 3D cities and magical worlds.",
+    "1 to 4 players"
+   ],
+   "fr": [
+    "Crée ton chef, cuisine des plats mignons étape par étape et explore des villes et des mondes magiques en 3D.",
+    "1 à 4 joueurs"
+   ],
+   "pt": [
+    "Crie seu chef, cozinhe pratos fofos passo a passo e explore cidades e mundos mágicos em 3D.",
+    "1 a 4 jogadores"
+   ],
+   "de": [
+    "Erstelle deinen Koch, koche Schritt für Schritt niedliche Gerichte und erkunde Städte und magische Welten in 3D.",
+    "1 bis 4 Spieler"
+   ],
+   "it": [
+    "Crea il tuo chef, cucina piatti teneri passo dopo passo ed esplora città e mondi magici in 3D.",
+    "Da 1 a 4 giocatori"
+   ],
+   "ru": [
+    "Создай своего повара, готовь милые блюда шаг за шагом и исследуй города и волшебные миры в 3D.",
+    "От 1 до 4 игроков"
+   ],
+   "ar": [
+    "اصنع طاهيك، واطبخ أطباقًا لطيفة خطوة بخطوة، واستكشف مدنًا وعوالم سحرية ثلاثية الأبعاد.",
+    "من لاعب إلى 4 لاعبين"
+   ],
+   "hi": [
+    "अपना शेफ़ बनाओ, कदम-दर-कदम प्यारे पकवान पकाओ और 3D शहरों और जादुई दुनियाओं में घूमो।",
+    "1 से 4 खिलाड़ी"
+   ],
+   "zh": [
+    "创建你的厨师，一步步做出可爱的美食，探索3D城市和魔法世界。",
+    "1 至 4 名玩家"
+   ],
+   "ja": [
+    "自分のシェフを作って、かわいい料理を順番に作り、3Dの街や魔法の世界を冒険しよう。",
+    "1〜4人"
+   ],
+   "ko": [
+    "나만의 셰프를 만들고, 귀여운 요리를 차근차근 만들며 3D 도시와 마법 세계를 탐험하세요.",
+    "1~4명"
+   ]
+  },
+  "nombres": {
+   "es": "Cocina Estrella",
+   "en": "Star Kitchen",
+   "fr": "Cuisine étoile",
+   "pt": "Cozinha Estrela",
+   "de": "Sternenküche",
+   "it": "Cucina Stella",
+   "ru": "Звёздная кухня",
+   "ar": "مطبخ النجوم",
+   "hi": "स्टार किचन",
+   "zh": "星星厨房",
+   "ja": "スターキッチン",
+   "ko": "스타 키친"
+  }
  }
 ];
