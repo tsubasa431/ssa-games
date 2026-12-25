@@ -17,6 +17,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 | Estrella de la moda (2D y 3D) | `juegos/estrella-de-la-moda/` |
 | The Cool Party | `juegos/party/` |
 | Hide and Seek | `juegos/hide-and-seek/` |
+| Monstris | `juegos/monstris/` |
 
 ## Cómo probarla en tu ordenador
 

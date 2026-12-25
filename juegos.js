@@ -327,5 +327,78 @@ const JUEGOS_LOCALES=[
     "1명"
    ]
   }
+ },
+ {
+  "id": "monstris",
+  "nombre": "Monstris",
+  "enlace": "https://ssagames.net/juegos/monstris/",
+  "progreso": [
+   "monstris:record"
+  ],
+  "texto": "Monstruos que caen como bloques: apílalos, completa líneas y atrápalos a todos.",
+  "tipo": "otro",
+  "jugadores": "1 jugador",
+  "portada": "portadas/monstris.jpg",
+  "creado": 6,
+  "tr": {
+   "en": [
+    "Monsters that fall like blocks: stack them, clear lines and catch them all.",
+    "1 player"
+   ],
+   "fr": [
+    "Des monstres qui tombent comme des blocs : empile-les, complète des lignes et attrape-les tous.",
+    "1 joueur"
+   ],
+   "pt": [
+    "Monstros que caem como blocos: empilhe-os, complete linhas e capture todos.",
+    "1 jogador"
+   ],
+   "de": [
+    "Monster fallen wie Blöcke: Staple sie, räume Reihen ab und fang sie alle.",
+    "1 Spieler"
+   ],
+   "it": [
+    "Mostri che cadono come blocchi: impilali, completa le linee e catturali tutti.",
+    "1 giocatore"
+   ],
+   "ru": [
+    "Монстры падают, как блоки: складывай их, собирай линии и лови всех.",
+    "1 игрок"
+   ],
+   "ar": [
+    "وحوش تسقط مثل المكعبات: كدّسها وأكمل الصفوف واصطدها كلها.",
+    "لاعب واحد"
+   ],
+   "hi": [
+    "ब्लॉकों की तरह गिरते राक्षस: उन्हें जमाओ, लाइनें पूरी करो और सबको पकड़ो।",
+    "1 खिलाड़ी"
+   ],
+   "zh": [
+    "像方块一样落下的怪兽：把它们堆起来，消除整行，全部抓住。",
+    "1 名玩家"
+   ],
+   "ja": [
+    "ブロックのように落ちてくるモンスター。積み上げて列をそろえ、全部つかまえよう。",
+    "1人"
+   ],
+   "ko": [
+    "블록처럼 떨어지는 몬스터: 쌓고 줄을 지워서 모두 잡아 보세요.",
+    "1명"
+   ]
+  },
+  "nombres": {
+   "es": "Monstris",
+   "en": "Monstris",
+   "fr": "Monstris",
+   "pt": "Monstris",
+   "de": "Monstris",
+   "it": "Monstris",
+   "ru": "Monstris",
+   "ar": "Monstris",
+   "hi": "Monstris",
+   "zh": "Monstris",
+   "ja": "Monstris",
+   "ko": "Monstris"
+  }
  }
 ];
