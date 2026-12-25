@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#15111f">
+  <title>Monstris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="logo" aria-label="Monstris">
+        <span class="c-z">M</span><span class="c-o">O</span><span class="c-l">N</span><span class="c-s">S</span><span class="c-i">T</span><span class="c-j">R</span><span class="c-t">I</span><span class="c-z">S</span>
+      </h1>
+      <div class="topbar-actions">
+        <span class="mode">Modo maratón</span>
+        <button class="icon-btn" id="btn-sound" aria-label="Silenciar" title="Sonido (M)">
+          <svg id="ico-sound-on" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+          <svg id="ico-sound-off" hidden aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        </button>
+        <button class="primary-btn" id="btn-pause" title="Pausa (P)">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M8 5v14"/><path d="M16 5v14"/></svg>
+          <span id="pause-label">Pausa</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <div class="side side-left">
+      <section class="card area-hold" aria-label="Reserva">
+        <div class="card-head">
+          <h2>Reserva</h2>
+          <kbd>C</kbd>
+        </div>
+        <button class="mini-well" id="btn-hold" aria-label="Reservar pieza">
+          <canvas id="hold" width="120" height="80"></canvas>
+        </button>
+        <p class="hint" id="hold-name">Vacía</p>
+      </section>
+
+      <section class="card area-stats stats" aria-label="Marcador">
+        <div class="stat stat-wide">
+          <h2>Puntos</h2>
+          <span class="num num-big" id="score">000 000</span>
+        </div>
+        <div class="stat">
+          <h2>Nivel</h2>
+          <span class="num" id="level">01</span>
+        </div>
+        <div class="stat">
+          <h2>Líneas</h2>
+          <span class="num" id="lines">0</span>
+        </div>
+        <div class="stat stat-wide stat-record">
+          <span>Récord</span>
+          <span class="num num-small" id="record">0</span>
+        </div>
+      </section>
+
+      <section class="card card-event area-event" aria-live="polite">
+        <span class="event-title" id="event-title">¡A cazar!</span>
+        <p class="event-text" id="event-text">Completa líneas para atrapar monstruos.</p>
+        <div class="progress">
+          <div class="progress-labels"><span id="next-level">Nivel 2</span><span id="lines-left">faltan 10 líneas</span></div>
+          <div class="bar"><div class="bar-fill" id="bar-fill"></div></div>
+        </div>
+      </section>
+
+      </div>
+
+      <div class="area-board board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Tablero de juego"></canvas>
+        <div class="overlay" id="overlay">
+          <div class="overlay-box">
+            <span class="overlay-title" id="ov-title">MONSTRIS</span>
+            <p class="overlay-text" id="ov-text">Apila monstruos, completa líneas y atrápalos a todos.</p>
+            <button class="go-btn" id="ov-btn">Jugar</button>
+            <p class="overlay-hint" id="ov-hint">o pulsa Enter</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="side side-right">
+      <section class="card area-next" aria-label="Siguientes">
+        <h2><span class="long">Siguientes</span><span class="short">Sig.</span></h2>
+        <canvas id="next" width="120" height="300"></canvas>
+      </section>
+
+      <section class="card area-bestiary" aria-label="Bestiario">
+        <div class="card-head">
+          <h2>Bestiario</h2>
+          <span class="hint">atrapados</span>
+        </div>
+        <ul class="bestiary" id="bestiary"></ul>
+      </section>
+      </div>
+    </main>
+
+    <nav class="touch" aria-label="Controles táctiles">
+      <button class="pad" data-action="left" aria-label="Mover a la izquierda"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="pad" data-action="right" aria-label="Mover a la derecha"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+      <button class="pad" data-action="down" aria-label="Bajar"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="pad" data-action="rotate" aria-label="Girar"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></button>
+      <button class="pad pad-go" data-action="drop" aria-label="Caída rápida"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6 5 5 5-5"/><path d="m7 13 5 5 5-5"/></svg></button>
+    </nav>
+
+    <footer class="keys">
+      <span><kbd>← →</kbd>Mover</span>
+      <span><kbd>↑</kbd><kbd>X</kbd>Girar</span>
+      <span><kbd>Z</kbd>Girar al revés</span>
+      <span><kbd>↓</kbd>Bajar</span>
+      <span><kbd>Espacio</kbd>Caída</span>
+      <span><kbd>C</kbd>Reservar</span>
+      <span><kbd>P</kbd>Pausa</span>
+    </footer>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
