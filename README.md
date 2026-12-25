@@ -205,3 +205,22 @@ En [**APRENDE.md**](APRENDE.md) hay una guía con diagramas, para empezar desde 
 © 2026 Samuel Saavedra Amaya, Sarah Saavedra Amaya y Aurora Amaya Contreras. Todos los derechos reservados.
 
 La biblioteca three.js y las letras de Google Fonts pertenecen a sus autores y conservan sus propias licencias.
+
+## Cómo monetizar el contenido
+
+Estas son opciones para explorar; todavía no están implementadas. Elige una y pruébala con familias o centros antes de construir un sistema de pago.
+
+### 1. Apoyo voluntario de adultos
+Ofrece a madres, padres y otros adultos una forma de apoyar el proyecto. Explica para qué se usa el dinero y qué recibe la persona, si recibe algo. Elige un proveedor, compara sus comisiones y coloca el enlace en una zona dirigida a adultos, no dentro de los juegos.
+
+### 2. Material para familias y docentes
+Prepara guías, actividades imprimibles o recursos para acompañar los juegos. Mantén claro qué es gratuito y qué es de pago; muestra el precio total antes de comprar y dirige la compra a un adulto.
+
+### 3. Licencias para centros
+Propón a colegios o instituciones un paquete de recursos o una licencia de uso. Define alcance, duración, soporte y condiciones por escrito. Valida primero con unos pocos centros qué necesitan y cuánto valoran la propuesta.
+
+### 4. Patrocinios
+Busca organizaciones afines que financien el proyecto a cambio de un reconocimiento claramente identificado. Mantén el patrocinio separado del juego y evita publicidad personalizada o seguimiento dirigido a menores.
+
+### Primer experimento
+Calcula los gastos de alojamiento, desarrollo y soporte; elige una opción, describe la oferta en una página para adultos y consulta su interés. Mide visitas y solicitudes con el mínimo de datos necesario. Revisa privacidad, condiciones y obligaciones aplicables antes de aceptar pagos o publicar anuncios.
