@@ -181,6 +181,10 @@ Si hubiera que conectarlo de nuevo:
 
 La dirección `www.ssagames.net` no está configurada. Para usarla habría que añadirla en Firebase como otro dominio.
 
+## Aprende cómo funciona todo
+
+En [**APRENDE.md**](APRENDE.md) hay una guía con diagramas, para empezar desde cero: cómo funciona una página web, qué es programar, cómo están hechos nuestros juegos, y qué son la IA y los agentes.
+
 ## Para tener en cuenta
 
 - El progreso se guarda en el navegador de cada persona (localStorage). No pasa de un aparato a otro.
