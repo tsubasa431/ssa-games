@@ -184,7 +184,7 @@ La dirección `www.ssagames.net` no está configurada. Para usarla habría que a
 
 ## Aprende cómo funciona todo
 
-En https://ssagames.net/aprende/ hay lecciones animadas para aprender jugando.
+En https://ssagames.net/aprende/ hay lecciones animadas para aprender jugando y un reto con preguntas, puntos e insignias.
 
 En [**APRENDE.md**](APRENDE.md) hay una guía con diagramas, para empezar desde cero: cómo funciona una página web, qué es programar, cómo están hechos nuestros juegos, y qué son la IA y los agentes.
 

@@ -8,8 +8,10 @@ header{padding-block:22px 10px}
 h1,h2{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0}
 h1{font-size:clamp(38px,8vw,60px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;margin-top:20px}
 header p{font-size:20px;font-weight:800;margin:10px 0 16px}
-nav{display:flex;flex-wrap:wrap;gap:8px}
-nav a{background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;font-weight:800;font-size:16px}
+nav div{display:flex;flex-wrap:wrap;gap:8px}
+header nav p{font-size:17px;margin:12px 0 6px}
+nav>.btn{margin-top:18px}
+nav div a{background:var(--ink);color:#fff;border-radius:12px;padding:9px 14px;text-decoration:none;font-weight:800;font-size:16px}
 button,.btn{font:400 18px/1.1 "Lilita One",system-ui,sans-serif;min-height:46px;padding:9px 18px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button:active,.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 button:disabled{opacity:.5;cursor:default}
@@ -93,4 +95,34 @@ input[type=range]{width:100%;height:44px;accent-color:var(--c)}
 .fin li{margin-block:6px}
 footer{border-top:8px solid var(--ink);background:conic-gradient(light-dark(#ffd23f,#8f6a08) 25%,light-dark(#fff3c9,#3a2c08) 0 50%,light-dark(#ffd23f,#8f6a08) 0 75%,light-dark(#fff3c9,#3a2c08) 0) 0 0/76px 76px;padding:30px 16px;margin-top:40px}
 footer p{max-width:868px;width:fit-content;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;font-size:16px}
+h3{font:400 24px/1.2 "Lilita One",system-ui,sans-serif;margin:0 0 14px}h3:focus{outline:none;box-shadow:none}
+#laboratorio{text-align:center;min-height:330px}#laboratorio p{margin:0 0 10px}#laboratorio .botones{justify-content:center}
+.monstruo svg{width:150px;height:150px;animation:sale .4s both}
+.adivina{font-weight:800;font-size:20px}
+.fichas{list-style:none;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fichas li{border:3px solid var(--c);border-radius:14px;padding:10px 14px}.fichas b{display:block;font-size:21px}
+#diario{margin:0;padding-left:26px;min-height:168px}#diario li{animation:sale .4s both}
+.pantalla .etiqueta{margin:0 0 6px}
+.ide{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.ide pre{min-height:0}.ancho{grid-column:1/-1}
+.webFalsa{background:#fff;border-radius:12px;padding:20px;text-align:center}
+.webFalsa span{display:inline-block;color:var(--ink);font:400 22px "Lilita One",sans-serif;border:3px solid var(--ink);border-radius:14px;padding:10px 26px;transition:background .6s}
+#consola{height:190px;overflow:auto;font:15px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;border-top:2px solid #4b628c;padding-top:8px}
+#consola .orden{color:#7dff8a}
+#cinta{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#cinta li{border:4px solid #7c8aa5;border-radius:16px;padding:12px;text-align:center;display:grid;gap:4px;align-content:start;transition:border-color .3s}
+#cinta i{font-style:normal;font-size:40px;line-height:1.2}
+#cinta .ahora{border-color:var(--sun)}#cinta .ahora i{animation:tiembla .4s infinite}
+#cinta .bien{border-color:#28a745}#cinta .mal{border-color:var(--red)}#cinta .nada{opacity:.6}
+.respuestas{display:grid;gap:10px}.respuestas button{justify-content:flex-start;text-align:left;font:800 18px/1.3 Nunito,system-ui,sans-serif}
+.respuestas button:disabled{opacity:.6}.respuestas .buena,.respuestas .buena:disabled{background:#7dff8a;opacity:1}.respuestas .mala{background:#ffb3b8}
+#zonaReto{min-height:300px}#zonaReto .nota{margin:0 0 10px}.premio{animation:premio .8s both;color:var(--sun)}
+@keyframes premio{from{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.1) rotate(3deg)}}
+#reto .etiqueta{margin-top:20px}
+#vitrina{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+#vitrina li{border:3px dashed #7c8aa5;border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}
+#vitrina i{font-style:normal;font-size:46px;line-height:1.2}#vitrina small{font-size:15px}
+#vitrina .ganada{border:3px solid var(--ink);background:var(--sun);color:var(--ink)}
+#caras button{font-size:26px;min-width:56px}
+#tarjeta{display:block;width:min(100%,380px);height:auto;border-radius:20px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{animation:none!important;transition:none!important}}

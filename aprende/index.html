@@ -10,7 +10,10 @@
  <h1>Aprende cómo funciona</h1>
  <p>Ya sabes jugar. Ahora descubre qué pasa por dentro: pulsa los botones y mira.</p>
  <nav aria-label="Lecciones">
-  <a href="#prompt">💌 Del prompt al juego</a><a href="#palabras">🧠 Cómo escribe la IA</a><a href="#programar">🤖 Programar</a><a href="#pagina">🎨 HTML, CSS y JavaScript</a><a href="#bucle">🔁 El bucle del juego</a><a href="#web">🌐 Abrir una página</a><a href="#publicar">🚀 Publicar</a>
+  <p>La IA</p><div><a href="#prompt">💌 Del prompt al juego</a><a href="#ia">✨ Qué es la IA</a><a href="#palabras">🧠 Cómo escribe</a><a href="#chats">💬 Claude, ChatGPT y Gemini</a><a href="#agente">🕵️ Agentes</a></div>
+  <p>El código</p><div><a href="#programar">🤖 Programar</a><a href="#pagina">🎨 HTML, CSS y JavaScript</a><a href="#bucle">🔁 El bucle</a></div>
+  <p>Internet</p><div><a href="#web">🌐 Abrir una página</a><a href="#github">🔑 Enviar código</a><a href="#publicar">🚀 Publicar</a><a href="#pipeline">🏭 Pipelines</a></div>
+  <a class="btn sun" href="#reto">🏆 Hacer el reto y ganar insignias</a>
  </nav>
 </header>
 <main>
@@ -21,12 +24,38 @@
  <p class="nota">Esto es una demostración: aquí no hablas con Claude de verdad.</p>
 </section>
 
+<section id="ia" style="--c:#7dff8a">
+ <h2>✨ ¿Qué es la IA?</h2>
+ <p>La <b>inteligencia artificial</b> son programas que aprenden con ejemplos, en vez de seguir solo reglas escritas a mano. ¡Entrena una tú!</p>
+ <p>Piensa una regla secreta, por ejemplo: «los que tienen cuernos comen pizza». Contesta siguiendo tu regla y mira si la máquina la descubre.</p>
+ <div class="pantalla" id="laboratorio"></div>
+ <p class="nota">Esta máquina es pequeña, pero aprende de verdad con tus respuestas. Las IA grandes usan muchísimos más ejemplos.</p>
+</section>
+
 <section id="palabras" style="--c:#ff5fa2">
  <h2>🧠 Cómo escribe la IA</h2>
  <p>La IA leyó muchísimos textos y aprendió qué palabras suelen ir juntas. Escribe <b>trocito a trocito</b>: mira lo que ya hay y elige lo que mejor encaja.</p>
  <div class="pantalla"><p id="frase" class="frase" role="status"></p><div id="opciones"></div></div>
  <div class="botones"><button id="elige" class="sun">🎲 Que elija la IA</button><button id="otraFrase">Otra frase</button></div>
  <p id="ayudaFrase" class="nota">Cuanto más larga es la barra, más fácil es que salga esa opción. Los números son inventados para el ejemplo.</p>
+</section>
+
+<section id="chats" style="--c:#ffd23f">
+ <h2>💬 Claude, ChatGPT y Gemini</h2>
+ <p>Son asistentes de IA de empresas distintas. Cada uno tiene su estilo, pero por dentro la idea se parece mucho.</p>
+ <ul class="fichas"><li><b>Claude</b>lo hace Anthropic</li><li><b>ChatGPT</b>lo hace OpenAI</li><li><b>Gemini</b>lo hace Google</li></ul>
+ <div class="viaje"></div>
+ <p class="nota">Todos tienen una edad mínima. Úsalos con una persona adulta.</p>
+</section>
+
+<section id="agente" style="--c:#1597a5">
+ <h2>🕵️ ¿Qué es un agente?</h2>
+ <p>Un chat contesta con palabras. Un <b>agente</b> también usa herramientas y sigue trabajando hasta cumplir una misión. Ahora el agente eres tú.</p>
+ <p><b>Tu misión:</b> cambiar un botón rojo a verde.</p>
+ <p id="diceAgente" class="dice" role="status"></p>
+ <div class="botones" id="herramientas"></div>
+ <div class="pantalla"><p class="etiqueta">Lo que has hecho:</p><ol id="diario"></ol></div>
+ <div class="botones"><button id="otraMision" class="sun" hidden>Repetir la misión</button></div>
 </section>
 
 <section id="programar" style="--c:#28a745">
@@ -67,10 +96,50 @@
  <div class="viaje"></div>
 </section>
 
+<section id="github" style="--c:#8a5cf0">
+ <h2>🔑 ¿Cómo envía Claude código a GitHub?</h2>
+ <p>Un <b>IDE</b> es un programa para escribir código, como VS Code. Desde ahí puedes enviar tu código a GitHub con unas órdenes. Claude Code usa <b>las mismas órdenes</b>, si tú le das permiso.</p>
+ <div class="botones" id="quien"><button data-quien="tu" aria-pressed="true">🧒 Lo haces tú</button><button data-quien="claude" aria-pressed="false">🧠 Lo hace Claude Code</button></div>
+ <p id="diceIde" class="dice" role="status"></p>
+ <div class="botones" id="accionesIde"></div>
+ <div class="pantalla ide">
+  <div><p class="etiqueta">Editor</p><pre id="editor"></pre></div>
+  <div><p class="etiqueta">La página publicada</p><div class="webFalsa"><span id="webFalsa" role="img"></span></div></div>
+  <div class="ancho"><p class="etiqueta">Terminal</p><div id="consola" tabindex="0" role="log" aria-label="Terminal"></div></div>
+ </div>
+ <p class="nota">Es una demostración: no cambia la página de verdad. <b>¿Quieres hacerlo en serio?</b> Hace falta una cuenta de GitHub, que se puede tener desde los 13 años (en algunos países, más). Si tienes menos, hazlo con una persona adulta y su cuenta.</p>
+</section>
+
 <section id="publicar" style="--c:#e8353f">
  <h2>🚀 Del ordenador a todo el mundo</h2>
  <p>Tu juego ya funciona en casa. ¿Cómo llega a ssagames.net?</p>
  <div class="viaje"></div>
+</section>
+
+<section id="pipeline" style="--c:#ff8a1f">
+ <h2>🏭 ¿Qué es un pipeline?</h2>
+ <p>Es como una cinta de una fábrica: el código pasa por varios pasos, siempre en el mismo orden. <b>GitHub Actions</b> es el robot que mueve la cinta cada vez que alguien hace push.</p>
+ <div class="botones"><button id="arranca" class="sun">⬆️ Hacer push</button><button id="arrancaMal">💥 ¿Y si algo falla?</button></div>
+ <ol id="cinta"></ol>
+ <p id="dicePipeline" class="dice" role="status">Estos son los pasos de verdad de SSA Games. Haz push para verlos trabajar.</p>
+ <p class="nota">Muchos equipos añaden otro paso que prueba el código antes de publicarlo.</p>
+</section>
+
+<section id="reto" style="--c:#ffd23f">
+ <h2>🏆 El reto</h2>
+ <p>Tres temas y cuatro preguntas en cada uno. Si aciertas a la primera ganas 10 puntos; a la segunda, 5. Con 30 puntos en un tema consigues su insignia, y con las tres, un premio sorpresa.</p>
+ <div id="zonaReto" class="pantalla"></div>
+ <p class="etiqueta">Tus insignias: <span id="marcador"></span></p>
+ <ul id="vitrina"></ul>
+ <div id="compartir" hidden>
+  <p class="etiqueta">Elige tu dibujo y comparte tu tarjeta:</p>
+  <div class="botones" id="caras"></div>
+  <img id="tarjeta" width="1080" height="1080" alt="">
+  <div class="botones"><button id="comparte" class="sun" hidden>Compartir</button><button id="descarga">Descargar la imagen</button><button id="copia">Copiar un mensaje</button></div>
+  <p id="diceCompartir" class="dice" role="status"></p>
+  <p class="nota">La tarjeta no lleva tu nombre ni tus datos. Antes de compartirla, pregunta a una persona adulta.</p>
+ </div>
+ <div class="botones"><button id="borraReto">Borrar mis puntos</button></div>
 </section>
 
 <section class="fin" style="--c:#ffd23f">
@@ -87,4 +156,6 @@
 </main>
 <footer><p>Hecho por SSA Games.<br>© 2026 Samuel Saavedra Amaya, Sarah Saavedra Amaya &amp; Aurora Amaya Contreras</p></footer>
 <script src="aprende.js"></script>
+<script src="ia.js"></script>
+<script src="preguntas.js"></script>
 </body></html>

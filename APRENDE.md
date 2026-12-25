@@ -1,5 +1,7 @@
 # Aprende cómo funciona todo
 
+¿Prefieres aprender jugando? Hay lecciones animadas y un reto con insignias en https://ssagames.net/aprende/.
+
 Esta guía explica, paso a paso, qué hay detrás de https://ssagames.net y de nuestros juegos. No hace falta saber nada antes de empezar.
 
 1. [¿Cómo funciona una página web?](#1-cómo-funciona-una-página-web)
@@ -51,7 +53,7 @@ flowchart TD
     E --> F["🎮 Todos ven el cambio"]
 ```
 
-El robot trabaja solo cada vez que cambia la rama `main`, que es la versión oficial del proyecto. Los detalles están en [Cómo se publica la página](README.md#cómo-se-publica-la-página).
+El robot trabaja solo cada vez que cambia la rama `main`, que es la versión oficial del proyecto. Sus pasos forman un **pipeline**: como en la cinta de una fábrica, van siempre en el mismo orden y, si uno falla, la cinta se para y la página se queda con la versión anterior. Los detalles están en [Cómo se publica la página](README.md#cómo-se-publica-la-página).
 
 ## 3. ¿Cómo funciona un dominio?
 
@@ -266,6 +268,32 @@ flowchart TD
 
 **Claude Code** es un agente para programar. Le explicamos lo que queremos con nuestras palabras; lee el proyecto, escribe el código y lo prueba. Las ideas, las decisiones y la última palabra son nuestras.
 
+### Claude, ChatGPT y Gemini
+
+Son asistentes de IA de empresas distintas: **Claude** es de Anthropic, **ChatGPT** es de OpenAI y **Gemini** es de Google. Por dentro la idea se parece: un modelo aprende patrones con muchísimos textos, practica para dar respuestas útiles y después contesta trocito a trocito.
+
+### ¿Cómo puede Claude enviar código a GitHub?
+
+Un **IDE** es un programa para escribir código, como VS Code. Desde ahí, cualquier persona puede enviar sus cambios con estas órdenes:
+
+```bash
+git add .
+git commit -m "Cambio el color del botón"
+git push
+```
+
+Claude Code usa **las mismas órdenes**. GitHub solo las acepta si la cuenta tiene permiso, y ese permiso lo da una persona.
+
+```mermaid
+flowchart LR
+    A["🧒 Tú, desde el IDE"] -->|"git push"| C{"🔑 GitHub<br/>¿tiene permiso?"}
+    B["🧠 Claude Code,<br/>con tu permiso"] -->|"git push"| C
+    C -->|"Sí"| D["📦 Código guardado"]
+    C -->|"No"| E["✋ Rechazado"]
+```
+
+Para tener una cuenta de GitHub hay que tener al menos 13 años (en algunos países, más). Si tienes menos, hazlo con una persona adulta y su cuenta.
+
 ### Cómo pedir bien las cosas
 
 | Poco claro | Mucho mejor |
@@ -314,7 +342,9 @@ flowchart TD
 | **Commit** | Punto guardado en la historia del proyecto |
 | **DNS** | La agenda que convierte nombres en números |
 | **Dominio** | El nombre de una página, como `ssagames.net` |
+| **IDE** | Programa para escribir código, como VS Code |
 | **Navegador** | Programa para ver páginas web |
+| **Pipeline** | Pasos automáticos que sigue el código hasta publicarse |
 | **Publicar** (*deploy*) | Poner una versión nueva en internet |
 | **Repositorio** | La carpeta del proyecto con toda su historia |
 | **Servidor** | Ordenador que entrega páginas a quien las pide |

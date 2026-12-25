@@ -55,7 +55,10 @@ function viaje(raiz, nodos, pasos) {
   }
   addEventListener('resize', coloca);
   ve(0);
+  return ve;
 }
+
+let desbloqueaUnicornio = () => {}; // el premio del reto (preguntas.js)
 
 // 1. Del prompt al juego
 {
@@ -175,7 +178,7 @@ function viaje(raiz, nodos, pasos) {
     return () => cancelAnimationFrame(cuadro);
   };
 
-  viaje(document.querySelector('#prompt .viaje'), [['🧒', 'Tú'], ['🧠', 'Claude'], ['🔧', 'Herramientas'], ['🎮', 'Tu juego']], [
+  const ve = viaje(document.querySelector('#prompt .viaje'), [['🧒', 'Tú'], ['🧠', 'Claude'], ['🔧', 'Herramientas'], ['🎮', 'Tu juego']], [
     { en: 0, paquete: '💡', texto: '1. Tú tienes la idea. Elige las piezas y mira cómo cambia tu prompt.', pinta: elige, boton: 'Enviar a Claude' },
     { en: 1, paquete: '💌', texto: '2. Tu prompt viaja por internet hasta los ordenadores donde funciona Claude.', pinta: p => { p.append(crea('p', 'miPrompt', prompt())); } },
     { en: 1, paquete: '🧩', texto: '3. Lo divide en trocitos y los convierte en números, porque los ordenadores trabajan con números.', pinta: trocea },
@@ -184,6 +187,11 @@ function viaje(raiz, nodos, pasos) {
     { en: 2, paquete: '🔍', texto: '6. Lo prueba. Si algo falla, lo arregla y vuelve a probar.', pinta: lista(() => ['❌ Prueba 1: salta, ¡pero no vuelve a bajar!', '🔧 Arreglo: añadir la gravedad', '✅ Prueba 2: salta y baja']) },
     { en: 3, paquete: '🎉', texto: '7. ¡Listo! Ahora te toca a ti: juega y decide qué quieres mejorar.', pinta: juega }
   ]);
+  desbloqueaUnicornio = () => {
+    if (IDEAS.heroe.lista.length > 3) return;
+    IDEAS.heroe.lista.push(['🦄', 'un unicornio', 'unicornio']);
+    ve(0);
+  };
 }
 
 // 2. Cómo escribe la IA
