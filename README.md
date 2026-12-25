@@ -208,6 +208,8 @@ La biblioteca three.js y las letras de Google Fonts pertenecen a sus autores y c
 
 ## Cómo monetizar el contenido
 
+[Ver la página web para adultos](https://ssagames.net/monetizacion/)
+
 Estas son opciones para explorar; todavía no están implementadas. Elige una y pruébala con familias o centros antes de construir un sistema de pago.
 
 ### 1. Apoyo voluntario de adultos
