@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// Quién puede leer y escribir en la base de datos.
+// Un perfil no tiene nombre ni correo. Su dirección es la huella (SHA-256) del código secreto:
+// solo quien tiene el código puede calcularla.
+service cloud.firestore {
+  match /databases/{base}/documents {
+
+    // Las personas administradoras se añaden a mano en la consola: admins/<UID>
+    function esAdmin() {
+      return request.auth != null
+        && exists(/databases/$(base)/documents/admins/$(request.auth.uid));
+    }
+    function entre(n, minimo, maximo) {
+      return n is int && n >= minimo && n <= maximo;
+    }
+    // Todo son números de listas cerradas: así nadie puede guardar textos
+    function perfilValido(p) {
+      return p.keys().hasOnly(['animal', 'adjetivo', 'puntos', 'creado', 'visto'])
+        && p.keys().hasAll(['animal', 'adjetivo', 'puntos', 'creado', 'visto'])
+        && entre(p.animal, 0, 11)
+        && entre(p.adjetivo, 0, 15)
+        && p.puntos is map
+        && p.puntos.keys().hasOnly(['ia', 'codigo', 'internet'])
+        && p.puntos.keys().hasAll(['ia', 'codigo', 'internet'])
+        && entre(p.puntos.ia, 0, 40)
+        && entre(p.puntos.codigo, 0, 40)
+        && entre(p.puntos.internet, 0, 40)
+        && p.visto == request.time;
+    }
+
+    match /perfiles/{huella} {
+      allow get: if huella.matches('^[0-9a-f]{64}$') || esAdmin();
+      allow list: if esAdmin();
+      allow create: if huella.matches('^[0-9a-f]{64}$')
+        && perfilValido(request.resource.data)
+        && request.resource.data.creado == request.time;
+      allow update: if perfilValido(request.resource.data)
+        && request.resource.data.creado == resource.data.creado;
+      allow delete: if huella.matches('^[0-9a-f]{64}$') || esAdmin();
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write, list: if false;
+    }
+  }
+}

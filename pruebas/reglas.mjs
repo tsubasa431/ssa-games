@@ -1,0 +1,40 @@
+// Comprueba firestore.rules contra el simulador: intenta cosas permitidas y prohibidas.
+// Uso: firebase emulators:exec --only firestore --project demo-ssagames "node pruebas/reglas.mjs"
+const DOCS = 'projects/demo-ssagames/databases/(default)/documents', URL_ = 'http://127.0.0.1:8080/v1/' + DOCS;
+const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+const pase = uid => `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: uid, user_id: uid, aud: 'demo-ssagames', iss: 'https://securetoken.google.com/demo-ssagames', iat: 1, exp: 9999999999, firebase: { sign_in_provider: 'google.com' } })}.`;
+const pide = async (ruta, o = {}, quien) => (await fetch(URL_ + ruta, { ...o, headers: { 'Content-Type': 'application/json', ...(quien && { Authorization: 'Bearer ' + quien }) } })).status;
+const n = x => ({ integerValue: String(x) });
+const id = c => c.repeat(64);
+const campos = (c = {}) => ({ animal: n(1), adjetivo: n(2), puntos: { mapValue: { fields: { ia: n(10), codigo: n(0), internet: n(40) } } }, ...c });
+const puntos = p => ({ puntos: { mapValue: { fields: p } } });
+const escribe = (doc, fields, { nuevo = true, horas = nuevo ? ['creado', 'visto'] : ['visto'], mascara = Object.keys(fields) } = {}) => pide(':commit', { method: 'POST', body: JSON.stringify({ writes: [{ update: { name: `${DOCS}/${doc}`, fields }, updateMask: { fieldPaths: mascara }, updateTransforms: horas.map(h => ({ fieldPath: h, setToServerValue: 'REQUEST_TIME' })) }] }) });
+let mal = 0;
+const espera = async (que, promesa, bueno) => { const s = await promesa, ok = s === bueno; if (!ok) mal++; console.log(ok ? 'ok  ' : 'FALLO', que, ok ? '' : `(${s}, se esperaba ${bueno})`); };
+const SI = 200, NO = 403;
+
+await espera('preparar admin', pide('/admins/jefe', { method: 'PATCH', body: '{"fields":{}}' }, 'owner'), SI);
+await espera('crear perfil', escribe('perfiles/' + id('a'), campos()), SI);
+await espera('leer con la huella', pide('/perfiles/' + id('a')), SI);
+await espera('actualizar', escribe('perfiles/' + id('a'), campos({ animal: n(3) }), { nuevo: false }), SI);
+await espera('listar sin permiso', pide('/perfiles'), NO);
+await espera('listar con otra cuenta', pide('/perfiles', {}, pase('otra')), NO);
+await espera('listar como admin', pide('/perfiles', {}, pase('jefe')), SI);
+await espera('huella corta', escribe('perfiles/abc', campos()), NO);
+await espera('texto en el apodo', escribe('perfiles/' + id('b'), campos({ adjetivo: { stringValue: 'Ana' } })), NO);
+await espera('campo de más', escribe('perfiles/' + id('b'), campos({ nombre: { stringValue: 'Ana' } })), NO);
+await espera('campo de menos', escribe('perfiles/' + id('b'), { animal: n(1), adjetivo: n(1) }), NO);
+await espera('animal que no existe', escribe('perfiles/' + id('b'), campos({ animal: n(12) })), NO);
+await espera('puntos de más', escribe('perfiles/' + id('b'), campos(puntos({ ia: n(41), codigo: n(0), internet: n(0) }))), NO);
+await espera('puntos negativos', escribe('perfiles/' + id('b'), campos(puntos({ ia: n(-1), codigo: n(0), internet: n(0) }))), NO);
+await espera('tema inventado', escribe('perfiles/' + id('b'), campos(puntos({ ia: n(1), codigo: n(0), internet: n(0), x: n(1) }))), NO);
+await espera('fecha falsa', escribe('perfiles/' + id('b'), campos({ creado: { timestampValue: '2020-01-01T00:00:00Z' } }), { horas: ['visto'] }), NO);
+await espera('cambiar la fecha de creación', escribe('perfiles/' + id('a'), campos()), NO);
+await espera('hacerse admin', pide('/admins/otra', { method: 'PATCH', body: '{"fields":{}}' }, pase('otra')), NO);
+await espera('ver si otra persona es admin', pide('/admins/jefe', {}, pase('otra')), NO);
+await espera('listar admins siendo admin', pide('/admins', {}, pase('jefe')), NO);
+await espera('escribir en otro sitio', pide('/cosas/a', { method: 'PATCH', body: '{"fields":{}}' }, pase('jefe')), NO);
+await espera('borrar con la huella', pide('/perfiles/' + id('a'), { method: 'DELETE' }), SI);
+await espera('admin borra', pide('/perfiles/' + id('c'), { method: 'DELETE' }, pase('jefe')), SI);
+console.log(mal ? `${mal} fallos` : 'Todo bien');
+process.exit(mal ? 1 : 0);

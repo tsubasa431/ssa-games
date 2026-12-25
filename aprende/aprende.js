@@ -187,9 +187,11 @@ let desbloqueaUnicornio = () => {}; // el premio del reto (preguntas.js)
     { en: 2, paquete: '🔍', texto: '6. Lo prueba. Si algo falla, lo arregla y vuelve a probar.', pinta: lista(() => ['❌ Prueba 1: salta, ¡pero no vuelve a bajar!', '🔧 Arreglo: añadir la gravedad', '✅ Prueba 2: salta y baja']) },
     { en: 3, paquete: '🎉', texto: '7. ¡Listo! Ahora te toca a ti: juega y decide qué quieres mejorar.', pinta: juega }
   ]);
-  desbloqueaUnicornio = () => {
-    if (IDEAS.heroe.lista.length > 3) return;
-    IDEAS.heroe.lista.push(['🦄', 'un unicornio', 'unicornio']);
+  desbloqueaUnicornio = si => {
+    const lista = IDEAS.heroe.lista;
+    if (si === lista.length > 3) return;
+    if (si) lista.push(['🦄', 'un unicornio', 'unicornio']);
+    else { lista.pop(); elegido.heroe = Math.min(elegido.heroe, 2); }
     ve(0);
   };
 }

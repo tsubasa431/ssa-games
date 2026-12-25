@@ -1,6 +1,7 @@
 /* Colores y formas: los mismos que en la página principal */
 :root{color-scheme:light dark;--wall:light-dark(#1fb6c4,#0c4353);--wall2:light-dark(#18a5b3,#0a3a48);--onwall:light-dark(#14213d,#eefcff);--ink:#14213d;--sun:#ffd23f;--red:#e8353f;--panel:light-dark(#fff,#16283a);--ptext:light-dark(#14213d,#eefcff)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:repeating-linear-gradient(90deg,var(--wall) 0 70px,var(--wall2) 70px 140px);color:var(--onwall);font:600 18px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 header,main{width:100%;max-width:900px;margin-inline:auto;padding-inline:16px}
@@ -118,7 +119,11 @@ h3{font:400 24px/1.2 "Lilita One",system-ui,sans-serif;margin:0 0 14px}h3:focus{
 .respuestas button:disabled{opacity:.6}.respuestas .buena,.respuestas .buena:disabled{background:#7dff8a;opacity:1}.respuestas .mala{background:#ffb3b8}
 #zonaReto{min-height:300px}#zonaReto .nota{margin:0 0 10px}.premio{animation:premio .8s both;color:var(--sun)}
 @keyframes premio{from{transform:scale(.3) rotate(-8deg);opacity:0}60%{transform:scale(1.1) rotate(3deg)}}
-#reto .etiqueta{margin-top:20px}
+#reto .etiqueta{margin-top:20px}#reto .pantalla .etiqueta{margin-top:14px}
+#perfil{margin-bottom:22px}#perfil .nota{margin-top:10px}#zonaPerfil p{margin:0 0 10px}.cara{font-size:26px;min-width:56px}
+.codigo{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font:800 20px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;user-select:all}
+input:not([type=range]){font:600 18px/1.3 Nunito,system-ui,sans-serif;min-height:48px;width:100%;padding:9px 14px;border-radius:14px;border:3px solid var(--ink);background:#fff;color:var(--ink)}
+a:not([class]){color:inherit}
 #vitrina{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
 #vitrina li{border:3px dashed #7c8aa5;border-radius:16px;padding:12px;text-align:center;display:grid;gap:2px}
 #vitrina i{font-style:normal;font-size:46px;line-height:1.2}#vitrina small{font-size:15px}

@@ -1,3 +1,6 @@
+// Lo que usa perfil.js para guardar el progreso en la nube
+const reto = { lee: null, pon: null, alCambiar: null };
+
 // El reto: preguntas, puntos, insignias y la imagen para compartir.
 // Cada pregunta: [pregunta, respuesta buena, mala, mala, explicación]
 {
@@ -61,6 +64,7 @@
     const antes = insignias().length;
     puntos[k] = Math.max(puntos[k], suma);
     guarda();
+    reto.alCambiar?.({ ...puntos });
     const nueva = insignias().length > antes, t = TEMAS[k];
     const h = titulo(suma >= PARA_INSIGNIA ? `${t.dibujo} ¡${suma} puntos! ${nueva ? 'Has ganado una insignia: ' + t.insignia : 'La insignia es tuya'}` : `${suma} puntos. ¡Ya casi!`);
     if (nueva) h.className = 'premio';
@@ -80,7 +84,7 @@
   }
 
   // El premio por tener las tres insignias: un personaje nuevo (está en aprende.js)
-  function premia() { if (insignias().length === 3) desbloqueaUnicornio(); }
+  function premia() { desbloqueaUnicornio(insignias().length === 3); }
 
   function pintaPremios() {
     $('marcador').textContent = `${total()} de ${MAXIMO * 3} puntos`;
@@ -134,14 +138,21 @@
   $('descarga').onclick = () => { const a = crea('a'); a.href = $('tarjeta').src; a.download = 'mi-insignia-ssa-games.png'; a.click(); avisa('Imagen descargada.'); };
   $('copia').onclick = async () => { try { await navigator.clipboard.writeText(mensaje()); avisa('Mensaje copiado. Pégalo donde quieras.'); } catch { avisa(mensaje()); } };
   $('borraReto').onclick = () => {
-    if (!confirm('¿Borrar los puntos y las insignias de este aparato?')) return;
+    if (!confirm('¿Borrar tus puntos y tus insignias?')) return;
     for (const k in puntos) puntos[k] = 0;
-    guarda(); menu(); pintaPremios(); avisa('');
+    guarda(); menu(); pintaPremios(); premia(); avisa('');
+    reto.alCambiar?.({ ...puntos }, true);
   };
   $('caras').append(...CARAS.map(x => {
     const b = boton(x, '', () => { cara = x; guarda(); [...$('caras').children].forEach(o => o.setAttribute('aria-pressed', o === b)); tarjeta(); });
     b.setAttribute('aria-pressed', x === cara);
     return b;
   }));
+  reto.lee = () => ({ ...puntos });
+  reto.pon = nuevos => {
+    if (Object.keys(puntos).every(k => puntos[k] === nuevos[k])) return;
+    for (const k in puntos) puntos[k] = nuevos[k];
+    guarda(); pintaPremios(); premia();
+  };
   menu(); pintaPremios(); premia();
 }

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Administración | SSA Games</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../aprende/estilo.css"><link rel="stylesheet" href="admin.css">
+</head><body>
+<header><a class="btn" href="../">Volver a los juegos</a><h1>Administración</h1></header>
+<main><section style="--c:#e8353f">
+ <p id="dice" class="dice" role="status">Cargando…</p>
+ <div class="botones"><button id="entra" class="sun" hidden>Entrar con Google</button><button id="sale" hidden>Salir</button></div>
+ <div id="panel" hidden>
+  <h2>Perfiles: <span id="cuantos"></span></h2>
+  <p class="nota">Aquí no hay nombres, correos ni códigos secretos: tampoco los puede ver quien administra.</p>
+  <div class="tabla"><table><thead><tr><th>Apodo</th><th>IA</th><th>Código</th><th>Internet</th><th>Creado</th><th>Último uso</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
+  <div class="botones"><button id="mas" hidden>Ver más</button><button id="recarga">Actualizar</button></div>
+ </div>
+</section></main>
+<script type="module" src="admin.js"></script>
+</body></html>

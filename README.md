@@ -9,6 +9,9 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 - `juegos.js`: la lista de juegos con sus descripciones traducidas.
 - `portadas/`, `cartel.jpg` y `cartel-ancho.jpg`: las imágenes de la página.
 - `aprende/`: la sección «Aprende cómo funciona», con lecciones animadas en español.
+- `nube/`: guarda los perfiles de «Aprende» en Cloud Firestore.
+- `admin/`: el panel de administración. `privacidad/`: qué datos se guardan.
+- `firestore.rules`: las reglas de seguridad de la base de datos. `pruebas/`: sus pruebas.
 - `juegos/<id>/index.html`: el código completo de cada juego, con todo lo que necesita en su carpeta.
 
 | Juego | Carpeta |
@@ -190,7 +193,8 @@ En [**APRENDE.md**](APRENDE.md) hay una guía con diagramas, para empezar desde 
 
 ## Para tener en cuenta
 
-- El progreso se guarda en el navegador de cada persona (localStorage). No pasa de un aparato a otro.
+- El progreso de los juegos se guarda en el navegador de cada persona (localStorage) y no pasa de un aparato a otro. Los puntos de «Aprende» sí pueden pasar, con un perfil sin datos personales y su código secreto.
+- GitHub Actions publica la página, pero no las reglas. Si cambias `firestore.rules`, pruébalas con `firebase emulators:exec --only firestore --project demo-ssagames "node pruebas/reglas.mjs"` (necesita Java 21) y publícalas con `firebase deploy --only firestore:rules --project ssagames`.
 - Estrella de la moda se juega contra rivales automáticas. Para jugar en línea con otras personas haría falta un servidor de salas.
 - En Cocina Estrella se puede jugar solo o por turnos en el mismo aparato. El modo en línea con código solo funciona en la versión de Claude, porque usa sus salas; aquí el juego lo avisa y ofrece jugar por turnos.
 - Las letras Lilita One, Nunito y Baloo 2 vienen de Google Fonts. Sin internet se usa otra letra.
