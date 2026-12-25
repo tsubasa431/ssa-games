@@ -29,3 +29,9 @@ Descarga el código (**Code > Download ZIP**), descomprímelo y, dentro de la ca
 - Estrella de la moda se juega contra rivales automáticas. Para jugar en línea con otras personas haría falta un servidor de salas.
 - Las letras Lilita One, Nunito y Baloo 2 vienen de Google Fonts. Sin internet se usa otra letra.
 - `three.min.js` es la biblioteca three.js (licencia MIT, https://threejs.org).
+
+## Derechos de autor
+
+© 2026 Samuel Saavedra Amaya y Sarah Saavedra Amaya. Todos los derechos reservados.
+
+La biblioteca three.js y las letras de Google Fonts pertenecen a sus autores y conservan sus propias licencias.
