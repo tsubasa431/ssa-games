@@ -23,6 +23,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 | Hide and Seek | `juegos/hide-and-seek/` |
 | Monstris | `juegos/monstris/` |
 | Cocina Estrella | `juegos/cocina-estrella/` |
+| Pinta Pinta Pinta | `juegos/pinta-pinta-pinta/` |
 
 ## Cómo probarla en tu ordenador
 

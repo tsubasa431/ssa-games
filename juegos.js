@@ -473,5 +473,79 @@ const JUEGOS_LOCALES=[
    "ja": "スターキッチン",
    "ko": "스타 키친"
   }
+ },
+ {
+  "id": "pinta-pinta-pinta",
+  "nombre": "Pinta Pinta Pinta",
+  "enlace": "https://ssagames.net/juegos/pinta-pinta-pinta/",
+  "progreso": [
+   "pinta-2d",
+   "pinta-boceto"
+  ],
+  "texto": "Sale un tema y pintas lo que tú quieras. Compite con tus cuadros y explora países y mundos anime en 3D.",
+  "tipo": "aventura",
+  "jugadores": "1 jugador",
+  "portada": "portadas/pinta.jpg",
+  "creado": 8,
+  "tr": {
+   "en": [
+    "A theme appears and you paint whatever you like! Compete with cute paintings and explore 3D countries and anime worlds.",
+    "1 player"
+   ],
+   "fr": [
+    "Un thème apparaît et tu peins ce que tu veux ! Participe à des concours de peinture et explore des pays et des mondes animés en 3D.",
+    "1 joueur"
+   ],
+   "pt": [
+    "Aparece um tema e você pinta o que quiser! Participe de concursos de pintura e explore países e mundos anime em 3D.",
+    "1 jogador"
+   ],
+   "de": [
+    "Ein Thema erscheint und du malst, was du willst! Nimm an Malwettbewerben teil und erkunde Länder und Anime-Welten in 3D.",
+    "1 Spieler"
+   ],
+   "it": [
+    "Esce un tema e dipingi quello che vuoi! Partecipa a gare di pittura ed esplora paesi e mondi anime in 3D.",
+    "1 giocatore"
+   ],
+   "ru": [
+    "Появляется тема, а ты рисуешь что хочешь! Участвуй в конкурсах рисунков и исследуй страны и аниме-миры в 3D.",
+    "1 игрок"
+   ],
+   "ar": [
+    "يظهر موضوع وترسم ما تشاء! شارك في مسابقات الرسم واستكشف بلدانًا وعوالم أنمي ثلاثية الأبعاد.",
+    "لاعب واحد"
+   ],
+   "hi": [
+    "एक विषय आता है और तुम जो चाहो बनाओ! पेंटिंग प्रतियोगिता में भाग लो और 3D देशों और एनीमे दुनियाओं में घूमो।",
+    "1 खिलाड़ी"
+   ],
+   "zh": [
+    "出现一个主题，你想画什么就画什么！参加绘画比赛，探索3D国家和动漫世界。",
+    "1 名玩家"
+   ],
+   "ja": [
+    "テーマが出たら、好きな絵をかこう！お絵かきコンテストに出て、3Dの国やアニメの世界を冒険しよう。",
+    "1人"
+   ],
+   "ko": [
+    "주제가 나오면 그리고 싶은 것을 마음껏 그려요! 그림 대회에 참가하고 3D 나라와 애니메이션 세계를 탐험하세요.",
+    "1명"
+   ]
+  },
+  "nombres": {
+   "es": "Pinta Pinta Pinta",
+   "en": "Pinta Pinta Pinta",
+   "fr": "Pinta Pinta Pinta",
+   "pt": "Pinta Pinta Pinta",
+   "de": "Pinta Pinta Pinta",
+   "it": "Pinta Pinta Pinta",
+   "ru": "Pinta Pinta Pinta",
+   "ar": "Pinta Pinta Pinta",
+   "hi": "Pinta Pinta Pinta",
+   "zh": "Pinta Pinta Pinta",
+   "ja": "Pinta Pinta Pinta",
+   "ko": "Pinta Pinta Pinta"
+  }
  }
 ];
