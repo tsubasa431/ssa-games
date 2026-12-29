@@ -47,7 +47,7 @@ main{max-width:1080px;margin:auto;padding:20px 16px 40px}
 .big{display:grid;gap:12px;margin-top:12px}.big button{min-height:62px;font-size:21px}.big small{display:block;font-size:14px;font-weight:700}
 .sw{display:flex;flex-wrap:wrap;gap:7px}.sw button{width:44px;height:44px;padding:0;border-radius:50%;box-shadow:none}.on{outline:4px solid var(--go);outline-offset:1px}
 .opt{display:flex;flex-wrap:wrap;gap:8px}.opt button{background:#fff;font-size:15px}
-.hair{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:10px;overflow-x:auto;padding:5px 5px 9px}.hair button{background:#fff;font-size:13px;padding:2px;display:grid;justify-items:center}.hair svg{width:66px;height:72px}#ropa{grid-auto-columns:98px}#ropa svg{width:84px;height:118px}
+.hair{display:grid;grid-auto-flow:column;grid-auto-columns:88px;gap:10px;overflow-x:auto;padding:5px 5px 9px}.hair button{background:#fff;font-size:13px;padding:2px;display:grid;justify-items:center}.hair svg{width:66px;height:72px}#moda{border:3px solid var(--k);background:#fff4fa;border-radius:18px;padding:2px 12px 14px;margin-top:10px}#moda:not([hidden]){display:block}#moda>*{min-width:0}#moda .opt{margin:8px 0;display:flex;flex-wrap:wrap;gap:6px}#moda .opt button{flex:0 0 auto;padding:6px 12px;font-size:15px;min-height:44px}#modaL{grid-auto-columns:98px}#modaL button:disabled{background:#eee9f3;color:#5d5670}#modaL button:disabled svg{opacity:.5}#ropa{grid-auto-columns:98px}#ropa svg,#modaL svg{width:84px;height:118px}
 .sex button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-size:20px;padding:2px 8px}.sex svg{width:62px;height:66px;overflow:hidden}
 .misc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.misc img{width:100%;display:block;border:3px solid var(--k);border-radius:10px}
 /* menú */
@@ -130,9 +130,11 @@ main{max-width:1080px;margin:auto;padding:20px 16px 40px}
 .pod{display:flex;justify-content:center;align-items:end;gap:10px;margin:10px 0}.pod div{display:grid;justify-items:center;font-weight:800;text-align:center;font-size:15px}.pod span{display:block;width:96px;border:3px solid var(--k);border-radius:10px 10px 0 0;font:400 26px/1.5 "Lilita One",sans-serif}.pod svg{width:98px;height:150px}
 .rank{display:grid;gap:7px;margin:10px 0}.rk{display:grid;grid-template-columns:26px 66px minmax(0,1fr) auto;align-items:center;gap:10px;background:#fff;border:3px solid var(--k);border-radius:14px;padding:5px 12px;font-weight:700;line-height:1.2}.rk.me{background:var(--pk)}.rk img{width:66px;display:block;border:2px solid var(--k);border-radius:7px}.rk>b:last-child{font:400 22px "Lilita One",sans-serif}.rk small{font-size:13.5px}
 .st{color:#d99400;letter-spacing:1px}.res{max-width:680px;margin:auto}.res>h2{text-align:center}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--k);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700;z-index:30;max-width:calc(100% - 32px);width:max-content;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}#toast.si{opacity:1}
+body:has(#sBar:not([hidden])) #toast{bottom:auto;top:76px}#bIn.chi{padding:8px 18px;width:max-content;max-width:calc(100% - 32px)}#bIn.chi #bN2{display:none}#bIn.chi #bX2{margin:0;text-align:center}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--k);color:#fff;padding:8px 18px;border-radius:14px;font-weight:700;z-index:30;max-width:calc(100% - 32px);width:max-content;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}#toast.si{opacity:1}@media(max-width:600px){#sBar:not([hidden])~#toast{left:12px;transform:none;max-width:calc(100% - 118px);text-align:left;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sigue{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-bottom:16px;background:#fff3cf}.sigue img{width:120px;aspect-ratio:4/3;object-fit:cover;border:3px solid var(--k);border-radius:12px}.sigue div{flex:1 1 130px}.sigue b{display:block;font-size:20px;line-height:1.15}
+.regalo .todos{flex-wrap:wrap;gap:4px 10px}.regalo .todos .pza{display:grid;justify-items:center}.regalo .todos .char{width:78px;flex:none;margin:0}
 </style></head><body>
 <section id="sMenu"><div class="scene poster"><svg class="bgk fondo" viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
  <svg class="iris" viewBox="0 0 1000 520" aria-hidden="true"><g fill="none" stroke-width="34"><path pathLength="1" stroke="#ff9cb8" d="M40 560A460 460 0 0 1 960 560"/><path pathLength="1" stroke="#ffc796" d="M74 560A426 426 0 0 1 926 560"/><path pathLength="1" stroke="#ffeaa0" d="M108 560A392 392 0 0 1 892 560"/><path pathLength="1" stroke="#b9ecc8" d="M142 560A358 358 0 0 1 858 560"/><path pathLength="1" stroke="#b0dcfb" d="M176 560A324 324 0 0 1 824 560"/><path pathLength="1" stroke="#d6c6ff" d="M210 560A290 290 0 0 1 790 560"/></g></svg>
@@ -147,7 +149,7 @@ main{max-width:1080px;margin:auto;padding:20px 16px 40px}
 <section id="sTu" hidden><main class="menu"><div class="box vista"><h2>Mi personaje</h2><div id="tuV"></div><button class="go" data-atras>¡Listo!</button></div>
   <div class="box"><div class="opt sex" id="sex"></div>
    <h3><label for="nm">Nombre</label></h3><input id="nm" maxlength="14" autocomplete="off" placeholder="Escribe tu nombre">
-   <h3>Ropa de pintar</h3><div class="hair" id="ropa"></div><h3>Peinado</h3><div class="hair" id="hair"></div><h3>Color de pelo</h3><div class="sw" id="hc"></div><h3>Piel</h3><div class="sw" id="skin"></div>
+   <h3>Ropa de pintar</h3><div class="hair" id="ropa"></div><div id="moda" hidden><h3>Crea tu ropa</h3><p id="modaT"></p><div class="opt" id="modaP"></div><div class="hair" id="modaL"></div><h3>¿De qué color?</h3><div class="opt" id="modaC"></div><div class="sw" id="modaS"></div></div><h3>Peinado</h3><div class="hair" id="hair"></div><h3>Color de pelo</h3><div class="sw" id="hc"></div><h3>Piel</h3><div class="sw" id="skin"></div>
    <h3>Ojos</h3><div class="opt" id="eyes"></div><div class="sw" id="eye" style="margin-top:8px"></div><h3>Delantal</h3><div class="sw" id="apron"></div></div></main></section>
 <section id="sEq" hidden><main><div class="box"><h2>Mi equipo de pintura</h2><p>Elige el diseño de tus herramientas y de tu lienzo.</p><div id="eqs"></div><h3>Lo que hace cada herramienta</h3><div class="demos"><div><div id="demoI"></div><canvas id="demo" width="960" height="300" aria-hidden="true"></canvas></div></div><div class="acts"><button class="go" data-atras>¡Listo!</button></div></div></main></section>
 <section id="sMis" hidden><main><div class="box"><h2>Mis cuadros</h2><p id="misT">Todavía no hay cuadros. ¡Pinta el primero!</p><div class="misc" id="mis" style="margin-top:12px"></div><div class="acts"><button class="go" data-atras>Menú</button></div></div></main></section>
@@ -175,4 +177,9 @@ main{max-width:1080px;margin:auto;padding:20px 16px 40px}
 <script src="mundos.js"></script>
 <script src="barrio2.js"></script>
 <script src="casas2.js"></script>
-<script src="casas3.js"></script><script src="juego.js"></script></body></html>
+<script src="casas3.js"></script>
+<script src="gestos.js"></script>
+<script src="lugares.js"></script>
+<script src="lugares2.js"></script>
+<script src="lugares3.js"></script>
+<script src="ropa.js"></script><script src="juego.js"></script></body></html>
