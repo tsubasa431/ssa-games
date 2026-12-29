@@ -547,5 +547,78 @@ const JUEGOS_LOCALES=[
    "ja": "Pinta Pinta Pinta",
    "ko": "Pinta Pinta Pinta"
   }
+ },
+ {
+  "id": "estrella-del-baile",
+  "nombre": "Estrella del baile",
+  "enlace": "https://ssagames.net/juegos/estrella-del-baile/",
+  "progreso": [
+   "edb-1"
+  ],
+  "texto": "Elige ropa y música, crea tu baile, compite ante los jueces y viaja en globo por ciudades de baile en 3D.",
+  "tipo": "moda",
+  "jugadores": "1 jugador",
+  "portada": "portadas/baile.jpg",
+  "creado": 9,
+  "tr": {
+   "en": [
+    "Pick your clothes and music, create your dance, compete before the judges and travel by balloon to 3D dance cities.",
+    "1 player"
+   ],
+   "fr": [
+    "Choisis tes vêtements et ta musique, crée ta danse, affronte les juges et voyage en ballon dans des villes de danse en 3D.",
+    "1 joueur"
+   ],
+   "pt": [
+    "Escolha roupas e música, crie sua dança, compita diante dos jurados e viaje de balão por cidades da dança em 3D.",
+    "1 jogador"
+   ],
+   "de": [
+    "Wähle Kleidung und Musik, erfinde deinen Tanz, tritt vor die Jury und reise im Ballon durch Tanzstädte in 3D.",
+    "1 Spieler"
+   ],
+   "it": [
+    "Scegli vestiti e musica, crea il tuo ballo, gareggia davanti ai giudici e viaggia in mongolfiera tra le città della danza in 3D.",
+    "1 giocatore"
+   ],
+   "ru": [
+    "Выбирай одежду и музыку, придумывай танец, выступай перед судьями и летай на воздушном шаре по танцевальным 3D-городам.",
+    "1 игрок"
+   ],
+   "ar": [
+    "اختر ملابسك وموسيقاك، وابتكر رقصتك، وتنافس أمام الحكام، وسافر بالمنطاد إلى مدن الرقص ثلاثية الأبعاد.",
+    "لاعب واحد"
+   ],
+   "hi": [
+    "कपड़े और संगीत चुनो, अपना डांस बनाओ, जजों के सामने मुकाबला करो और गुब्बारे में 3D डांस शहरों की सैर करो।",
+    "1 खिलाड़ी"
+   ],
+   "zh": [
+    "挑选服装和音乐，编排你的舞蹈，在评委面前比赛，乘热气球游览3D舞蹈城市。",
+    "1 名玩家"
+   ],
+   "ja": [
+    "服と音楽を選んでダンスを作り、審査員の前で競い、気球で3Dのダンスの街を旅しよう。",
+    "1人"
+   ],
+   "ko": [
+    "옷과 음악을 고르고, 나만의 춤을 만들어 심사위원 앞에서 겨루고, 열기구를 타고 3D 춤의 도시를 여행하세요.",
+    "1명"
+   ]
+  },
+  "nombres": {
+   "es": "Estrella del baile",
+   "en": "Dance Star",
+   "fr": "Étoile de la danse",
+   "pt": "Estrela da Dança",
+   "de": "Tanzstern",
+   "it": "Stella della danza",
+   "ru": "Звезда танца",
+   "ar": "نجمة الرقص",
+   "hi": "डांस स्टार",
+   "zh": "舞蹈之星",
+   "ja": "ダンススター",
+   "ko": "댄스 스타"
+  }
  }
 ];

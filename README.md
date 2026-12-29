@@ -24,6 +24,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 | Monstris | `juegos/monstris/` |
 | Cocina Estrella | `juegos/cocina-estrella/` |
 | Pinta Pinta Pinta | `juegos/pinta-pinta-pinta/` |
+| Estrella del baile | `juegos/estrella-del-baile/` |
 
 ## Cómo probarla en tu ordenador
 
