@@ -1,0 +1,94 @@
+:root{color-scheme:light;--ink:#33204f;--sun:#ffd23f;--pink:#ff5d8f;--main:#ff6a4d;--soft:#fff0dc}
+.worlds{margin-bottom:4px}body[data-world=i]{--main:#3f7bff;--soft:#e5efff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:#7fd4ff;color:var(--ink);font:500 16px/1.45 "M PLUS Rounded 1c",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas#gl,canvas#c2{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+body[data-mode="2d"] #gl{visibility:hidden}
+h1,h2,.go,#pad button{font-family:"Dela Gothic One","Arial Black",sans-serif;font-weight:400}
+h1{font-size:clamp(32px,4.4vw,44px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+h2{font-size:17px;line-height:1.2;margin:18px 0 8px}
+p{margin:0 0 8px}
+[hidden]{display:none!important}
+button{font:800 15px/1.2 inherit;font-family:inherit;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button:hover{background:var(--soft)}button:active{transform:translateY(2px)}
+button:focus-visible{outline:4px solid var(--pink);outline-offset:2px}
+button[aria-pressed=true]{background:var(--sun)}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;gap:8px;padding:10px 12px;pointer-events:none}header>*{pointer-events:auto}header i{flex:1;pointer-events:none}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-3px}.seg button:first-child{border-radius:14px 0 0 14px;margin:0}.seg button:last-child{border-radius:0 14px 14px 0}
+header button{white-space:nowrap}body[data-state=play] #coins{display:none}#pz,#cam{display:none}body:is([data-state=play],[data-state=cer],[data-state=talk]) #pz{display:flex}body[data-state=play][data-mode="3d"] #cam{display:block}
+#note{position:fixed;z-index:9;top:66px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:26px;padding:22px;box-shadow:0 8px 0 var(--ink)}
+#main,#make,#shop,#how,#res,#story,#free,#trip,#lang{position:fixed;z-index:3;display:none;right:max(3vw,20px);width:min(46vw,540px);overflow-y:auto;overscroll-behavior:contain;max-height:calc(100% - 92px);top:68px}
+body[data-state=menu] #main,body[data-state=how] #how,body[data-state=make] #make,body[data-state=shop] #shop,body[data-state=res] #res,body[data-state=story] #story,body[data-state=free] #free,body[data-state=trip] #trip,body[data-state=lang] #lang{display:block}
+#how,#res,#story{top:50%;transform:translateY(-50%);width:min(42vw,440px)}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.worlds button{font:400 20px/1 "Dela Gothic One",sans-serif;min-height:64px;color:#fff;background:linear-gradient(#ffb02e,#ff6a4d);opacity:.62}
+.worlds button+button{background:linear-gradient(#5a50c8,#62b8ff)}
+.worlds button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 4px var(--sun)}
+#chars{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#chars button{padding:0 0 6px;font-size:14px;background:var(--soft)}#chars button[aria-pressed=true]{background:var(--sun)}#chars canvas{width:100%;display:block}
+:is(#main,#shop) .row,.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.row button{flex:1}h3{font:800 15px/1.2 "M PLUS Rounded 1c",sans-serif;margin:16px 0 7px}label{display:block;font-weight:800;margin:14px 0 6px}
+input{font:800 17px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;min-height:46px;padding:8px 12px;width:100%;-webkit-user-select:text;user-select:text}#num{width:110px}input:focus-visible{outline:4px solid var(--pink)}
+.sw{display:flex;flex-wrap:wrap;gap:7px}.sw button{width:44px;height:44px;padding:0;border-radius:50%;background:var(--c)}.sw button[aria-pressed=true],.heads button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun)}.sw input{width:52px;height:44px;min-height:44px;padding:3px}
+.heads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.heads button{padding:4px;font-size:13px;background:var(--soft)}.heads canvas{width:72%;display:block;margin:0 auto 2px}.lock{color:#fff;background:var(--ink)!important}
+#ostat div{display:grid;grid-template-columns:90px 48px 1fr 48px;gap:8px;align-items:center;margin-bottom:6px;font-weight:800}#ostat i{height:14px;border:2px solid var(--ink);border-radius:9px;background:linear-gradient(90deg,var(--main) var(--v),#fff var(--v))}
+#px{display:block;width:min(100%,360px);margin-top:10px;border:3px solid var(--ink);border-radius:10px;touch-action:none;cursor:crosshair}
+#items{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:8px}#items button{padding:6px;background:var(--soft);font-size:14px}#items canvas{width:84%;display:block;margin:auto}#items small{font-weight:800}#items button[aria-pressed=true]{background:var(--sun)}#shopmsg{min-height:24px;margin-top:12px;font-weight:800}
+#coins{display:inline-flex;align-items:center;gap:7px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:0 12px;height:44px}#coins b{font:400 17px/1 "Dela Gothic One",sans-serif}#coins s{width:20px;height:20px;border-radius:50%;background:#ffc91f;border:3px solid var(--ink);box-shadow:inset 0 0 0 2px #fff0a8}#gain{font:400 18px/1.2 "Dela Gothic One",sans-serif;background:var(--sun);border-radius:12px;padding:9px 12px}
+#mk b{display:block;font-size:38px;line-height:1.3}
+#stats{margin-top:8px}#stats span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:14px}#stats i{width:46px;height:9px;border-radius:9px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--main) var(--v),#fff var(--v))}
+#nats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#nats button{padding:0;overflow:hidden;border-radius:10px;height:46px}#nats canvas{width:100%;height:100%;display:block}#nats button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun)}
+.go{display:block;width:100%;font-size:21px;min-height:60px;margin-top:18px;color:#fff;background:var(--main);box-shadow:0 5px 0 var(--ink);text-shadow:0 2px 0 var(--ink)}.go:hover{background:var(--pink)}
+#events{display:grid;gap:8px}#events button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}#events b,#events small{grid-column:1}#events em{grid-column:2;grid-row:1/3}small{display:block;font-weight:500;font-size:13px}
+em{font:400 15px/26px "Dela Gothic One",sans-serif;display:inline-block;width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;text-align:center;background:#fff}.m1{background:#ffd23f}.m2{background:#d5dced}.m3{background:#f0a263}
+#how h2,#story h2,#free h2,#trip h2,#make h2,#shop h2,#res h2,#lang h2,#pause h2{font-size:clamp(25px,3.2vw,34px);line-height:1.08;margin:0 0 12px;text-wrap:balance}#how ol{margin:0;padding-left:22px}#how li{margin-bottom:8px}
+#how button:last-child,#story>button:last-child,#res button:last-child,#pause button{width:100%;margin-top:14px}
+#rds{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px}#rds li{flex:1;text-align:center;font-weight:800;font-size:13px;border:3px solid var(--ink);border-radius:10px;padding:6px 2px}#rds .ok{background:#8fe08f}#rds .now{background:var(--sun)}
+#cer{display:none;position:fixed;z-index:4;inset:auto 0 0;padding:14px;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}body[data-state=cer] #cer{display:flex}#cerp{margin:0;background:var(--ink);color:#fff;font-weight:800;border-radius:12px;padding:11px 16px}
+#keys{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:14px}#keys span{display:inline-flex;gap:6px;align-items:center}kbd{font:800 14px/1 inherit;font-family:inherit;border:2px solid var(--ink);border-bottom-width:5px;border-radius:8px;padding:5px 8px;background:var(--soft)}
+table{width:100%;border-collapse:collapse}td{padding:7px 6px;border-bottom:2px solid var(--soft);font-weight:800}td:first-child{width:40px}td:nth-child(2){width:52px}td:last-child{text-align:right;white-space:nowrap}td canvas{width:42px;display:block;border:2px solid var(--ink);border-radius:5px}.me td{background:#fff3c2}
+#pad{position:fixed;z-index:4;inset:auto 0 0;display:none;gap:10px;padding:0 12px max(14px,env(safe-area-inset-bottom,0px));justify-content:space-between;pointer-events:none}body[data-state=play] #pad{display:flex}
+#pad button{pointer-events:auto;flex:1;max-width:220px;min-height:74px;font-size:clamp(15px,3.6vw,20px);padding:6px;box-shadow:0 6px 0 var(--ink);touch-action:none}#pad button:only-of-type{margin:auto}
+#pad:has(#bL:not([hidden])):has(#bA:not([hidden])):has(#bU:not([hidden])) button{padding:4px;font-size:clamp(14px,3.6vw,20px)}
+#pad button.ar{font:800 36px/1 "M PLUS Rounded 1c",sans-serif!important}
+#stick{pointer-events:auto;touch-action:none;flex:none;width:118px;height:118px;border-radius:50%;background:rgba(255,255,255,.75);border:4px solid var(--ink);position:relative}#stick i{position:absolute;inset:32px;border-radius:50%;background:var(--sun);border:4px solid var(--ink)}#pad.m{align-items:flex-end}#pad.m button{flex:0 1 170px;margin:0}#pad.m #bA{margin-left:auto}
+#bA{background:var(--sun);margin-inline:auto}#bU{background:var(--pink);color:#fff;margin-inline:auto}#pad .on{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+#pause{position:fixed;z-index:8;inset:0;display:grid;place-items:center;background:rgba(51,32,79,.55);padding:20px}#pause .card{width:min(100%,360px)}
+textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:12px;padding:10px 12px;width:100%;resize:vertical;-webkit-user-select:text;user-select:text}textarea:focus-visible{outline:4px solid var(--pink)}textarea::placeholder{color:#75698a;font-weight:500}#pgo{background:var(--sun)}#pmsg{min-height:23px;margin:8px 0 0;font-weight:800}body[data-state=play] claude-share{display:none}
+#playF{background:#2f7bff;margin-top:12px}#playF small{font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif;margin-top:4px;text-shadow:none}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pl button{padding:0 0 8px;overflow:hidden;background:var(--soft)}.pl canvas{width:100%;display:block;margin-bottom:6px}#fback{width:100%;margin-top:14px}
+#fbar{position:fixed;z-index:4;top:64px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 16px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 8px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:6px 10px;font-weight:800;font-size:14px}#fname{font:400 16px/1.2 "Dela Gothic One",sans-serif}#fevs{display:flex;flex-wrap:wrap;gap:6px}#fbar button{padding:6px 10px;font-size:14px}#fevs button{background:var(--sun)}
+@media(max-width:600px){#fname,#fname+span{display:none}}
+.cup p{font-weight:800;margin:0 0 6px}.cup>div{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-bottom:12px}.cup canvas{width:100%;display:block;border:2px solid var(--ink);border-radius:5px}.cup .off{opacity:.22}.cup .yo{box-shadow:0 0 0 3px var(--sun)}#story .worlds button{font-size:17px;line-height:1.15}#story .worlds button:disabled{cursor:default;background:#8d86a5}
+#playS{background:var(--pink);margin-top:14px}#playS small{font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif;margin-top:4px;text-shadow:none}
+#schaps{list-style:none;margin:0;padding:0;display:grid;gap:6px}#schaps button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:5px 10px}#schaps em{flex:none}#schaps button:disabled{opacity:.55;cursor:default}
+#talk{position:fixed;z-index:3;display:none;left:50%;bottom:20px;transform:translateX(-50%);width:min(94vw,780px);padding:16px 20px;gap:18px;align-items:center}body[data-state=talk] #talk{display:flex}#talk>div{flex:1}#tface{width:120px;height:120px;flex:none;background:var(--soft);border:3px solid var(--ink);border-radius:20px}#tname{font:400 20px/1.2 "Dela Gothic One",sans-serif;color:var(--ink)}#ttxt{font-weight:800;font-size:19px;line-height:1.4;min-height:54px;margin:4px 0 0}#tnext{background:var(--sun);flex:2}
+@media(max-width:600px){#talk{bottom:10px;padding:12px;gap:12px;align-items:flex-start}#tface{width:76px;height:76px}#ttxt{font-size:17px;min-height:96px}#talk .row button{padding:8px 6px;font-size:14px}}
+@media(max-width:859px){#main,#make,#shop,#how,#res,#story,#free,#trip,#lang{inset:auto 0 0;width:100%;transform:none;border-radius:26px 26px 0 0;border-width:4px 0 0;box-shadow:none;padding:18px 16px 24px;max-height:62%}#main,#make,#shop{height:62%}h1{font-size:32px}}
+@media(max-width:420px){#chars{grid-template-columns:repeat(3,1fr)}#chars canvas{width:64%;margin:auto}header{gap:6px;padding:10px 8px}header button{padding:8px;font-size:14px}}
+@media(max-height:520px){#pad button{min-height:54px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+#playW{background:#12a37f;margin-top:12px}#playW small{font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif;margin-top:4px;text-shadow:none;display:block}
+#tmap{display:block;width:100%;aspect-ratio:2;border:3px solid var(--ink);border-radius:14px;cursor:pointer}#tpass{margin:0 0 10px;font-weight:800}
+#tz{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:10px 0}#tz button{padding:8px 6px;font-size:14px}#tz [aria-pressed=true]{background:var(--sun)}
+#tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tlist button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;background:var(--soft)}#tlist canvas{width:54px;height:54px;flex:none}#tlist span{min-width:0}#tlist b,#tlist small,#tlist i{display:block;font-size:14px;line-height:1.25;overflow-wrap:anywhere}#tlist small{font-size:12px}#tlist i{font-style:normal;font-size:12px;font-weight:800}
+#tback{width:100%;margin-top:14px}#trip.fly #tz,#trip.fly #tlist,#trip.fly #tback{display:none}
+#cuts button[aria-pressed=true],#coreo .row [aria-pressed=true]{background:var(--sun)}#cuts .row{flex-wrap:wrap}
+#fbar.tr #fname{display:block!important}
+#coreo{margin:0 0 14px}#coreo .worlds button{font-size:15px;line-height:1.2;min-height:56px;padding:6px}#coreo p{margin:10px 0 6px;font-weight:800}
+#cslots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#cslots button{padding:6px 4px;min-height:52px;font-size:12.5px;line-height:1.2;background:#fff;border-style:dashed}#cslots button.on{border-style:solid;background:var(--soft)}#cslots b{display:block;font-size:12px}
+#cpal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#cpal button{padding:4px 2px 7px;font-size:12px;line-height:1.15;background:var(--soft)}#cpal canvas{width:100%;display:block}#cpal small{display:block;font-size:11px}
+@media(max-width:420px){#cslots,#cpal{grid-template-columns:repeat(3,1fr)}}
+#cuts .row button{flex:1 1 29%;min-width:0;padding-inline:4px}#cslots button,#cpal button{margin:0}
+#pz{align-items:center;gap:9px;min-height:50px;padding:8px 16px;font:400 18px/1 "Dela Gothic One",sans-serif;color:#fff;background:var(--pink);box-shadow:0 4px 0 var(--ink)}#pz s{width:15px;height:19px;border:solid #fff;border-width:0 5px}#pz:hover{background:var(--main)}
+@media(max-width:420px){#pz{font-size:15px;padding:8px 10px;gap:7px}}
+
+/* Idiomas */
+#lbtn{display:flex;align-items:center;gap:8px;float:inline-end;margin:0 0 6px 10px;font-weight:800}
+#llist{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}#llist button{font-weight:800;font-size:17px;min-height:52px}
+#lother{margin-top:16px}#lother label{font-weight:500}#lname{flex:2 1 170px}#lgo{flex:1}
+.rtl :is(.card,#fbar){direction:rtl}.rtl :is(canvas,.seg){direction:ltr}
+.plain :is(body,button,input,textarea,h1,h2,h3,b,small,.go,kbd){font-family:system-ui,"PingFang SC","Microsoft YaHei","Noto Sans",sans-serif!important}.plain :is(h1,h2,.go,.worlds button,#pad button){font-weight:800!important}
+#main .worlds{clear:both}
+#talk .row button{flex:1 0 auto;max-width:100%}
+.emb:not([data-state=play]) canvas{touch-action:auto}.emb .card{overscroll-behavior:auto}

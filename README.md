@@ -25,6 +25,7 @@ El salón arcade con los juegos que creamos nosotros: https://ssagames.net. Pág
 | Cocina Estrella | `juegos/cocina-estrella/` |
 | Pinta Pinta Pinta | `juegos/pinta-pinta-pinta/` |
 | Estrella del baile | `juegos/estrella-del-baile/` |
+| Olimpiadas chibi | `juegos/olimpiadas-chibi/` |
 
 ## Cómo probarla en tu ordenador
 
