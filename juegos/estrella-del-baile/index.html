@@ -410,6 +410,8 @@ const N0={x:0,y:0,r:0,s:0,t:0,h:0,hy:0,lL:5,lR:5,nL:0,nR:0,lk:1,c:0,k:1,fr:0,aL:
 const HIP=[55,-125];
 const mir=f=>{const o=Object.assign({},N0,f);return Object.assign({},o,{x:-o.x,r:-o.r,s:-o.s,t:-o.t,h:-o.h,lL:o.lR,lR:o.lL,nL:o.nR,nR:o.nL,aL:o.aR,aR:o.aL})};
 const alt=f=>[f,mir(f)],alt4=(a,b)=>[a,b,mir(a),mir(b)];
+/* swing contemporáneo: el peso cae por abajo, como un péndulo, y queda suspendido a cada lado */
+const SWING=[{t:12,h:9,y:1,x:3,lL:14,nL:-4,lR:20,nR:-22,aR:[148,14],aL:[-62,-26],k:1.15},{t:8,h:8,hy:3,x:2,lL:18,nL:-24,lR:20,nR:-30,aR:[88,6],aL:[-30,-16],k:1.2},{t:0,h:2,hy:7,lL:22,nL:-38,lR:22,nR:-38,aL:[8,-10],aR:[8,-10],k:1.25},{t:-7,h:-4,hy:3,x:-2,lL:20,nL:-28,lR:18,nR:-20,aL:[72,4],aR:[-24,-14],k:1.2}];
 const MOVES=[
  {n:'Saludo',g:['pop'],e:1,f:[{aR:[142,28],aL:HIP,h:6,t:3},{aR:[142,-30],aL:HIP,h:-4,t:-3},{aR:[142,28],aL:HIP,h:6,t:3},{aR:[142,-30],aL:HIP,h:-4,t:-3}]},
  {n:'Manos arriba',g:['samba','pop','hiphop','playa'],e:2,f:[{aL:[150,0],aR:[150,0],y:7,lL:12,lR:12},{aL:[118,20],aR:[118,20],c:.35,lL:14,lR:14},{aL:[150,0],aR:[150,0],y:7,lL:12,lR:12},{aL:[118,20],aR:[118,20],c:.35,lL:14,lR:14}]},
@@ -453,7 +455,7 @@ const MOVES=[
  {n:'Caída y recuperación',lk:1.5,g:['contemp'],e:3,th:1,f:[{t:-10,h:-10,y:2,lL:0,lR:30,aL:[96,0],aR:[156,0]},{t:32,h:18,x:-8,lL:58,lR:52,nR:-78,aL:[128,0],aR:[78,0]},{r:82,y:-7,x:-8,lL:34,nL:-60,lR:6,aL:[122,0],aR:[156,0]},{t:-14,x:-2,lL:62,nL:-66,lR:8,nR:78,aL:[78,0],aR:[140,0]}]},
  {n:'Rodada en el suelo',lk:1.3,g:['contemp','hiphop'],e:3,th:0,f:[{r:90,y:-7,x:-20,s:0,lL:14,lR:14,aL:[156,0],aR:[156,0]},{r:90,y:-7,x:-14,s:90,lL:40,nL:-90,lR:40,nR:-90,aL:[130,40],aR:[130,40]},{r:90,y:-7,x:-8,s:180,lL:14,lR:14,aL:[156,0],aR:[156,0]},{r:90,y:-7,x:-2,s:270,lL:40,nL:-90,lR:40,nR:-90,aL:[130,40],aR:[130,40]}]},
  {n:'Espiral',lk:1.5,g:['tango','contemp','ballet'],e:2,f:alt4({s:36,t:-12,h:-18,lL:26,nL:-40,lR:-12,nR:20,aR:[140,24],aL:[-20,-52]},{s:20,t:-20,h:-22,lL:32,nL:-52,lR:-10,nR:22,aR:[156,10],aL:[-28,-60]})},
- {n:'Swing',lk:1.45,g:['contemp'],e:2,f:alt4({t:26,h:14,lL:30,lR:14,nR:-20,aL:[-70,-30],aR:[118,0],k:1.2},{hy:12,c:.1,lL:26,nL:-44,lR:26,nR:-44,aL:[2,-8],aR:[2,-8],k:1.35,fr:1})},
+ {n:'Swing',lk:1.45,suave:1,g:['contemp'],e:2,f:SWING.concat(SWING.map(mir)).map(f=>Object.assign({fr:1},f))},
  {n:'Giro en attitude',lk:1.6,g:['contemp','ballet'],e:3,f:[0,90,180,270].map(s=>({s,y:2,lL:0,lR:74,nR:-64,aL:[84,8],aR:[138,34],t:-6}))},
  {n:'Tilt',lk:1.75,g:['contemp'],e:3,th:1,f:[{lL:12,nL:-20,lR:44,nR:-88,aL:[80,0],aR:[80,0]},{t:-50,h:-6,x:7,lL:-4,lR:132,aL:[112,0],aR:[84,0]},{t:-54,h:-8,x:7,lL:-4,lR:140,aL:[118,0],aR:[90,0]},{t:-10,lL:26,nL:-40,lR:40,nR:-56,aL:[60,0],aR:[96,0]}]},
  {n:'Zancada',lk:1.7,g:['tango','contemp'],e:2,f:alt({t:-12,x:4,h:-10,lL:76,nL:-76,lR:54,aL:[104,0],aR:[124,0]})},
@@ -462,7 +464,7 @@ const MOVES=[
  {n:'Salto en C',lk:1.5,g:['contemp'],e:3,th:1,f:alt4({lL:34,nL:-60,lR:34,nR:-60,aL:[30,20],aR:[30,20]},{y:22,t:-20,h:-24,lL:-14,nL:-62,lR:36,nR:58,aL:[150,14],aR:[136,20]})},
  {n:'Cuarta en el suelo',lk:1.45,g:['contemp'],e:2,f:alt4({t:-16,h:-14,lL:82,nL:-126,lR:80,nR:58,aL:[74,0],aR:[146,24]},{t:14,h:12,lL:82,nL:-126,lR:80,nR:58,aL:[126,20],aR:[60,0]})},
  {n:'Deslizada de rodillas',lk:1.5,g:['contemp'],e:3,th:2,f:[{x:-16,t:12,lL:64,nL:-66,lR:6,nR:80,aL:[70,0],aR:[70,0]},{x:-5,t:-14,h:-10,lL:16,nL:78,lR:16,nR:78,aL:[112,0],aR:[112,0]},{x:7,t:-20,h:-14,lL:16,nL:78,lR:16,nR:78,aL:[136,0],aR:[136,0]},{x:16,t:-6,lL:16,nL:78,lR:64,nR:-66,aL:[84,0],aR:[84,0]}]},
- {n:'Mesa',lk:1.7,g:['contemp'],e:2,th:1,f:[{lL:10,lR:10,aL:[150,0],aR:[150,0]},{t:76,h:-10,x:-22,lL:20,lR:20,aL:[150,0],aR:[150,0]},{t:76,h:-10,x:-22,lL:24,nL:-40,lR:24,nR:-40,aL:[90,0],aR:[90,0]},{t:40,hy:6,x:-8,lL:16,nL:-24,lR:16,nR:-24,aL:[40,0],aR:[40,0]}]},
+ {n:'Mesa',lk:1.7,suave:1,g:['contemp'],e:2,th:3,f:[{y:1,lL:8,lR:8,aL:[138,16],aR:[138,16]},{t:26,h:-5,x:-7,lL:12,nL:-12,lR:12,nR:-12,aL:[130,14],aR:[130,14]},{t:54,h:-9,x:-15,lL:16,nL:-16,lR:16,nR:-16,aL:[122,12],aR:[122,12]},{t:66,h:-9,x:-19,lL:18,nL:-14,lR:18,nR:-14,aL:[108,10],aR:[108,10]},{t:62,h:-4,x:-18,lL:22,nL:-32,lR:22,nR:-32,aL:[84,6],aR:[84,6]},{t:40,h:4,hy:4,x:-11,lL:24,nL:-40,lR:24,nR:-40,aL:[46,-8],aR:[46,-8]},{t:16,h:6,hy:6,x:-4,lL:16,nL:-26,lR:16,nR:-26,aL:[22,-14],aR:[22,-14]},{t:3,h:1,hy:1,lL:10,nL:-8,lR:10,nR:-8,aL:[82,10],aR:[82,10]}]},
  {n:'Layout',lk:1.7,g:['contemp'],e:3,th:1,f:[{lL:10,lR:40,nR:-70,aL:[70,0],aR:[70,0]},{t:-40,h:-26,x:6,lL:14,nL:-26,lR:100,aL:[136,0],aR:[150,0]},{t:-46,h:-30,x:6,lL:16,nL:-30,lR:106,aL:[140,0],aR:[154,0]},{t:10,hy:6,lL:20,nL:-34,lR:20,nR:-34,aL:[50,0],aR:[50,0]}]},
  /* bailes del mundo: samba, tango y flamenco */
  {n:'Samba no pé',lk:1.3,g:['samba'],e:2,f:alt4({x:-3,t:8,lL:-6,lR:30,nR:-54,aL:[92,30],aR:[70,-40],h:-6,y:2},{x:2,t:-6,lL:14,nL:-26,lR:10,aL:[74,-20],aR:[96,10],c:.12})},
@@ -500,8 +502,10 @@ class Doll{
  still(f){this.v=FLAT(f);this.pose(this.v,f.fr);return this}
  /* cada articulación persigue su postura con un muelle: así los pasos encadenan solos */
  step(dt,beat){const q=this.src(beat);const m=q?q.m:IDLE,ph=q?q.ph:((beat/2)%1+1)%1;const f=m.f[Math.min(m.f.length-1,Math.floor(ph*m.f.length))],T=FLAT(f);
-  T[9]+=.16*Math.max(0,1-((beat%1+1)%1)*3);
-  const K=m.stiff?900:330,D=m.stiff?60:26;dt=Math.min(dt,.05);const n=Math.ceil(dt/.008),h=dt/n;
+  /* pasos suaves: el cuerpo no salta de postura en postura, se desliza entre ellas */
+  if(m.suave){const z=ph*m.f.length,i=Math.floor(z),e=z-i,u=e*e*(3-2*e)*.6+e*.4,N=FLAT(m.f[(i+1)%m.f.length]);for(let j=0;j<T.length;j++)T[j]+=(N[j]-T[j])*u}
+  T[9]+=(m.suave?.04:.16)*Math.max(0,1-((beat%1+1)%1)*3);
+  const K=m.stiff?900:m.suave?240:330,D=m.stiff?60:m.suave?31:26;dt=Math.min(dt,.05);const n=Math.ceil(dt/.008),h=dt/n;
   for(const i of[2,3]){while(T[i]-this.v[i]>180)this.v[i]+=360;while(T[i]-this.v[i]<-180)this.v[i]-=360}
   for(let s=0;s<n;s++)for(let i=0;i<T.length;i++){const a=(T[i]-this.v[i])*K-this.w[i]*D;this.w[i]+=a*h;this.v[i]+=this.w[i]*h}
   this.pose(this.v,f.fr)}
