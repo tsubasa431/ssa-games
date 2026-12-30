@@ -17,7 +17,7 @@ const TRIP=[
  ['ca','Toronto',-79.4,43.7,'i','hoc','Hello! Bonjour !','la Torre CN','Mide 553 metros y tiene un piso de vidrio.','poutine','Son papas fritas con queso y salsa. Nació en Quebec.'],
  ['de','Berlín',13.4,52.5,'v','soc','Hallo!','la Puerta de Brandeburgo','Arriba hay un carro tirado por cuatro caballos.','pretzel','En Alemania se llama Brezel y lleva sal gruesa.'],
  ['no','Bergen',5.3,60.4,'i','vel','Hei!','las casas de Bryggen','Son casas de madera de colores junto al puerto.','gofres','En Noruega los gofres tienen forma de corazón.'],
- ['se','Estocolmo',18.1,59.3,'i','hoc','Hej!','el Ayuntamiento','Aquí se celebra la cena de los premios Nobel.','albóndigas','Se comen con puré de papa y mermelada de arándano rojo.'],
+ ['se','Estocolmo',18.1,59.3,'i','cur','Hej!','el Ayuntamiento','Aquí se celebra la cena de los premios Nobel.','albóndigas','Se comen con puré de papa y mermelada de arándano rojo.'],
  ['fi','Helsinki',24.9,60.2,'i','hoc','Moi!','la catedral blanca','Se reconoce por sus cúpulas verdes.','rollo de canela','Su nombre, korvapuusti, quiere decir bofetada.'],
  ['ch','Zermatt',7.7,46,'i','hie','Grüezi!','el Cervino','La montaña mide 4478 metros y tiene forma de pirámide.','fondue','Se moja el pan en queso derretido.'],
  ['at','Viena',16.4,48.2,'i','vel','Servus!','la noria gigante','Da vueltas desde 1897.','tarta Sacher','Es de chocolate con mermelada de albaricoque.'],

@@ -641,54 +641,54 @@ const JUEGOS_LOCALES=[
    "chibi.tripAt",
    "chibi.coreo"
   ],
-  "texto": "Compite en 14 deportes de verano y de invierno, vive la historia hasta el oro y viaja por 24 países, en 2D o 3D.",
+  "texto": "Compite en 15 deportes de verano y de invierno, vive la historia hasta el oro y viaja por 24 países, en 2D o 3D.",
   "tipo": "deportes",
   "jugadores": "1 jugador",
   "portada": "portadas/olimpiadas.jpg",
   "creado": 10,
   "tr": {
    "en": [
-    "Compete in 14 summer and winter sports, live the story all the way to gold and travel to 24 countries, in 2D or 3D.",
+    "Compete in 15 summer and winter sports, live the story all the way to gold and travel to 24 countries, in 2D or 3D.",
     "1 player"
    ],
    "fr": [
-    "Participe à 14 sports d'été et d'hiver, vis l'histoire jusqu'à l'or et voyage dans 24 pays, en 2D ou en 3D.",
+    "Participe à 15 sports d'été et d'hiver, vis l'histoire jusqu'à l'or et voyage dans 24 pays, en 2D ou en 3D.",
     "1 joueur"
    ],
    "pt": [
-    "Compita em 14 esportes de verão e de inverno, viva a história até o ouro e viaje por 24 países, em 2D ou 3D.",
+    "Compita em 15 esportes de verão e de inverno, viva a história até o ouro e viaje por 24 países, em 2D ou 3D.",
     "1 jogador"
    ],
    "de": [
-    "Tritt in 14 Sommer- und Wintersportarten an, erlebe die Story bis zum Gold und reise durch 24 Länder, in 2D oder 3D.",
+    "Tritt in 15 Sommer- und Wintersportarten an, erlebe die Story bis zum Gold und reise durch 24 Länder, in 2D oder 3D.",
     "1 Spieler"
    ],
    "it": [
-    "Gareggia in 14 sport estivi e invernali, vivi la storia fino all'oro e viaggia in 24 Paesi, in 2D o in 3D.",
+    "Gareggia in 15 sport estivi e invernali, vivi la storia fino all'oro e viaggia in 24 Paesi, in 2D o in 3D.",
     "1 giocatore"
    ],
    "ru": [
-    "Соревнуйся в 14 летних и зимних видах спорта, пройди историю до золота и объезди 24 страны в 2D или 3D.",
+    "Соревнуйся в 15 летних и зимних видах спорта, пройди историю до золота и объезди 24 страны в 2D или 3D.",
     "1 игрок"
    ],
    "ar": [
-    "نافس في 14 رياضة صيفية وشتوية، وعِش القصة حتى الذهب، وسافر إلى 24 بلدًا، في 2D أو 3D.",
+    "نافس في 15 رياضة صيفية وشتوية، وعِش القصة حتى الذهب، وسافر إلى 24 بلدًا، في 2D أو 3D.",
     "لاعب واحد"
    ],
    "hi": [
-    "गर्मी और सर्दी के 14 खेलों में मुकाबला करो, सोने तक की कहानी जियो और 24 देशों की सैर करो, 2D या 3D में।",
+    "गर्मी और सर्दी के 15 खेलों में मुकाबला करो, सोने तक की कहानी जियो और 24 देशों की सैर करो, 2D या 3D में।",
     "1 खिलाड़ी"
    ],
    "zh": [
-    "参加14项夏季和冬季运动，体验一路夺金的故事，并游览24个国家，支持2D和3D。",
+    "参加15项夏季和冬季运动，体验一路夺金的故事，并游览24个国家，支持2D和3D。",
     "1 名玩家"
    ],
    "ja": [
-    "夏と冬の14種目に挑戦し、金メダルへのストーリーを進め、24か国を旅しよう。2Dでも3Dでも遊べる。",
+    "夏と冬の15種目に挑戦し、金メダルへのストーリーを進め、24か国を旅しよう。2Dでも3Dでも遊べる。",
     "1人"
    ],
    "ko": [
-    "여름과 겨울 14개 종목에 도전하고, 금메달까지의 스토리를 즐기고, 24개 나라를 여행하세요. 2D와 3D로 할 수 있어요.",
+    "여름과 겨울 15개 종목에 도전하고, 금메달까지의 스토리를 즐기고, 24개 나라를 여행하세요. 2D와 3D로 할 수 있어요.",
     "1명"
    ]
   },

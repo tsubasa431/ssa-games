@@ -53,13 +53,17 @@ function plot(w){const N=natOf(cfg.nat).name.replace(/\.$/,''),P=myChar().name;r
  ...cupSteps(4,'skij',R3,-.7),
  {c:5,cast:['me','vega','nieves'],t:[['nieves','¡En el pueblo ya nadie se burla! Todos te están viendo.','cheer'],['vega','Ahora toca patinaje artístico: clasificatoria, semifinal y final.'],['me','Voy a patinar como si fuera verano.']]},
  ...cupSteps(5,'figure',R3,-.6),
+ {c:5,cast:['me','vega','pino'],t:[['vega','Sigue el curling.'],['pino','¿Hay que barrer? ¡Yo barro la nieve de mi casa todos los días!','cheer'],['me','¡Entonces ven a barrer conmigo!','laugh']]},
+ ...cupSteps(5,'curl',R4,-.6,{mates:['pino','nieves']}),
  {c:6,cast:['me','vega','frost'],t:[['vega','Queda el hockey. Octavos, cuartos, semifinal y final.'],['frost','Nieves y yo jugamos contigo. ¡Todo el pueblo está aquí!','cheer'],['me','¡Por el oro de nieve!','cheer']]},
  ...cupSteps(6,'hockey',R4,-.6,{mates:['frost','nieves']}),
  {c:6,bare:1,cast:['me','bruma','vega'],t:[['bruma','Nadie me había ganado. Toma mis alas: vuelas mejor que yo.'],['vega','Oro en verano y oro en invierno. ¡Eso no lo hace nadie!','cheer'],['me','Lo hace alguien que empezó en la calle.']]},
  {c:6,st:1,prize:['alas','Las Alas de ángel'],cast:['me','frost','pino'],t:[['pino','¡Llegó la leyenda!','cheer'],['frost','Le voy a contar a todos que yo fui tu primer rival en la nieve.'],['me','Y el primero que se rió.','laugh'],['frost','¿Una carrera hasta el final de la calle?'],['me','¡Va!','cheer']]}]}
 
 /* Avance guardado. La versión anterior guardaba el número de paso de la historia corta: se convierte por capítulo */
-const book=store.get('story2',null)||(()=>{const o=store.get('story',{}),A=[0,3,6,7,9,12,14],b={};for(const w of['v','i']){const p=o[w];if(!p||!p.max)continue;const L=plot(w),f=n=>n>=18?L.length:L.findIndex(q=>q.c==A.reduce((m,a,i)=>n>=a?i:m,0));b[w]={i:f(p.i),max:f(p.max),lose:0}}if(b.i)b.open=true;return b})();
+const book=store.get('story2',null)||(()=>{const o=store.get('story',{}),A=[0,3,6,7,9,12,14],b={};for(const w of['v','i']){const p=o[w];if(!p||!p.max)continue;const L=plot(w),f=n=>n>=18?L.length:L.findIndex(q=>q.c==A.reduce((m,a,i)=>n>=a?i:m,0));b[w]={i:f(p.i),max:f(p.max),lose:0}}if(b.i)b.open=true;b.cu=1;return b})();
+/* El curling añadió pasos antes del hockey: mueve el avance guardado que ya había pasado por ahí */
+if(!book.cu){book.cu=1;const b=book.i;if(b){const L=plot('i'),n=5,at=L.findIndex(x=>x.e=='curl')-1;for(const k of['i','max'])if(b[k]>=at)b[k]+=n}store.set('story2',book)}
 const prog=w=>book[w||cfg.world]??={i:0,max:0,lose:0},keepBook=()=>store.set('story2',book);
 const world2=()=>!!book.open||prog('v').max>=plot('v').length;
 let line=0;
@@ -70,7 +74,7 @@ let plotK='',plotV=null;function plot0(w){const k=w+cfg.nat+cfg.ch+myChar().name
 /* ---------- Torneo olímpico: 16 países, con los demás grupos simulados ---------- */
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]),FANS=['Ari','Noa','Kim','Sam','Alex','Yuki','Nika','Leo','Max','Zoe','Ivo','Tao','Eli','Rui','Lin','Uma'];
 const split=(ids,n)=>{const G=Array.from({length:ids.length/n},()=>[]),rest=shuf(ids.filter(i=>i>1));if(ids.includes(0))G[0].push(0);if(ids.includes(1))G[G.length-1].push(1);for(const g of G)while(g.length<n)g.push(rest.pop());return G};
-function cupFor(q){const p=prog(),k=cfg.world+q.c,n=q.cup.length==4?2:4;let C=p.cup;if(!C||C.k!=k){const mine=homeNat().id,rn=rivNat().id,ns=shuf(NATS.filter(x=>x.id!=mine&&x.id!=rn)),nm=shuf(FANS);C=p.cup={k,n,t:[null,null,...ns.slice(0,14).map((x,i)=>({n:x.id,o:{name:nm[i],skin:SKINS[Math.random()*8|0],hair:HAIRS[Math.random()*11|0],eye:EYES[Math.random()*8|0],style:Math.random()*8|0,st:[3,3,3]}}))],g:[]};C.g=[split(C.t.map((_,i)=>i),n)];keepBook()}
+function cupFor(q){const p=prog(),k=cfg.world+q.c+(q.e=='curl'?'c':''),n=q.cup.length==4?2:4;let C=p.cup;if(!C||C.k!=k){const mine=homeNat().id,rn=rivNat().id,ns=shuf(NATS.filter(x=>x.id!=mine&&x.id!=rn)),nm=shuf(FANS);C=p.cup={k,n,t:[null,null,...ns.slice(0,14).map((x,i)=>({n:x.id,o:{name:nm[i],skin:SKINS[Math.random()*8|0],hair:HAIRS[Math.random()*11|0],eye:EYES[Math.random()*8|0],style:Math.random()*8|0,st:[3,3,3]}}))],g:[]};C.g=[split(C.t.map((_,i)=>i),n)];keepBook()}
  while(C.g.length<=q.rd)cupNext(C,null);return C}
 /* mio = orden real de mi grupo; sin él, se avanza con el primero de la lista */
 function cupNext(C,mio){const w=C.n==2?1:2,G=C.g[C.g.length-1],alive=G.flatMap(g=>{const o=g.includes(0)&&mio?mio:shuf(g).sort((a,b)=>(a<2?a:2)-(b<2?b:2));return o.slice(0,w)});C.g.push(split(alive,C.n));keepBook()}

@@ -143,9 +143,12 @@ function drawChibi(c,a,x,y,S,t){
  c.restore();return k;
 }
 
+/* Escoba de curling: punta en el hielo y mango que pasa por las manos */
+function broomAt(a,k){const m=k.ar[2].map((v,i)=>(v+k.al[2][i])/2),h=a.sweep?m:k.ar[2],e=a.sweep?[.6,.04,a.bz||0]:[.3,.04,.2],f=a.sweep?.4:.9;return[e,h.map((v,i)=>v+(v-e[i])*f)]}
 /* Esquís, tabla y patines siguen a los pies */
-function gear2D(c,a,k,P,S){if(!a.gear||a.gear=='rifle')return;const g=a.gr||0,up=Math.max(0,-Math.sin(a.psi)-.5)*.55,F=(p,l,z=0)=>{const q=P([p[0]+Math.cos(g)*l,p[1]-.045+Math.sin(g)*l,p[2]+z]);q[1]-=l*up*S;return q};
+function gear2D(c,a,k,P,S){if(!a.gear||a.gear=='rifle'||a.nb)return;const g=a.gr||0,up=Math.max(0,-Math.sin(a.psi)-.5)*.55,F=(p,l,z=0)=>{const q=P([p[0]+Math.cos(g)*l,p[1]-.045+Math.sin(g)*l,p[2]+z]);q[1]-=l*up*S;return q};
  const ln=(p,w,col)=>{c.strokeStyle=INK;c.lineWidth=(w+.045)*S;path(c,p);c.stroke();c.strokeStyle=col;c.lineWidth=w*S;c.stroke()};
+ if(a.gear=='broom'){const[e,d]=broomAt(a,k),q=P(e),p=P(d),n=P([e[0],e[1],e[2]-.13]),m=P([e[0],e[1],e[2]+.13]);ln([p,q],.035,'#ffd23f');ln([n,m],.07,a.nat.c1=='#ffffff'?'#ff5d8f':a.nat.c1);return}
  if(a.gear=='stick'){for(const l of[k.ll,k.lr])ln([F(l[2],-.1),F(l[2],.17)],.022,'#8fb4d8');const h=P(k.ar[2]),u=P(k.al[2]),t=P([.5,.05,.02]),e=P([.68,.05,.1]);const d=[(h[0]+u[0])/2,(h[1]+u[1])/2];ln([[d[0]+(d[0]-t[0])*.45,d[1]+(d[1]-t[1])*.45],t],.035,'#e9a24a');ln([t,e],.06,'#3a2a5c');return}
  if(a.gear=='board'){const m=k.ll[2].map((v,i)=>(v+k.lr[2][i])/2);m[1]=Math.min(k.ll[2][1],k.lr[2][1]);const q=[F(m,-.55),F(m,-.4),F(m,.45),F(m,.62)];q[0][1]-=.09*S;q[3][1]-=.09*S;ln(q,.07,a.nat.c1=='#ffffff'?'#ff5d8f':a.nat.c1)}
  else for(const l of[k.ll,k.lr]){const s=l==k.ll?-1:1;if(a.gear=='ski'){const q=[F(l[2],-.42),F(l[2],.5,s*(a.vee||0)),F(l[2],.62,s*(a.vee||0)*1.2)];q[2][1]-=.07*S;ln(q,.05,'#ff3d7f')}else ln([F(l[2],-.1),F(l[2],.17)],.022,'#e8f6ff')}}
@@ -182,7 +185,7 @@ function draw2D(c,W,H,s,t){
  const px=(x,z=0)=>(x-cx)*S+X0+z*S*.12,py=(y,z=0)=>gy+z*S*K-(y-cy)*S;
  const band=(z0,z1,x0,x1,col)=>{c.fillStyle=col;path(c,[[px(x0,z0),py(0,z0)],[px(x1,z0),py(0,z0)],[px(x1,z1),py(0,z1)],[px(x0,z1),py(0,z1)]],1);c.fill()};
  const L=cx-X0/S-3,R=cx+(W-X0)/S+3;
- if(s.kind=='arch')return arch2D(c,W,H,s,t);if(s.kind=='slalom')return slalom2D(c,W,H,s,t);
+ if(s.kind=='arch')return arch2D(c,W,H,s,t);if(s.kind=='slalom')return slalom2D(c,W,H,s,t);if(s.kind=='curl')return curl2D(c,W,H,s,t);
  const sn=s.snow,hy=gy-4.2*S*K;sky(c,W,H,hy,cx,t,sn);if(s.kind!='skij'){const rd=s.street&&!sn;stands.home=s.home;s.street?street2D(c,W,hy,S,cx,t,sn,s.trip&&{X:X0+(-4.6-cx)*S-.5*S,id:s.trip.id}):stands(c,W,hy,S,cx,t);
  c.fillStyle=sn?'#eaf6ff':rd?'#d3cbe0':'#5cc95d';c.fillRect(0,hy,W,H-hy);for(let i=Math.floor(L/2);i<R/2;i++)if(i%2)band(-4.2,-3.2,i*2,i*2+2,sn?'#fff':rd?'#c6bdd6':'#6fd76b');
  for(let i=Math.floor(L/2);i<R/2;i++)if(i%2)band(3.3,14,i*2,i*2+2,sn?'#fff':rd?'#c6bdd6':'#6fd76b');
@@ -220,7 +223,7 @@ function draw2D(c,W,H,s,t){
    else drawChibi(c,a,x,g-((a.y||0)+(a.base||0))*q,q,t);
    if((s.match?a==s.ctl:a.me)&&s.tag){c.fillStyle='#ffd23f';c.strokeStyle=INK;c.lineWidth=q*.04;const Y=g-q*(1.72+(a.y||0)+.05*Math.sin(t*6));path(c,[[x-q*.13,Y-q*.16],[x+q*.13,Y-q*.16],[x,Y]],1);c.fill();c.stroke()}}]);
  if(s.kind=='show')showProps(Q,c,s,px,py,S);if(s.free)freeProps(Q,c,s,px,py,S);
- if(s.kind=='field'){for(const d of[-1,1]){Q.push([-FW-.3,()=>goal2D(c,d,px,py,S,0)]);Q.push([GW+.02,()=>goal2D(c,d,px,py,S,1)])}Q.push([s.ball.z+.03,()=>ball2D(c,s,px(s.ball.x,s.ball.z),py(0,s.ball.z),S)])}
+ if(s.kind=='field'){if(!s.curling)for(const d of[-1,1]){Q.push([-FW-.3,()=>goal2D(c,d,px,py,S,0)]);Q.push([GW+.02,()=>goal2D(c,d,px,py,S,1)])}Q.push([s.ball.z+.03,()=>s.curling?stone2D(c,px(s.ball.x,s.ball.z),py(0,s.ball.z),S*.24,'#ff4f64',s.ball.spin*.2,.42):ball2D(c,s,px(s.ball.x,s.ball.z),py(0,s.ball.z),S)])}
  for(const h of s.hurd||[])if(h.x>L&&h.x<R)Q.push([h.z+.01,()=>{if(h.log){const f=h.fall||0;for(const[z,o]of[[h.z-.5,0],[h.z,1],[h.z+.5,2]]){const x=px(h.x+f*.3,z),y=py(.24,z);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=S*.045;c.beginPath();c.arc(x,y,S*.27*(1-f*.3),0,TAU);c.fill();c.stroke();c.fillStyle='#c4dcfb';c.beginPath();c.arc(x,y,S*.25*(1-f*.3),.3,PI-.5);c.fill()}return}const f=h.fall||0,A=[px(h.x-.24,h.z-.5),py(0,h.z-.5)],B=[px(h.x+.24,h.z+.5),py(0,h.z+.5)],u=[f*S*.5,-S*.5*(1-f*.9)];c.strokeStyle=INK;c.lineWidth=S*.075;c.beginPath();for(const q of[A,B]){c.moveTo(q[0]-S*.2,q[1]);c.lineTo(q[0],q[1]);c.lineTo(q[0]+u[0],q[1]+u[1])}c.stroke();c.fillStyle='#fff';c.lineWidth=S*.04;path(c,[[A[0]+u[0],A[1]+u[1]],[B[0]+u[0],B[1]+u[1]],[B[0]+u[0]*.7,B[1]+u[1]*.66],[A[0]+u[0]*.7,A[1]+u[1]*.66]],1);c.fill();c.stroke()}]);
  for(const b of s.steps||[])Q.push([b.z-.6,()=>{const x=px(b.x,0),y=py(0,.35),w=S*.62,h=b.h*S;c.fillStyle=INK;c.fillRect(x-w-S*.04,y-h-S*.22,w*2+S*.08,h+S*.26);c.fillStyle='#fff';c.fillRect(x-w,y-h-S*.18,w*2,S*.2);c.fillStyle=b.c;c.fillRect(x-w,y-h,w*2,h);c.fillStyle='rgba(51,32,79,.15)';c.fillRect(x+w*.6,y-h,w*.4,h);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=S*.07;c.font=`${Math.min(h*.8,S*.5)}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.strokeText(b.n,x,y-h*.5);c.fillText(b.n,x,y-h*.5)}]);
  for(const o of s.poles||[])Q.push([-3,()=>{const x=px(o.x,-2.2)-S*.34,y=py(0,-2.2),t0=y-o.h*S,w=S*.86,fh=S*.57,Y=lerp(y-S*1.2,t0+S*.06,s.rise);c.strokeStyle=INK;c.lineWidth=S*.075;c.beginPath();c.moveTo(x,y);c.lineTo(x,t0);c.stroke();c.fillStyle='#ffd23f';c.beginPath();c.arc(x,t0,S*.07,0,TAU);c.fill();if(s.t>6.2){flag(c,o.r.nat.id,x,Y,w,fh);c.lineWidth=S*.035;c.strokeRect(x,Y,w,fh)}}]);

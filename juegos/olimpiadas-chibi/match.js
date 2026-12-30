@@ -70,7 +70,7 @@ function newMatch(s,ros,pk){
  return s}
 
 /* ---------- Dibujo 2D ---------- */
-function field2D(c,s,px,py,band,S,L,R){const ice=s.ice,w=Math.max(1.5,S*.045);band(-FW-.25,FW+.25,-FL-1,FL+1,ice?'#f4fbff':s.street?'#6d7089':'#53bd58');
+function field2D(c,s,px,py,band,S,L,R){if(s.curling)return cuField2D(c,s,px,py,band,S);const ice=s.ice,w=Math.max(1.5,S*.045);band(-FW-.25,FW+.25,-FL-1,FL+1,ice?'#f4fbff':s.street?'#6d7089':'#53bd58');
  if(!ice)for(let i=-6;i<6;i++)if(i&1)band(-FW,FW,i*FL/6,(i+1)*FL/6,s.street?'#757994':'#62cb62');else{}
  else{c.strokeStyle='rgba(150,200,240,.5)';c.lineWidth=S*.025;for(let i=0;i<34;i++){const x=((i*37)%100)/100*FL*2-FL,z=((i*53)%100)/100*FW*2-FW;c.beginPath();c.moveTo(px(x,z),py(0,z));c.lineTo(px(x+.8,z-.2),py(0,z-.2));c.stroke()}}
  const ln=(p,k,q=w,cl)=>{c.strokeStyle=k;c.lineWidth=q;path(c,p.map(([x,z])=>[px(x,z),py(0,z)]),cl);c.stroke()},rg=(x,z,r,a,b,k)=>ln(Array.from({length:33},(_,i)=>{const q=a+(b-a)*i/32;return[x+Math.cos(q)*r,z+Math.sin(q)*r]}),k),W=ice?'#e0405a':'#fff';
