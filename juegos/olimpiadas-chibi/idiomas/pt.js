@@ -1230,4 +1230,6 @@ TRD("pt",["Câmera",
 "Escolher outro jogo",
 "O da história",
 "Ganhe para continuar.",
-"Fique entre os 2 primeiros."]);
+"Fique entre os 2 primeiros.",
+"Toque em um lugar para entrar.",
+"Chama olímpica"]);

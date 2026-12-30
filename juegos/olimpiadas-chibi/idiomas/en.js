@@ -1230,4 +1230,6 @@ TRD("en",["Camera",
 "Choose another game",
 "The story's game",
 "Win to continue.",
-"Finish in the top 2."]);
+"Finish in the top 2.",
+"Tap a place to go in.",
+"Olympic flame"]);

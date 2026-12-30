@@ -1230,4 +1230,6 @@ const TRK=["Cámara",
 "Elegir otro juego",
 "El de la historia",
 "Gana para seguir.",
-"Queda entre los 2 primeros."];
+"Queda entre los 2 primeros.",
+"Toca un lugar para entrar.",
+"Llama olímpica"];

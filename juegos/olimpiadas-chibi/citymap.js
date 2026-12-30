@@ -33,24 +33,33 @@ $('#c2').addEventListener('pointerdown',cityTap);
 /* ---------- Mapa dibujado ---------- */
 let mapHit=[];
 const cmFace=(c,x,y,r)=>{c.fillStyle=INK;for(const s of[-1,1]){c.beginPath();c.ellipse(x+s*r*.42,y,r*.13,r*.2,0,0,TAU);c.fill()}c.strokeStyle=INK;c.lineWidth=r*.1;c.lineCap='round';c.beginPath();c.arc(x,y+r*.12,r*.2,.2,PI-.2);c.stroke();c.fillStyle='rgba(255,110,150,.55)';for(const s of[-1,1]){c.beginPath();c.ellipse(x+s*r*.72,y+r*.26,r*.16,r*.1,0,0,TAU);c.fill()}};
-const CMP=[[140,215],[385,190],[625,235],[615,455],[375,480],[135,470],[150,715],[390,745],[625,720],[385,1010]];
-function cityMap(){const c0=$('#cmap');if(!c0)return;const w=760,h=1090,c=c0.getContext('2d');c0.width=w;c0.height=h;const p=pen(c,5),n=cmN();mapHit=[];
- // mar, isla y barrios
- c.fillStyle='#38b6f0';c.fillRect(0,0,w,h);c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=5;c.lineCap='round';for(let i=0;i<34;i++){const x=(i*97)%w,y=(i*131)%h;c.beginPath();c.arc(x,y,9,PI*1.15,PI*1.85);c.arc(x+17,y,9,PI*1.15,PI*1.85);c.stroke()}
- const isl=(d,col,st)=>{c.beginPath();for(let a=0;a<=72;a++){const q=a*TAU/72,r=1+.022*Math.sin(q*7)+.014*Math.sin(q*11+1),x=Math.cos(q),y=Math.sin(q),e=Math.pow(Math.pow(Math.abs(x),5)+Math.pow(Math.abs(y),5),-.2);c.lineTo(w/2+x*e*r*(w/2-30-d),h/2+y*e*r*(h/2-30-d))}c.closePath();c.fillStyle=col;c.fill();if(st){c.strokeStyle=INK;c.lineWidth=7;c.stroke()}};isl(0,'#ffe2a0',1);isl(24,'#8fdd7f');
- for(const[x,y,a,b,k]of[[385,215,320,125,'#ffd9e8'],[380,470,320,120,'#cfe3ff'],[385,735,320,120,'#ffeab8'],[385,985,230,110,'#e3d6ff']]){c.fillStyle=k;c.beginPath();c.ellipse(x,y,a,b,0,0,TAU);c.fill()}
- // colinas y árboles con cara
- const hill=(x,y,r,k)=>{c.fillStyle=k;c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.ellipse(x,y,r,r*.95,0,PI,TAU);c.closePath();c.fill();c.stroke();cmFace(c,x,y-r*.42,r*.5)},tree=(x,y,k)=>{p.R(x-5,y-22,10,22,'#a8764a');p.E(x,y-40,25,24,k);cmFace(c,x,y-39,15)};
- hill(120,105,52,'#5cc46a');hill(208,98,38,'#7bd67a');hill(640,108,50,'#5cc46a');hill(135,985,62,'#7bd67a');hill(645,960,56,'#5cc46a');tree(262,330,'#ff9ecb');tree(500,345,'#5cc46a');tree(690,345,'#ff9ecb');tree(72,590,'#5cc46a');tree(255,600,'#ff9ecb');tree(505,600,'#ffb84d');tree(262,905,'#ffb84d');tree(520,885,'#ff9ecb');tree(560,1035,'#5cc46a');tree(205,1040,'#ff9ecb');
- // camino de una parada a otra
- const seg=(i,k,lw,dash)=>{const q=j=>CMP[clamp(j,0,9)],a=q(i-1),b=q(i),z=q(i-2),y=q(i+1),t=.17;c.setLineDash(dash||[]);c.strokeStyle=k;c.lineWidth=lw;c.beginPath();c.moveTo(a[0],a[1]+22);c.bezierCurveTo(a[0]+(b[0]-z[0])*t,a[1]+22+(b[1]-z[1])*t,b[0]-(y[0]-a[0])*t,b[1]+22-(y[1]-a[1])*t,b[0],b[1]+22);c.stroke();c.setLineDash([])};
- for(let i=1;i<10;i++)seg(i,INK,44);for(let i=1;i<10;i++)seg(i,'#f3d9a6',34);for(let i=1;i<10;i++)seg(i,i<=n?'#ff8a1f':'#fff',9,[2,20]);
- // paradas
- CMP.forEach(([x,y],i)=>{const k=cmKey(i),on=i==n,ok=i<n,b=cmB(k),bw=k=='pic'?70:i==9?230:150,bh=k=='pic'?130:bw*b.h/b.w,x0=x-bw/2,y0=y-bh;
-  c.fillStyle='rgba(51,32,79,.2)';c.beginPath();c.ellipse(x,y+4,bw*.56,15,0,0,TAU);c.fill();c.save();
+/* cada edificio en su sitio: ancho como la ciudad de verdad, o en filas de cuatro en el teléfono */
+function cmPlan(up){const at={},put=(k,x,y,w)=>at[k]=[x,y,w];if(!up){for(const b of CB){const r=b.t=='est'&&b.id!='soc'?0:b.t=='rest'?2:b.id=='soc'||b.z>20?4:b.z<0?1:3;put(b.k,800+b.x*(r==0?36:35),[230,430,632,834,1036][r],b.big?(b.id=='soc'?200:236):b.t=='rest'?164:b.t=='est'?146:112)}put('pic',800,632,84);return{at,w:1600,h:1150,rows:[230,430,632,834,1036]}}
+ const rows=[];let y=226;const row=(L,xs,ws)=>{L.forEach((k,i)=>put(k,xs[i],y,ws[i]||ws[0]));rows.push(y);y+=214},Q=[110,293,467,650],H=CB.filter(b=>b.t=='hot').map(b=>b.k),h=()=>row(H.splice(0,4),Q,[116]);row(['v-alb','v-atl','v-gim'],[125,380,635],[150,226,150]);row(['v-cur','v-vel','v-hoc','v-hie'],Q,[148]);h();h();row(['r-0','r-1','pic','r-2','r-3'],[96,240,380,520,664],[134,134,80,134,134]);h();h();row(['v-soc'],[380],[230]);h();h();return{at,w:760,h:y-90,rows}}
+let cmUp=null;
+function cityMap(){const c0=$('#cmap');if(!c0)return;cmUp=innerWidth<700;const{at,w,h,rows}=cmPlan(cmUp),c=c0.getContext('2d');c0.width=w;c0.height=h;c0.style.aspectRatio=w+'/'+h;const p=pen(c,5),n=cmN();mapHit=[];c.lineJoin='round';
+ // mar e isla
+ c.fillStyle='#38b6f0';c.fillRect(0,0,w,h);c.strokeStyle='rgba(255,255,255,.65)';c.lineWidth=5;c.lineCap='round';for(let i=0;i<60;i++){const x=(i*197)%w,y=(i*331)%h;c.beginPath();c.arc(x,y,9,PI*1.15,PI*1.85);c.arc(x+17,y,9,PI*1.15,PI*1.85);c.stroke()}
+ const isl=(d,col,st)=>{c.beginPath();for(let a=0;a<=120;a++){const q=a*TAU/120,r=1+.006*Math.sin(q*9)+.005*Math.sin(q*14+1),x=Math.cos(q),y=Math.sin(q),e=Math.pow(Math.pow(Math.abs(x),9)+Math.pow(Math.abs(y),9),-1/9);c.lineTo(w/2+x*e*r*(w/2-12-d),h/2+y*e*r*(h/2-14-d))}c.closePath();c.fillStyle=col;c.fill();if(st){c.strokeStyle=INK;c.lineWidth=7;c.stroke()}};isl(0,'#ffe2a0',1);isl(15,'#8fdd7f');
+ const G=['#cfe3ff','#ffd9e8','#ffeab8','#d3f5dc','#e3d6ff'];rows.forEach((y,i)=>{c.fillStyle=G[i%5];c.beginPath();c.ellipse(w/2,y-46,w*.45,84,0,0,TAU);c.fill()});
+ // árboles con cara entre las filas
+ const tree=(x,y,k)=>{p.R(x-4,y-20,8,20,'#a8764a');p.E(x,y-34,20,19,k);cmFace(c,x,y-33,12)};if(!cmUp)for(const[y,L]of[[430,[730,800,870]],[632,[305,690,910,1295]],[834,[730,800,870]]])for(const x of L)tree(x,y,x%3?'#ff9ecb':'#5cc46a');else for(const x of[70,170,590,690])tree(x,rows[7]-6,x%20?'#ff9ecb':'#5cc46a');
+ // camino que da la vuelta a toda la ciudad
+ for(const[k,l,d]of[[INK,40],['#f3d9a6',30],['#fff',6,[2,20]]]){c.setLineDash(d||[]);c.strokeStyle=k;c.lineWidth=l;c.beginPath();rows.forEach((y,i)=>{const a=i%2?w-48:48,b=w-a;if(!i)c.moveTo(a,y+20);c.lineTo(b,y+20);if(rows[i+1])c.lineTo(b,rows[i+1]+20)});c.stroke()}c.setLineDash([]);
+ // edificios con su nombre
+ const F=(t,x,y,z,k,m)=>{c.fillStyle=k;c.font=`${z}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y,m)},mis={};CM.forEach((_,i)=>mis[cmKey(i)]=i);
+ for(const[k,[x,y,bw]]of Object.entries(at)){const b=cmB(k),bh=k=='pic'?bw*1.7:bw*b.h/b.w,x0=x-bw/2,y0=y-bh,hot=b.t=='hot',nm=hot?tripOf(b.id).nat.name:k=='pic'?'Llama olímpica':b.n;
+  c.fillStyle='rgba(51,32,79,.2)';c.beginPath();c.ellipse(x,y+3,bw*.55,12,0,0,TAU);c.fill();c.save();
   if(k=='pic'){p.E(x,y,36,14,'#fff');p.P([x-9,y-4,x-6,y-62,x+6,y-62,x+9,y-4],'#fff');p.P([x-27,y-80,x+27,y-80,x+12,y-58,x-12,y-58],'#ffd23f');flame2(c,x,y-76,62,0)}else{if(!b.big)cmRoof(c,b,x0,x0+bw,y0,bw/b.w,5);c.drawImage(bImg(b),x0,y0,bw,bh)}c.restore();
-  const r=on?30:24,Y=y+30;c.fillStyle=ok?'#ffd23f':on?'#ff5d8f':'#fff';c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.arc(x,Y,r,0,TAU);c.fill();c.stroke();if(ok){c.fillStyle=INK;star2(c,x,Y,r*.72)}else{c.fillStyle=on?'#fff':INK;c.font=`${r}px "Dela Gothic One",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(i+1,x,Y+1)}mapHit.push([k,x0-14,y0-20,bw+28,bh+82])});
+  const z=cmUp?20:21,lw=Math.min(cmUp?(b.t=='rest'||k=='pic'?142:176):b.t=='est'?184:150,bw+40);c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=4;c.beginPath();c.roundRect(x-lw/2,y+3,lw,34,12);c.fill();c.stroke();
+  if(hot){flag(c,b.id,x-lw/2+8,y+9,33,22);c.strokeStyle=INK;c.lineWidth=2;c.strokeRect(x-lw/2+8,y+9,33,22);F(nm,x+20,y+21,z,INK,lw-56)}else F(nm,x,y+21,z,INK,lw-16);
+  const i=mis[k];if(i!=null){const ok=i<n,on=i==n,r=on?27:21,X=x0-2,Y=k=='pic'?y-60:y0+(b.big?26:2);c.fillStyle=ok?'#ffd23f':on?'#ff5d8f':'#fff';c.strokeStyle=INK;c.lineWidth=5;c.beginPath();c.arc(X,Y,r,0,TAU);c.fill();c.stroke();if(ok){c.fillStyle=INK;star2(c,X,Y,r*.7)}else F(i+1,X,Y+1,r,on?'#fff':INK)}
+  else if(hot&&oliHas('h',b.id)){c.fillStyle='#ffd23f';c.strokeStyle=INK;c.lineWidth=4;c.beginPath();c.arc(x0,y0+2,17,0,TAU);c.fill();c.stroke();c.fillStyle=INK;star2(c,x0,y0+2,11)}
+  mapHit.push([k,x-lw/2,y0-26,lw,bh+64])}
  // tu personaje, en la parada de ahora
- {const i=Math.min(n,9),[x,y]=CMP[i],t=document.createElement('canvas');t.width=t.height=240;portrait(t,myChar(),myNat(),'happy');const q=92,A=x>560?x-82:x+82,B=y+16;p.P([A-14,B+38,A+14,B+38,A,B+62],'#fff');c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.arc(A,B,q/2,0,TAU);c.fill();c.save();c.clip();c.drawImage(t,A-q/2,B-q/2,q,q);c.restore();c.beginPath();c.arc(A,B,q/2,0,TAU);c.stroke()}
+ {const i=Math.min(n,9),[x,y,bw]=at[cmKey(i)],b0=cmB(cmKey(i)),t=document.createElement('canvas');t.width=t.height=240;portrait(t,myChar(),myNat(),'happy');const q=78,A=clamp(x+bw/2-6,56,w-56),B=Math.max(46,y-(b0?.k=='pic'?84:bw*b0.h/b0.w)-22);p.P([A-13,B+32,A+13,B+32,A-4,B+56],'#fff');c.fillStyle='#fff';c.strokeStyle=INK;c.lineWidth=6;c.beginPath();c.arc(A,B,q/2,0,TAU);c.fill();c.save();c.clip();c.drawImage(t,A-q/2,B-q/2,q,q);c.restore();c.beginPath();c.arc(A,B,q/2,0,TAU);c.stroke()}
  $('#cmt').textContent=n==CM.length?'¡Tienes todas las estrellas de la ciudad!':`Estrellas: ${n} de ${CM.length}. ${CM[n].t}`}
-document.addEventListener('click',e=>{const c=e.target.closest?.('#cmap');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*c.width,y=(e.clientY-r.top)/r.height*c.height;const q=mapHit.filter(([,a,b,w,h])=>x>a-6&&x<a+w+6&&y>b&&y<b+h).at(-1);if(q){SND.wake();SND.play('click');enterCity(q[0])}});
+addEventListener('resize',()=>{if(G0.state=='free'&&cmUp!==innerWidth<700)cityMap()});
+/* un toque en el mapa entra directo al lugar */
+const cityIn=k=>{SND.wake();SND.play('click');k=='pic'?enterCity():cityOpen(k)};
+document.addEventListener('click',e=>{const c=e.target.closest?.('#cmap');if(!c)return;const r=c.getBoundingClientRect(),b=c.clientLeft,x=(e.clientX-r.left-b)/c.clientWidth*c.width,y=(e.clientY-r.top-b)/c.clientHeight*c.height;const q=mapHit.find(([,a,b,w,h])=>x>a&&x<a+w&&y>b&&y<b+h);if(q)cityIn(q[0])});

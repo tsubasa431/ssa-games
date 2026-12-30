@@ -1230,4 +1230,6 @@ TRD("fr",["Caméra",
 "Choisir un autre jeu",
 "Celui de l'histoire",
 "Gagne pour continuer.",
-"Finis dans les 2 premiers."]);
+"Finis dans les 2 premiers.",
+"Touche un lieu pour y entrer.",
+"Flamme olympique"]);
