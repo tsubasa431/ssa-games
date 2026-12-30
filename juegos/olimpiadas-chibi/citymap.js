@@ -63,3 +63,5 @@ addEventListener('resize',()=>{if(G0.state=='free'&&cmUp!==innerWidth<700)cityMa
 /* un toque en el mapa entra directo al lugar */
 const cityIn=k=>{SND.wake();SND.play('click');k=='pic'?enterCity():cityOpen(k)};
 document.addEventListener('click',e=>{const c=e.target.closest?.('#cmap');if(!c)return;const r=c.getBoundingClientRect(),b=c.clientLeft,x=(e.clientX-r.left-b)/c.clientWidth*c.width,y=(e.clientY-r.top-b)/c.clientHeight*c.height;const q=mapHit.find(([,a,b,w,h])=>x>a&&x<a+w&&y>b&&y<b+h);if(q)cityIn(q[0])});
+/* entra al pueblo en 3D, en la puerta de tu hotel; al salir vuelve el modo de dibujo de antes */
+function freeIn(){if(cfg.mode!='3d'&&!G0.no3d){const m=cfg.mode;setMode('3d');if(cfg.mode=='3d'||G0.want3d)G0.m0=m}enterCity('h-'+myNat().id)}

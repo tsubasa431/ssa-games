@@ -103,3 +103,4 @@ textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backg
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two .go{width:auto;margin:0;font-size:18px;padding:10px 6px}.two+.go{margin-top:12px}
 @media(max-width:859px){#free{inset:62px 0 0;max-height:none;padding:14px 12px 24px}}
 @media(min-width:860px){#free>h2:first-child,#free>h2:first-child~p:not(#cmt~p):not(.fgo~p){max-width:42%}.fgo{position:absolute;right:18px;top:20px;width:55%;margin:0}#cmt{margin:4px 0 12px!important;max-width:42%}}
+#fbar.cy #fname{display:none}@media(min-width:860px){#fbar.cy{top:10px}}
