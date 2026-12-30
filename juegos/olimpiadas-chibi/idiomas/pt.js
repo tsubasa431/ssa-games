@@ -823,4 +823,5 @@ TRD("pt",["Câmera",
 "O jogo dá 7 movimentos. Veja em cima qual é o próximo e faça com as setas.",
 "Outra cor",
 "Roupas prontas",
-"# pts"]);
+"# pts",
+"Voltar ao modo livre"]);

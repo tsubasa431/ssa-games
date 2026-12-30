@@ -823,4 +823,5 @@ TRD("en",["Camera",
 "The game gives you 7 moves. See which one is next at the top and do it with the arrows.",
 "Another color",
 "Ready-made outfits",
-"# pts"]);
+"# pts",
+"Back to free mode"]);

@@ -92,3 +92,4 @@ textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backg
 #main .worlds{clear:both}
 #talk .row button{flex:1 0 auto;max-width:100%}
 .emb:not([data-state=play]) canvas{touch-action:auto}.emb .card{overscroll-behavior:auto}
+#free .go{margin:0 0 20px}#free .go+h2{font-size:22px;margin-bottom:6px}

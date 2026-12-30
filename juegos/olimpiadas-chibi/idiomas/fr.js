@@ -823,4 +823,5 @@ TRD("fr",["Caméra",
 "Le jeu te donne 7 figures. Regarde en haut laquelle arrive et fais-la avec les flèches.",
 "Autre couleur",
 "Tenues toutes prêtes",
-"# pts"]);
+"# pts",
+"Retour au mode libre"]);

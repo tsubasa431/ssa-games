@@ -823,4 +823,5 @@ const TRK=["Cámara",
 "El juego te da 7 movimientos. Mira cuál toca arriba y hazlo con las flechas.",
 "Otro color",
 "Trajes listos",
-"# pts"];
+"# pts",
+"Volver al modo libre"];

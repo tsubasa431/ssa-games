@@ -823,4 +823,5 @@ TRD("it",["Telecamera",
 "Il gioco ti dà 7 mosse. Guarda in alto quale tocca e falla con le frecce.",
 "Altro colore",
 "Completi pronti",
-"# pt"]);
+"# pt",
+"Torna alla modalità libera"]);

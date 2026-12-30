@@ -823,4 +823,5 @@ TRD("de",["Kamera",
 "Das Spiel gibt dir 7 Figuren. Schau oben, welche dran ist, und mach sie mit den Pfeilen.",
 "Andere Farbe",
 "Fertige Outfits",
-"# Pkt."]);
+"# Pkt.",
+"Zurück zum freien Modus"]);
