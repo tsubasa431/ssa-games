@@ -110,7 +110,7 @@ function newEvent(id,ros,diff){const pk=a=>{const i=Math.min(1,Math.floor(diff))
    if(Math.random()<dt*(8+Math.abs(a.vz)*7))burst(a.x-.3,.05,a.z-Math.sign(a.vz)*.2,1,'#fff',1.6,{vx:a.v*.6});
    a.psi=a.vz*.075;a.ex=a.boost?'super':f?'happy':'run';a.sway=clamp(a.v*.05);a.pose=f&&a.v<3?POSE.cheer(s.t):pose({hl:.95,kl:1.35,hr:.95,kr:1.35,lean:.75,hd:-.35,sl:-.2,sr:-.2,el:1,er:1,bl:.55,br:.55});
    if(!f&&a.x>=s.D){a.fin=s.t+s.pen;say('¡Meta!','#ffd23f',1.6,2);SND.play('win');burst(a.x+2,1.5,a.z,40,PARTY,4);s.end=2.2}if(f&&(s.end-=dt)<=0&&!s.done)soloEnd(a.fin,()=>T([24,28],[21.4,23.8],[19.6,21.2]));s.cam=a.x}}
- if(id=='soccer'||id=='hockey')newMatch(s,ros,pk);if(id=='curl')newCurl(s,ros,pk);if(id=='gym'||id=='figure'||id=='ballet')newShow(s,ros,{solo,soloEnd,T,jmp},pk);
+ if(id=='soccer'||id=='hockey')newMatch(s,ros,pk);if(id=='curl')newCurl(s,ros,pk);if(id=='gym'||id=='figure'||id=='ballet')newShow(s,ros,{solo,soloEnd,T,jmp},pk);if(E.w=='x'&&id!='ballet')newExtra(s,ros,{solo,soloEnd,T},pk);
  return s;
 }
 /* Escenas sin prueba: menú y podio */
