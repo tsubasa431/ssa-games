@@ -130,13 +130,14 @@ const D3={ok:false,cam:0,cams:{track:['Lateral','Persecución','De frente'],jump
   this.pf=(s.poles||[]).map(p=>{const m=this.mesh(this.G.box,'#ffffff',sc);m.scale.set(.07,p.h,.07);m.position.set(p.x-.45,p.h/2,-2.2);const b=this.mesh(this.G.ball,'#ffd23f',sc);b.scale.setScalar(.09);b.position.set(p.x-.45,p.h,-2.2);const f=new THREE.Mesh(new THREE.PlaneGeometry(1.05,.7,10,1),new THREE.MeshBasicMaterial({side:THREE.DoubleSide,map:this.tex(192,128,(c,w,h)=>{flag(c,p.r.nat.id,0,0,w,h);c.strokeStyle=INK;c.lineWidth=7;c.strokeRect(0,0,w,h)})}));f.position.set(p.x+.1,1,-2.15);sc.add(f);f.top=p.h-.45;return f});
   this.fire=null;if(s.torch!=null){const g=new THREE.Group();g.position.set(s.torch,0,-2.6);sc.add(g);const c=this.mesh(new THREE.CylinderGeometry(.13,.2,1.7,16),'#ffffff',g);c.position.y=.85;const b=this.mesh(new THREE.CylinderGeometry(.55,.2,.45,20),'#ffd23f',g);b.position.y=1.9;this.fire=[['#ff5d3a',1],['#ffb02e',.68],['#fff3b0',.38]].map(([k,z])=>{const f=this.mesh(this.G.ball,new THREE.MeshBasicMaterial({color:k}),g,false);f.castShadow=false;f.z=z;f.position.set(0,2.2+.25*z,(1-z)*.45);return f})}
   this.px=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),new THREE.MeshBasicMaterial({color:'#ffffff'}),260);this.px.frustumCulled=false;for(let i=0;i<260;i++)this.px.setColorAt(i,new THREE.Color('#fff'));sc.add(this.px);
-  this.ch=s.ath.map(a=>this.chibi(a));if(s.free)F3.build(this,s)},
+  this.ch=s.ath.map(a=>this.chibi(a));if(s.free)F3.build(this,s);else if(s.room=='hot')city3.build(this,s)},
  render(s,t,dt,W,H,view){const r=this.r,c=this.cm;if(this.s!=s)this.build(s);const pr=Math.min(devicePixelRatio||1,2);if(this.W!=W||this.H!=H||this.pr!=pr){this.W=W;this.H=H;this.pr=pr;r.setPixelRatio(pr);r.setSize(W,H,false)}
   this.ch.forEach(o=>this.apply(o,s,t));const a=s.me||s.ath[0],port=clamp(H/W,.5,2.1),k=port>1?1+(port-1)*.35:1,i=this.cam;let P,Q,fov=42;const x=s.cam,G=s.kind=='skij'?s.camY:0;
   if(s.kind=='arch'){const z=i%2;P=[z?0:.15,z?1.8:2.05,z?-3:6.6];Q=[0,z?1.6:1.45,-15];fov=z?28:25;if(port>1){fov+=8*(port-1);this.ch[0].root.position.x=-.5}}
   else if(s.kind=='slalom'){P=i%2?[a.x-7,8,a.z*.6]:[a.x-4.6,2.7,a.z*.8];Q=[a.x+(i%2?5:6),-.35,a.z*.9];fov=50+(s.boost>0?8:0)}
   else if(s.kind=='skij'){P=[[x+1,G+1.6,9.5*k],[a.x-4.6,G+2.6,1.3],[a.x+6,G+.6,3.2]][i%3];Q=[[x+1.2,G+.3,0],[a.x+6,G-.6,0],[a.x,G+.6,0]][i%3];fov=[46,52,42][i%3]}
   else if(s.xg){ex3.update(this,s,t);[P,Q,fov]=ex3.cam(s,k,i,a)}
+  else if(s.room&&s.talk){P=[.1,1.45,6.2*k*(port>1?1.45:1)];Q=[.1,.85,0]}
   else if(s.room=='city'){[P,Q,fov]=cityCam(s,a,k,i)}
   else if(s.room){[P,Q]=siteCam(s,x,a,k,i);fov=s.room=='mon'?48:44}
   else if(s.kind=='show'){S3.update(this,s);const z=1-.16*(s.zoom||0),end=s.ph=='end',B=s.gym&&s.ap=='bar'&&!end?.75:0,o=CALM||end?0:Math.sin(s.t*.35)*1.3*(s.gym?.5:1);P=i%2||end?[a.x*.9+o*.4,1.5+B,a.z+(end?5.4:4.6)*k*(B?1.35:1)]:[x+o,(s.gym?2.2:2.9)+B*.6,(s.gym?7.6:7.2)*k*z];Q=[i%2||end?a.x:lerp(x,a.x,.35*(s.zoom||0)),(end?1.15:i%2?.75:s.gym?1.1:.8)+B+(a.y||0)*.3*(B?.2:1),i%2||end?a.z:-.2]}
