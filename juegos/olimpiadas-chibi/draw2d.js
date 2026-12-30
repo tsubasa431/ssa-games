@@ -181,12 +181,12 @@ function stands(c,W,hy,S,cx,t,par=.55){const f=CALM?0:(t*3|0)%2,im=crowdTile(f,S
  c.fillRect(0,hy-S*.03,W,S*.05);
 }
 function draw2D(c,W,H,s,t){
- const S=s.S2=Math.min(H*(s.zoom2||.2),W*(s.zoomw||.2)),gy=H*(s.gy||.68),K=.4,cx=s.cam,cy=s.camY||0,X0=W*(s.fx??.36);
- const px=(x,z=0)=>(x-cx)*S+X0+z*S*.12,py=(y,z=0)=>gy+z*S*K-(y-cy)*S;
+ const S=s.S2=Math.min(H*(s.zoom2||.2),W*(s.zoomw||.2)),gy=H*(s.gy||.68),K=s.room=='city'?.6:.4,cz=s.room=='city'?s.camZ:0,cx=s.cam,cy=s.camY||0,X0=W*(s.fx??.36);
+ const px=(x,z=0)=>(x-cx)*S+X0+(z-cz)*S*.12,py=(y,z=0)=>gy+(z-cz)*S*K-(y-cy)*S;
  const band=(z0,z1,x0,x1,col)=>{c.fillStyle=col;path(c,[[px(x0,z0),py(0,z0)],[px(x1,z0),py(0,z0)],[px(x1,z1),py(0,z1)],[px(x0,z1),py(0,z1)]],1);c.fill()};
  const L=cx-X0/S-3,R=cx+(W-X0)/S+3;
  if(s.kind=='arch')return arch2D(c,W,H,s,t);if(s.kind=='slalom')return slalom2D(c,W,H,s,t);if(s.kind=='curl')return curl2D(c,W,H,s,t);
- const sn=s.snow,hy=gy-4.2*S*K;if(s.room&&s.xg)ex2D(c,s,px,py,band,S,W,H,hy,cx,t);else if(s.room)site2D(c,s,px,py,band,S,W,H,hy,cx,t);else sky(c,W,H,hy,cx,t,sn);if(s.kind!='skij'&&!s.room){const rd=s.street&&!sn;stands.home=s.home;s.street?street2D(c,W,hy,S,cx,t,sn,s.trip&&{X:X0+(-4.6-cx)*S-.5*S,id:s.trip.id}):stands(c,W,hy,S,cx,t);
+ const sn=s.snow,hy=gy-4.2*S*K;if(s.room&&s.xg)ex2D(c,s,px,py,band,S,W,H,hy,cx,t);else if(s.room=='city')city2D(c,s,px,py,band,S,W,H);else if(s.room=='hot')hot2D(c,s,px,py,band,S,W,H);else if(s.room)site2D(c,s,px,py,band,S,W,H,hy,cx,t);else sky(c,W,H,hy,cx,t,sn);if(s.kind!='skij'&&!s.room){const rd=s.street&&!sn;stands.home=s.home;s.street?street2D(c,W,hy,S,cx,t,sn,s.trip&&{X:X0+(-4.6-cx)*S-.5*S,id:s.trip.id}):stands(c,W,hy,S,cx,t);
  c.fillStyle=sn?'#eaf6ff':rd?'#d3cbe0':'#5cc95d';c.fillRect(0,hy,W,H-hy);for(let i=Math.floor(L/2);i<R/2;i++)if(i%2)band(-4.2,-3.2,i*2,i*2+2,sn?'#fff':rd?'#c6bdd6':'#6fd76b');
  for(let i=Math.floor(L/2);i<R/2;i++)if(i%2)band(3.3,14,i*2,i*2+2,sn?'#fff':rd?'#c6bdd6':'#6fd76b');
  }
@@ -216,7 +216,7 @@ function draw2D(c,W,H,s,t){
   for(const m of[-1.1,s.D])if(m>L-3&&m<R+3){const m1=m<0?m-9:m+9;band(-3.1,3.3,Math.min(m,m1),Math.max(m,m1),'#e9f7ff');band(-3.1,3.3,m<0?m-.18:m,m<0?m:m+.18,'#2ec4ff')}}
  // orden de pintor
  const Q=[];
- for(const a of s.ath)Q.push([a.z,()=>{const x=px(a.x,a.z),g=py(0,a.z),q=S*(1+a.z*.025);
+ for(const a of s.ath)Q.push([a.z,()=>{const x=px(a.x,a.z),g=py(0,a.z),q=S*(1+(a.z-cz)*.025);
    if(s.kind!='pool'||a.dry){c.fillStyle='rgba(51,32,79,.28)';c.beginPath();c.ellipse(x,s.kind=='skij'?py(skiY(a.x),0):g-(a.base||0)*S,q*.3*(1-clamp((a.y||0)*.25,0,.5)),q*.09,0,0,TAU);c.fill()}
    if(a.boost>0){c.save();c.globalAlpha=.5;for(let i=0;i<9;i++){c.fillStyle=i%2?'#ffd23f':'#fff';const r=q*(.55+.2*Math.sin(t*22+i*2)),X=x-q*(.2+i*.17),Y=g-q*(.25+(i*.37%1)*.9);path(c,[[X,Y-q*.09],[X-r*1.5,Y],[X,Y+q*.09]],1);c.fill()}c.restore()}
    if(s.kind=='pool'&&!a.dry){c.save();drawChibi(c,a,x,g-a.y*q,q,t);c.globalAlpha=.62;c.fillStyle='#1fa6e6';c.beginPath();c.ellipse(x+q*.1,g+q*.16,q*.95,q*.17,0,0,TAU);c.fill();c.globalAlpha=.9;c.strokeStyle='#fff';c.lineWidth=q*.045;c.beginPath();c.ellipse(x+q*.1,g+q*.05,q*(.9+.05*Math.sin(t*9)),q*.13,0,.1,PI-.1);c.stroke();c.restore()}

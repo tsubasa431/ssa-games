@@ -137,6 +137,7 @@ const D3={ok:false,cam:0,cams:{track:['Lateral','Persecución','De frente'],jump
   else if(s.kind=='slalom'){P=i%2?[a.x-7,8,a.z*.6]:[a.x-4.6,2.7,a.z*.8];Q=[a.x+(i%2?5:6),-.35,a.z*.9];fov=50+(s.boost>0?8:0)}
   else if(s.kind=='skij'){P=[[x+1,G+1.6,9.5*k],[a.x-4.6,G+2.6,1.3],[a.x+6,G+.6,3.2]][i%3];Q=[[x+1.2,G+.3,0],[a.x+6,G-.6,0],[a.x,G+.6,0]][i%3];fov=[46,52,42][i%3]}
   else if(s.xg){ex3.update(this,s,t);[P,Q,fov]=ex3.cam(s,k,i,a)}
+  else if(s.room=='city'){[P,Q,fov]=cityCam(s,a,k,i)}
   else if(s.room){[P,Q]=siteCam(s,x,a,k,i);fov=s.room=='mon'?48:44}
   else if(s.kind=='show'){S3.update(this,s);const z=1-.16*(s.zoom||0),end=s.ph=='end',B=s.gym&&s.ap=='bar'&&!end?.75:0,o=CALM||end?0:Math.sin(s.t*.35)*1.3*(s.gym?.5:1);P=i%2||end?[a.x*.9+o*.4,1.5+B,a.z+(end?5.4:4.6)*k*(B?1.35:1)]:[x+o,(s.gym?2.2:2.9)+B*.6,(s.gym?7.6:7.2)*k*z];Q=[i%2||end?a.x:lerp(x,a.x,.35*(s.zoom||0)),(end?1.15:i%2?.75:s.gym?1.1:.8)+B+(a.y||0)*.3*(B?.2:1),i%2||end?a.z:-.2]}
   else if(s.kind=='curl'){C3.update(this,s);const v=s.v,o=(k-1)*4.5;P=i%2?[Math.max(v.x+3.4,-1),7.2*k,0]:[v.x-o,(v.y+.1)*(1+(k-1)*.7),0];Q=i%2?[Math.max(v.x+6,2),0,0]:[v.x+9.5,.2,0];fov=46}
@@ -148,7 +149,7 @@ const D3={ok:false,cam:0,cams:{track:['Lateral','Persecución','De frente'],jump
   else{const z=a.z;P=[[x-2.8,2.5,z+5.4*k],[a.x-3.9,2.3,z+1.2],[a.x+5.2*k,1.5,z+1.6]][i%3];Q=[[x+1.7,.55,z-2],[a.x+5,.5,z-.9],[a.x,.8,z-.9]][i%3];fov=(i==1?52:42)+(s.boost>0?7:0)}
   const f=this.first?1:1-Math.exp(-dt*(s.kind=='podium'?3:16));this.first=false;this.p.lerp(this.v??=new THREE.Vector3(),0);this.p.set(lerp(this.p.x,P[0],f),lerp(this.p.y,P[1]+(s.kind=='jump'?a.y*.45:0),f),lerp(this.p.z,P[2],f));this.q.set(lerp(this.q.x,Q[0],f),lerp(this.q.y,Q[1]+(s.kind=='jump'?a.y*.6:0),f),lerp(this.q.z,Q[2],f));
   c.fov=lerp(c.fov,fov,Math.min(1,dt*8));c.aspect=W/H;c.position.copy(this.p);c.lookAt(this.q);c.setViewOffset(W,H,(.5-view[0])*W,(.5-view[1])*H,W,H);c.updateProjectionMatrix();if(s.free){c.updateMatrixWorld();F3.update(this,s,t)}this.dome.position.copy(this.p);
-  const fx=s.kind=='arch'?0:s.kind=='curl'?s.v.x+6:s.kind=='field'||s.kind=='show'?s.cam:a.x+(s.D?2:0),fy=G;this.sun.target.position.set(fx,fy,s.kind=='arch'?-3:0);this.sun.position.set(fx-7,fy+17,9);
+  const fx=s.kind=='arch'?0:s.kind=='curl'?s.v.x+6:s.kind=='field'||s.kind=='show'?s.cam:a.x+(s.D?2:0),fy=G;const sz=s.room=='city'?s.camZ:0;this.sun.target.position.set(fx,fy,s.kind=='arch'?-3:sz);this.sun.position.set(fx-7,fy+17,9+sz);
   if(!CALM&&this.crowd&&s.kind!='slalom'&&s.kind!='skij')this.crowd.forEach((g,i)=>g.position.y=Math.max(0,Math.sin(t*6+i*2))*.14);if(this.wt&&s.kind=='pool')this.wt.offset.x=t*.05;
   this.hm.forEach((g,i)=>{const h=s.hurd[i];g.rotation.z=h.log?0:-h.fall*1.4;if(h.log)g.scale.setScalar(1-h.fall*.45)});
   this.pf.forEach((f,i)=>{f.visible=s.t>6.2;f.position.y=lerp(1.2,f.top,s.rise);const p=f.geometry.attributes.position;for(let j=0;j<p.count;j++)p.setZ(j,Math.sin(p.getX(j)*5-t*6+i)*.06*(p.getX(j)+.52));p.needsUpdate=true});
