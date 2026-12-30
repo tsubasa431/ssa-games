@@ -20,7 +20,7 @@ function tripScene(s,P){const d=P.trip||P.dd||tripOf(P.tripId),me=s.me,st=s.step
      if(!a.chef){if(Math.abs(a.x)<2.75&&a.z<-.7)a.z=-.7;if(a.me)for(const X of[-4.1,4.1])if(Math.abs(a.x-X)<.95&&a.z<.62&&a.z>-.6)a.z=a.z>0?.62:-.6}}
    if(s.cook>0&&(s.cook-=dt)<=0){s.plate=NM();SND.play('good');s.talkA=s.ath[1];s.talkT=5;s.txt=`¡Listo! ${cap(s.plate[1])}. Tu mesa es la de la derecha.`}}
   s.spot=s.spots.find(q=>q.k=='ask'?!(s.cook>0)&&!s.plate&&!s.eat&&near(q):q.k=='eat'?s.plate&&near(q):near(q))||null;const e=s.eat;if(e){e.t+=dt;me.psi+=(PI/2-me.psi)*Math.min(1,dt*12);const b=clamp(Math.floor((e.t-.2)/.8),0,3),u=((e.t-.2)/.8)%1,up=b<3?Math.max(0,Math.sin((u-.55)*PI/.45)):0;e.y=.5+.2*(u>.55?up:0);me.pose=pose({sl:1.05+.35*up,sr:1.05+.35*up,el:.9+.5*up,er:.9+.5*up,hd:-.12*up,y:.02*up});me.ex=b>=3?'super':'happy';if(b>e.b){e.b=b;SND.play('hit');burst(me.x,.72,me.z+.3,9,['#ffd25a','#fff3cf','#e8a04a'],1.6)}
-    if(e.t>3.1){s.eat=null;s.menu++;s.em=1.6;s.emo=1;SND.play('good');s.talkA=me;s.talkT=6;s.txt='¡Qué rico! '+e.f[2];if(P.menu){if(oliAdd('f',e.f[0])){earn(5);say('¡Plato nuevo! +5 monedas','#ffd23f',1.6)}}else if(e.f[0]==d.id)stamp(d.id,'f')}}};
+    if(e.t>3.1){s.eat=null;s.menu++;s.em=1.6;s.emo=1;SND.play('good');s.talkA=me;s.talkT=6;s.txt='¡Qué rico! '+e.f[2];if(P.menu){cmDone('eat',P.oli);if(oliAdd('f',e.f[0])){earn(5);say('¡Plato nuevo! +5 monedas','#ffd23f',1.6)}}else if(e.f[0]==d.id)stamp(d.id,'f')}}};
  const near=q=>q.r?Math.hypot(q.x-me.x,q.z-me.z)<q.r:Math.abs(q.x-me.x)<1.5&&me.z<1.2;
  s.input=(k,v)=>{if(s.eat)return;if(k!='U'||!v||!s.spot)return inp(k,v);const q=s.spot.k;s.talkT=0;
   if(q=='ask'){s.cook=1.7;s.talkA=s.ath[1];s.talkT=2;s.txt='¡Marchando! '+cap(NM()[1])+'.';SND.play('click')}
@@ -37,7 +37,7 @@ const wcSave=()=>store.set('mundial',wcS);
 function wcPlay(){G0.story=G0.tour=null;G0.wc=true;const my=myNat().id;if(!wcS.opp||wcS.opp==my){const L=NATS.filter(n=>n.id!=my&&!wcS.used.includes(n.id));wcS.opp=L[Math.random()*L.length|0].id;wcSave()}openEvent('soccer',0)}
 function wcRos(){const r=roster(),o=NATS.find(n=>n.id==wcS.opp),i=r.findIndex(x=>x.nat.id==o.id&&!x.me);if(i>0)r[i].nat=r[1].nat;r[1].nat=o;return r}
 const wcHow=o=>`<b>${R4[wcS.rd]}.</b> Rival: ${o.nat.name.replace(/\.$/,'')}. ${wcS.rd==3?'¡Se juega la copa!':'Solo sigue quien gana.'}`;
-function wcEnd(s,rk,me){const ok=me==0,rd=wcS.rd,mul=[1,1.3,1.6][cfg.diff],vs=`${s.score[0]} a ${s.score[1]} contra ${s.opp.nat.name}.`,rows=rk.map(x=>[x.r,x.txt||fmt(s.E,x.val),'']);
+function wcEnd(s,rk,me){cmDone('ev','v-soc');const ok=me==0,rd=wcS.rd,mul=[1,1.3,1.6][cfg.diff],vs=`${s.score[0]} a ${s.score[1]} contra ${s.opp.nat.name}.`,rows=rk.map(x=>[x.r,x.txt||fmt(s.E,x.val),'']);
  if(ok&&rd==3){const g=Math.round(150*mul);earn(g);Object.assign(wcS,{rd:0,used:[],opp:null,won:wcS.won+1});wcSave();return ceremony(rk.map(x=>x.r),()=>{const sc=G0.scene;panel('¡Ganas el Mundial!',vs,`+${g} monedas`,rows,()=>wcPlay(),'Jugar otro Mundial','Volver al estadio');G0.scene=sc;layout()})}
  const g=Math.round((ok?[25,35,50][rd]:8)*mul);earn(g);SND.play(ok?'win':'bad');if(ok){wcS.used.push(wcS.opp);wcS.rd++;wcS.opp=null;wcSave()}
  panel(ok?`¡Pasas a ${['cuartos','la semifinal','la final'][rd]}!`:'¡Casi lo logras!',vs+(ok?'':' Puedes repetir este partido.'),`+${g} monedas`,rows,()=>wcPlay(),ok?`Jugar ${['cuartos','la semifinal','la final'][rd]}`:'Repetir partido','Volver al estadio');G0.scene=sceneRound([G0.ros[0],...rk.filter(x=>!x.r.me).map(x=>x.r)],false,ok);layout()}
