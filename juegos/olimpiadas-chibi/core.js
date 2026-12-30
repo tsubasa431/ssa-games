@@ -99,4 +99,6 @@ const SND={on:true,ctx:null,step:0,next:0,
  music(fast){if(!this.ctx||!this.on||this.ctx.state!='running')return;const t=this.ctx.currentTime;if(this.next<t)this.next=t+.05;while(this.next<t+.15){const m=[72,0,76,79,0,76,84,0,81,0,79,76,0,74,76,0,69,0,72,76,0,72,81,0,79,76,74,0,71,74,79,0][this.step%32],b=[48,43,45,43][(this.step>>3)%4],hz=n=>440*2**((n-69)/12),at=this.next-t;if(m)this.tone(hz(m),.13,'square',.035,at);if(this.step%2==0)this.tone(hz(b-(this.step%4?-12:0)),.12,'triangle',.11,at);this.step++;this.next+=fast?.115:.14}}
 };
 const $=q=>document.querySelector(q),store={get(k,d){try{return JSON.parse(localStorage.getItem('chibi.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('chibi.'+k,JSON.stringify(v))}catch{}}};
-const cfg=Object.assign({ch:'hana',nat:'mx',world:'v',mode:'2d',diff:1,snd:true},store.get('cfg',{}));
+const cfg=Object.assign({ch:'hana',nat:'mx',world:'v',mode:'2d',diff:0,snd:true},store.get('cfg',{}));
+/* El juego ahora empieza en fácil: quien tenía Normal sin tocarlo pasa a Fácil una sola vez */
+if(!cfg.dm){cfg.dm=1;if(cfg.diff==1)cfg.diff=0;store.set('cfg',cfg)}

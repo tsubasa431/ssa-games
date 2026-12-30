@@ -14,10 +14,10 @@ function newMatch(s,ros,pk){
  s.ath=[P(0,'f',me.ch,me.nat,0),P(0,'f',pool[0],plain(me.nat),1),P(0,'gk',pool[1],gk(plain(me.nat),'#ffd23f'),2),P(1,'f',opp.ch,on,0),P(1,'f',pool[2],on,1),P(1,'gk',pool[3],gk(on,'#a77bff'),2)];
  Object.assign(s,{kind:'field',ice,match:true,opp,score:[0,0],clock:60,ph:'count',ball:{x:0,y:.1,z:0,vx:0,vy:0,vz:0,own:null,last:null,spin:0},pw:0,chg:false,mv:null,gold:false});s.me=s.ath[0];s.ctl=s.ath[0];
  const B=s.ball,dir=t=>t?-1:1,foes=a=>s.ath.filter(b=>b.t!=a.t&&b.role=='f'),mate=a=>s.ath.find(b=>b!=a&&b.t==a.t&&b.role=='f'),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
- const sp0=me.ch.st,VM=(ice?5.9:4.7)*(1+(sp0[0]-3)*.02),VA=pk([3.5,4.05,4.5])*(ice?1.25:1),ACC=ice?6.5:16;
+ const sp0=me.ch.st,ez=s.ez,VM=(ice?5.9:4.7)*(1+(sp0[0]-3)*.02)*(ez?1.06:1),VA=pk([3.5,4.05,4.5])*(ice?1.25:1)*(ez?.8:1),ACC=ice?6.5:16;
  const reset=t=>{const X=[[-1.4,0],[-4.5,1.7],[-FL+.55,0]];s.ath.forEach(a=>{const[x,z]=X[a.i];a.x=x*dir(a.t)*(a.t!=t&&a.i==0?2.1:1);a.z=a.t?-z:z;a.vx=a.vz=a.v=a.cd=a.kick=a.lunge=0;a.y=0;a.psi=a.t?PI:0;a.ex='run'});Object.assign(B,{x:0,y:.1,z:0,vx:0,vy:0,vz:0,own:null,last:null});s.ctl=s.ath[0];s.pw=0;s.chg=false};reset(0);
  const kick=(a,tx,tz,v,up)=>{const d=Math.hypot(tx-a.x,tz-a.z)||1;a.psi=Math.atan2(tz-a.z,tx-a.x);B.own=null;B.last=a;B.vx=(tx-a.x)/d*v;B.vz=(tz-a.z)/d*v;B.vy=ice?up*.35:up;a.cd=.45;a.kick=.25;SND.play(ice?'shot':'hit')};
- const shoot=(a,pw,az)=>{const m=a.t==0?(3-sp0[2])*.07:0,n=(a.t?pk([.8,.5,.32]):.24+m)+(pw>.93?.3:0);B.shot=true;kick(a,dir(a.t)*FL,az+rnd(-n,n),(ice?11:9)+pw*(ice?8:7),1+pw*2.4);if(pw>.6)burst(a.x,.2,a.z,8,ice?'#ffffff':['#ffd23f','#fff'],2)};
+ const shoot=(a,pw,az)=>{const m=a.t==0?(3-sp0[2])*.07:0,n=(a.t?pk([.8,.5,.32])*(ez?1.6:1):(ez?.14:.24)+m)+(pw>.93?.3:0);B.shot=true;kick(a,dir(a.t)*FL,az+rnd(-n,n),(ice?11:9)+pw*(ice?8:7),1+pw*2.4);if(pw>.6)burst(a.x,.2,a.z,8,ice?'#ffffff':['#ffd23f','#fff'],2)};
  const pass=a=>{const m=a.role=='gk'?s.ath.filter(b=>b.t==a.t&&b.role=='f').sort((p,q)=>Math.min(...foes(a).map(f=>dist(q,f)))-Math.min(...foes(a).map(f=>dist(p,f))))[0]:mate(a),d=dist(a,m),v=clamp(5+d*.9,6,12);B.shot=false;kick(a,m.x+m.vx*d/v*.8,m.z+m.vz*d/v*.8,v,a.role=='gk'?2.4:.5);if(a.t==0)s.ctl=m};
  s.input=(k,d)=>{if(k!='A'&&k!='U'){s.held[k]=d;return}if(s.ph!='go')return;const a=s.ctl;
   if(k=='U'){if(!d)return;if(B.own==a){s.chg=false;pass(a)}else if(B.own?.t!==0||B.own?.role=='gk')s.ctl=mate(a);return}
@@ -28,7 +28,7 @@ function newMatch(s,ros,pk){
  const go=(a,tx,tz,v)=>{const x=tx-a.x,z=tz-a.z,d=Math.hypot(x,z);return d<.15?[0,0]:[x/d*v*Math.min(1,d*1.6),z/d*v*Math.min(1,d*1.6)]};
  const brain=(a,dt)=>{const D=dir(a.t),o=B.own,m=mate(a),V=a.t?VA:VM*.92;a.think-=dt;
   if(o==a){const f=foes(a).sort((p,q)=>dist(p,a)-dist(q,a))[0],df=dist(f,a),gx=D*FL-a.x;if(a.think<=0){a.think=rnd(.35,.8);a.dz=rnd(-1.6,1.6)}
-   if(Math.abs(gx)<pk([4.2,5.2,6.2])&&Math.random()<dt*3.2){shoot(a,rnd(.3,.85),rnd(-1,1)*(GW-.25));return[0,0]}
+   if(Math.abs(gx)<pk([4.2,5.2,6.2])&&Math.random()<dt*(ez&&a.t?1.6:3.2)){shoot(a,rnd(.3,.85),rnd(-1,1)*(GW-.25));return[0,0]}
    if(df<1.15&&(m.x-a.x)*D>-1.5&&Math.random()<dt*pk([1,2,3])){pass(a);return[0,0]}
    const dodge=(f.x-a.x)*D>0&&df<2?Math.sign(a.z-f.z||1)*1.7:0;return go(a,a.x+D*3,clamp(lerp(a.z,a.dz,.5)+dodge,-FW+.4,FW-.4),V*.92)}
   if(o&&o.t==a.t){const b=o.role=='gk';return go(a,clamp((b?-D*4:o.x+D*2.8),-FL+2.5,FL-2.5),o.z>0?-1.9:1.9,V)}
@@ -45,7 +45,7 @@ function newMatch(s,ros,pk){
    if(s.clock<=0){if(s.score[0]!=s.score[1])return over();if(!s.gold){s.gold=true;s.clock=30;say('¡Gol de oro!','#ffd23f',1.5,1)}else{const w=Math.random()<.5?0:1;s.score[w]++;say('Se decide por penaltis','#fff',1.6,1);return over()}}}
   if(s.chg)s.pw=Math.min(1,s.pw+dt*1.35);
   for(const a of s.ath){a.cd-=dt;a.kick-=dt;a.lunge-=dt;let w=[0,0];const D=dir(a.t);
-   if(play){if(a.role=='gk'){if(B.own==a){a.hold+=dt;if(a.hold>.8)pass(a)}w=go(a,D*-(FL-.55),clamp(B.z*(Math.abs(B.x-a.x)<6?.8:.4),-GW+.1,GW-.1),a.t?pk([2.1,2.7,3.3]):2.8)}
+   if(play){if(a.role=='gk'){if(B.own==a){a.hold+=dt;if(a.hold>.8)pass(a)}w=go(a,D*-(FL-.55),clamp(B.z*(Math.abs(B.x-a.x)<6?.8:.4),-GW+.1,GW-.1),a.t?pk([2.1,2.7,3.3])*(ez?.75:1):2.8)}
     else if(a==s.ctl){let x=(s.held.R?1:0)-(s.held.L?1:0)+(s.mv?.[0]||0),z=(s.held.Dn?1:0)-(s.held.Up?1:0)+(s.mv?.[1]||0);const l=Math.hypot(x,z);if(l>1){x/=l;z/=l}const v=VM*(B.own==a?(s.chg?.7:.94):1);w=[x*v,z*v];if(a.lunge>0){w=[Math.cos(a.psi)*VM*1.7,Math.sin(a.psi)*VM*1.7]}}
     else w=brain(a,dt)}
    const k=Math.min(1,dt*ACC*(play?1:.5)/3);a.vx+=(w[0]-a.vx)*k;a.vz+=(w[1]-a.vz)*k;a.x=clamp(a.x+a.vx*dt,-FL+.3,FL-.3);a.z=clamp(a.z+a.vz*dt,-FW+.1,FW-.1);a.v=Math.hypot(a.vx,a.vz);
@@ -60,12 +60,12 @@ function newMatch(s,ros,pk){
   // los jugadores no se atraviesan
   for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){const a=s.ath[i],b=s.ath[j],d=dist(a,b);if(d<.55&&d>.001){const q=(.55-d)/2/d,x=(a.x-b.x)*q,z=(a.z-b.z)*q;a.x+=x;a.z+=z;b.x-=x;b.z-=z}}
   const o=B.own;if(o){const c=Math.cos(o.psi),n=Math.sin(o.psi),l=ice?.52:.4;B.x=clamp(o.x+c*l,-FL+.1,FL-.1);B.z=clamp(o.z+n*l,-FW,FW);B.y=ice?.05:.13;B.spin+=o.v*dt*5;
-   if(play&&o.role=='f')for(const f of foes(o)){const d=dist(f,o);if(f==s.ctl){if(f.lunge>0&&d<1.05&&f.tk){f.tk=false;if(Math.random()<.82){steal(f,o);break}}else if(d<.62&&f.cd<=0&&Math.random()<dt*.7){steal(f,o);break}}else if(d<.75&&f.cd<=0&&Math.random()<dt*(f.t?pk([.5,1,1.7]):.8)){steal(f,o);break}}}
+   if(play&&o.role=='f')for(const f of foes(o)){const d=dist(f,o);if(f==s.ctl){if(f.lunge>0&&d<1.05&&f.tk){f.tk=false;if(Math.random()<.82){steal(f,o);break}}else if(d<(ez?.8:.62)&&f.cd<=0&&Math.random()<dt*(ez?2.5:.7)){steal(f,o);break}}else if(d<.75&&f.cd<=0&&Math.random()<dt*(f.t?pk([.5,1,1.7])*(ez?.45:1):.8)){steal(f,o);break}}}
   else{const fr=ice?.35:B.y>.2?.15:.95;B.vx*=Math.exp(-fr*dt);B.vz*=Math.exp(-fr*dt);B.x+=B.vx*dt;B.z+=B.vz*dt;B.y+=B.vy*dt;B.vy-=9*dt;const r=ice?.05:.13;if(B.y<r){B.y=r;B.vy=B.vy<-1.2?-B.vy*(ice?.1:.52):0}B.spin+=Math.hypot(B.vx,B.vz)*dt*5;
    if(Math.abs(B.z)>FW){B.z=Math.sign(B.z)*FW;B.vz*=-.7;SND.play('tap')}
    if(play&&Math.abs(B.x)>FL-.12){const sd=Math.sign(B.x);if(Math.abs(B.z)<GW&&B.y<1.25){B.vx*=.25;B.vz*=.3;goal(sd>0?0:1)}else{B.x=sd*(FL-.12);B.vx*=-.6;if(Math.abs(B.z)<GW+.25&&B.y<1.5)say('¡Al poste!','#fff',.8);SND.play('hit')}}
    if(s.ph!='go')B.x=clamp(B.x,-FL-.55,FL+.55);
-   if(play){let bst=null,bd=9;for(const a of s.ath){if(a.cd>0||a==B.last&&a.kick>0)continue;const d=dist(a,B),g=a.role=='gk',v=Math.hypot(B.vx,B.vz);if(d<(g?.62:.52)&&B.y<(g?1.3:.8)&&d<bd){if(g&&B.shot&&v>6){a.cd=.3;const pr=clamp((a.t?pk([.42,.55,.68]):.6)-(v-11)*.045+(.62-d)*.3,.12,.9);if(Math.random()>pr)continue;say('¡Paradón!',a.t?'#fff':'#ffd23f',.8);if(v>13){B.vx*=-.45;B.vz+=rnd(-4,4);B.shot=false;SND.play('hit');continue}a.cd=0}bst=a;bd=d}}if(bst)take(bst)}}
+   if(play){let bst=null,bd=9;for(const a of s.ath){if(a.cd>0||a==B.last&&a.kick>0)continue;const d=dist(a,B),g=a.role=='gk',v=Math.hypot(B.vx,B.vz);if(d<(g?.62:.52)&&B.y<(g?1.3:.8)&&d<bd){if(g&&B.shot&&v>6){a.cd=.3;const pr=clamp((a.t?pk([.42,.55,.68])-(ez?.12:0):ez?.72:.6)-(v-11)*.045+(.62-d)*.3,.12,.9);if(Math.random()>pr)continue;say('¡Paradón!',a.t?'#fff':'#ffd23f',.8);if(v>13){B.vx*=-.45;B.vz+=rnd(-4,4);B.shot=false;SND.play('hit');continue}a.cd=0}bst=a;bd=d}}if(bst)take(bst)}}
   s.cam=lerp(s.cam,clamp(B.x,-FL+3.2,FL-3.2),Math.min(1,dt*3.5));if(s.me)s.me.fin=null};
  return s}
 

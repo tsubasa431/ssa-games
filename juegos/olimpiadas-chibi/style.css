@@ -39,7 +39,7 @@ input{font:800 17px/1 "M PLUS Rounded 1c",sans-serif;color:var(--ink);background
 #stats{margin-top:8px}#stats span{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-size:14px}#stats i{width:46px;height:9px;border-radius:9px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--main) var(--v),#fff var(--v))}
 #nats{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#nats button{padding:0;overflow:hidden;border-radius:10px;height:46px}#nats canvas{width:100%;height:100%;display:block}#nats button[aria-pressed=true]{box-shadow:0 0 0 4px var(--sun)}
 .go{display:block;width:100%;font-size:21px;min-height:60px;margin-top:18px;color:#fff;background:var(--main);box-shadow:0 5px 0 var(--ink);text-shadow:0 2px 0 var(--ink)}.go:hover{background:var(--pink)}
-#events{display:grid;gap:8px}#events button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}#events b,#events small{grid-column:1}#events em{grid-column:2;grid-row:1/3}small{display:block;font-weight:500;font-size:13px}
+:is(#events,#extra){display:grid;gap:8px}:is(#events,#extra) button{display:grid;grid-template-columns:1fr auto;text-align:left;align-items:center}:is(#events,#extra) b,:is(#events,#extra) small{grid-column:1}:is(#events,#extra) em{grid-column:2;grid-row:1/3}small{display:block;font-weight:500;font-size:13px}
 em{font:400 15px/26px "Dela Gothic One",sans-serif;display:inline-block;width:32px;height:32px;border:3px solid var(--ink);border-radius:50%;text-align:center;background:#fff}.m1{background:#ffd23f}.m2{background:#d5dced}.m3{background:#f0a263}
 #how h2,#story h2,#free h2,#trip h2,#make h2,#shop h2,#res h2,#lang h2,#pause h2{font-size:clamp(25px,3.2vw,34px);line-height:1.08;margin:0 0 12px;text-wrap:balance}#how ol{margin:0;padding-left:22px}#how li{margin-bottom:8px}
 #how button:last-child,#story>button:last-child,#res button:last-child,#pause button{width:100%;margin-top:14px}
@@ -92,4 +92,5 @@ textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backg
 #main .worlds{clear:both}
 #talk .row button{flex:1 0 auto;max-width:100%}
 .emb:not([data-state=play]) canvas{touch-action:auto}.emb .card{overscroll-behavior:auto}
+.dif{display:flex;margin-top:12px}.dim{opacity:.32}.cue{outline:5px solid #ffd23f;animation:cue .5s infinite alternate}@keyframes cue{to{outline-color:#fff;transform:translateY(-5px)}}@media(prefers-reduced-motion:reduce){.cue{animation:none}}#how .dtip{margin-bottom:12px}#how .dif+.dtip+button{margin-top:0}.dif button{margin-top:0!important;margin-bottom:0!important;flex:1;min-height:46px;font-weight:800}.dtip{margin:6px 0 0;font-size:14px}.dtip+.go{margin-top:12px}
 #free .go{margin:0 0 20px}#free .go+h2{font-size:22px;margin-bottom:6px}

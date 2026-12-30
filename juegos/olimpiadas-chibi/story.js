@@ -103,7 +103,7 @@ function storyNext(){const p=prog(),L=plot0(cfg.world),q=L[p.i],fresh=p.i>=p.max
  if(q.prize&&fresh&&!owned.includes(q.prize[0])){owned.push(q.prize[0]);saveFit()}
  if(p.i>=L.length){storyMenu();say(cfg.world=='v'?'¡Se abrió el mundo 2!':'¡Fin de la historia!','#ffd23f',2.6,1);SND.play('win');for(let i=0;i<5;i++)confetti();if(q.prize&&fresh)$('#stxt').textContent+=` ${q.prize[1]} ya ${/^Las/.test(q.prize[1])?'están':'está'} en tu ropa.`;return}storyGo()}
 function storyChapter(i){const p=prog();p.i=plot0(cfg.world).findIndex(q=>q.c==i);p.lose=0;p.cup=null;keepBook();storyGo()}
-const storyPower=()=>{const p=prog();return clamp(cfg.diff+stepNow().d-p.lose*.3,0,2)};
+const storyPower=()=>{const p=prog();return clamp(cfg.diff+(cfg.diff==2?.35:0)+stepNow().d-p.lose*.3,0,2)};
 function storyRos(){const q=stepNow(),r=q.cup?cupRos(q):[who('me',!!q.st),...q.ros.map(k=>who(k,!!q.st))];r.mates=(q.mates||[]).map(k=>NPC[k]);return r}
 const storyHow=()=>{const q=stepNow();return`Mundo ${cfg.world=='v'?1:2}, capítulo ${q.c+1}. <b>${q.cup?q.cup[q.rd]:CHAPS[cfg.world][q.c]}.</b> ${q.goal}`+(prog().lose?' Esta vez te lo ponen un poco más fácil.':'')};
 function storyEnd(s,rk,me){const q=stepNow(),p=prog(),e=s.E,ok=me<q.win&&rk[me].val!=null,riv=q.ros&&NPC[q.ros[0]],gain=ok?Math.round((q.final?(q.win==1?200:[100,70,50][me]):q.cup?30:40)*[1,1.3,1.6][cfg.diff]):8,vs=s.match?`${s.score[0]} a ${s.score[1]} contra ${s.opp.nat.name}. `:`${me+1}.º lugar. `;earn(gain);
