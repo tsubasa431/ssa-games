@@ -1307,7 +1307,7 @@ function botDance(th){const ok=MOVES.map((_,i)=>i),g=shuffle(ok.filter(i=>MOVES[
 function themed(th){const W=th.id==='ballet'?[['maillot','hada'],['tutu','mallas','gasa'],['puntas'],WEAR.ballet[3]]:WEAR[th.id],c=()=>pick(th.c.slice(1).concat('#ffffff','#1b1b2f')),t=pick(W[0]);return{top:t,shirt:c(),acc:c(),pat:Math.random()<.3?pick(Object.keys(PATS)):'none',sleeve:'',bot:pick(W[1]),pants:c(),shoet:pick(W[2]),shoe:c(),hat:W[3].length?pick(W[3]):'none',hatc:c(),hat2:'none',hat2c:c(),drw:'',fab:'',fab2:''}}
 function botCh(used,th){let l;do l=pick(LOOKS);while(used.has(l));used.add(l);return dress(cleanCh({skin:pick(SKINS),hair:pick(Object.keys(HAIR)),hc:pick(HAIRC),eye:pick(EYEC),eyes:pick(Object.keys(EYESTY))}),Math.random()<.65?themed(th):l)}
 const dc=n=>String(n).replace('.',',');
-const needName=()=>{if(G.tr){G.tr=null;toast('Sales con tu ropa. La que probabas aún no es tuya.')}if(!G.name){G.name='Estrella';$('nm').value=G.name;save()}};
+const needName=libre=>{if(G.tr&&!libre){G.tr=null;toast('Sales con tu ropa. La que probabas aún no es tuya.')}if(!G.name){G.name='Estrella';$('nm').value=G.name;save()}};
 const meP=()=>({key:'me',me:true,n:G.name,ch:Object.assign({},G.ch),d:G.dance,m:G.song});
 
 /* competir: si hay más gente con el juego abierto, eliges entre jugar con ella o contra los personajes */
@@ -1318,7 +1318,7 @@ function solo(fijo,cap,ciu,fin){hosting=null;G.mode='comp';const th=THEMES.conca
  begin({id:'s'+Date.now(),th,cap,ciu,fin,who:cap!=null||ciu!=null||fin?'j':G.who,players:orden([...(cap!=null||ciu!=null||fin?[]:shuffle(RIVALS)).filter(n=>n!==G.name).slice(0,3).map(n=>({key:'bot-'+n,bot:true,n,ch:botCh(used,th),d:botDance(th),m:Math.random()<.5?songOf(th):Math.floor(Math.random()*NSONG)})),meP()])})}
 /* con jueces bailas en primer lugar, para saber tu nota cuanto antes */
 const orden=L=>G.who==='j'?L.reverse():L;
-$('goFree').onclick=()=>{needName();G.mode='free';run++;G.song=G.fsong;G.dance=G.free;GM={id:'f',th:pick(THEMES),free:true,players:[]};GM.players=[meP()];make()};
+$('goFree').onclick=()=>{needName(true);G.mode='free';run++;G.song=G.fsong;G.dance=G.free;GM={id:'f',th:pick(THEMES),free:true,players:[]};GM.players=[meP()];make()};
 async function begin(g){const my=++run;GM=g;votes={};G.dance=Array(SLOTS).fill(null);G.theme=g.th;G.song=songOf(g.th);g.players.find(p=>p.me).d=G.dance;screen('spin');$('mSpin').hidden=false;$('spH').textContent='';
  const T=THEMES.length,end=THEMES.indexOf(g.th),N=15;if(g.ciu!=null||g.fin)$('spN').textContent=g.th.n;else for(let k=0;k<N;k++){$('spN').textContent=THEMES[((end-N+1+k)%T+T)%T].n;beep(500+k*30,.05);await sleep(50+k*k*1.1);if(my!==run)return}
  $('spH').textContent=g.th.hint;tune([659,784,988]);await sleep(1500);if(my!==run)return;$('mSpin').hidden=true;make()}
@@ -1338,7 +1338,7 @@ function make(){
  clearInterval(timerId);if(free)return;
  const t0=performance.now();let last=-1;const tick=()=>{if(my!==run||G.phase!=='make')return clearInterval(timerId);const l=Math.max(0,Math.ceil((deHist(GM)&&capH().s||120)-(performance.now()-t0)/1000));if(l===last)return;last=l;$('timer').textContent=`${Math.floor(l/60)}:${String(l%60).padStart(2,'0')}`;$('timer').classList.toggle('low',l<=15);if(innerWidth<900)mkS.cap.innerHTML=`<span>${$('timer').textContent}</span>`;if(l<=5&&l>0)beep(440,.08);if(l===0){clearInterval(timerId);done()}};tick();timerId=setInterval(tick,200)}
 function slots(){$('slots').innerHTML=G.dance.map((m,i)=>`<button data-i="${i}" class="${i===G.cur?'cur':''}" aria-label="Paso ${i+1}: ${m==null?'vacío':MOVES[m].n}"><b>${i+1}</b>${m==null?'':'<svg></svg>'}</button>`).join('');
- $('slots').querySelectorAll('button').forEach((b,i)=>{const s=b.querySelector('svg');if(s){stillDoll(s,G.ch,G.dance[i]);s.setAttribute('viewBox',TV)}});
+ $('slots').querySelectorAll('button').forEach((b,i)=>{const s=b.querySelector('svg');if(s){stillDoll(s,GM?.free?seen():G.ch,G.dance[i]);s.setAttribute('viewBox',TV)}});
  const c=G.cur;$('bL').disabled=lockd||c===0;$('bR').disabled=lockd||c===SLOTS-1;$('bDel').disabled=lockd||G.dance[c]==null;$('bPlay').disabled=!G.dance.some(x=>x!=null);send();if(GM?.free)save()}
 const slotNow=i=>$('slots').querySelectorAll('button').forEach((b,k)=>b.classList.toggle('now',k===i));
 function stopPrev(){if(prev!=null){prev=null;$('bPlay').textContent='Ver mi baile';mkS.step.textContent='';slotNow(-1)}}
@@ -1359,14 +1359,14 @@ function palette(){const th=GM.th,free=GM.free,star=m=>!free&&m.g.includes(th.id
  $('palL').querySelectorAll('button').forEach(b=>{const v=b.firstChild;stillDoll(v,G.ch,+b.dataset.i);v.setAttribute('viewBox',TV)})}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(b){CAT=b.dataset.k;palette()}};
 function songs(){$('songs').innerHTML=songOpts();$('songs').value=G.song;$('songs').disabled=$('nextS').disabled=lockd}
-const setSong=i=>{if(lockd)return;G.song=i;if(GM?.free){G.fsong=i;save()}songs();stopPrev();play(SONGS[i],.7);send()};
+const setSong=i=>{if(lockd)return;G.song=i;if(GM?.free){G.fsong=i;$('mSong').value=i;save()}songs();stopPrev();play(SONGS[i],.7);send()};
 $('songs').onchange=e=>setSong(+e.target.value);
 $('nextS').onclick=()=>{const o=songList();setSong(o[(o.indexOf(G.song)+1)%o.length])};
 function preview(){prev=-1;sel=null;$('bPlay').textContent='Parar';play(SONGS[G.song],.8,.25);if(innerWidth<900)$('mkStage').scrollIntoView({block:'start',behavior:'smooth'})}
 $('bPlay').onclick=()=>prev!=null?(stopPrev(),mkS.step.textContent=''):preview();
 $('mkBack').onclick=()=>toMenu();
 $('ready').onclick=()=>done();
-function done(){if(G.phase!=='make'||lockd)return;if(G.tr){G.tr=null;toast('Sales con tu ropa. La que probabas aún no es tuya.')}clearInterval(timerId);
+function done(){if(G.phase!=='make'||lockd)return;if(G.tr&&!GM.free){G.tr=null;toast('Sales con tu ropa. La que probabas aún no es tuya.')}clearInterval(timerId);
  if(GM.free){if(!G.dance.some(x=>x!=null))return toast('Añade al menos un paso a tu baile.');return freeShow()}
  lockd=true;panel('dance');if(!GM.room)return soloShow();$('ready').disabled=true;$('ready').textContent='Esperando a los demás…';slots();send();hostCheck()}
 
@@ -1391,7 +1391,8 @@ function voteUI(i){const p=GM.players[i],B=$('voteBox');
  B.innerHTML=`<h2>${p.me?'Te toca a ti. ¿Cuántas estrellas le das a tu baile?<span id="vn" hidden></span>':'¿Cuántas estrellas le das a <span id="vn"></span>?'}</h2><div class="vstars">${[1,2,3,4,5].map(v=>`<button data-v="${v}" aria-pressed="false" aria-label="${v} estrellas">★</button>`).join('')}</div><span id="vm" class="soft">Puedes votar mientras baila y cambiar tu voto.</span>`;$('vn').textContent=p.n;
  B.querySelector('.vstars').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;votes[i]=v;B.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v<=v));$('vm').textContent=v>1?`Le has dado ${v} estrellas.`:'Le has dado 1 estrella.';beep(700+v*80,.07);send()}}
 async function waitFor(ok,ms){const my=run,t=performance.now();while(my===run&&!ok()&&performance.now()-t<ms)await sleep(120);return my===run}
-async function freeShow(){if(await perform(0)){await sleep(1800);if(GM?.free)make()}}
+/* en baile libre sales con lo que se ve al crear: esa ropa (aunque te la estés probando) y esa canción */
+async function freeShow(){GM.players=[Object.assign(meP(),{ch:seen()})];if(await perform(0)){await sleep(1800);if(GM?.free)make()}}
 async function soloShow(){
  GM.players=GM.players.map(p=>Object.assign({},p,p.me?{d:G.dance.slice(),m:G.song,ch:Object.assign({},G.ch)}:{}));
  for(let i=0;i<GM.players.length;i++){const p=GM.players[i];if(!await perform(i))return;
@@ -1479,10 +1480,12 @@ window.claude?.hot?.snapshot?.(()=>({name:G.name}));
 const songList=()=>[...G.ms.map((s,j)=>NSONG+j),...Object.values(SONGCAT).flat().map(id=>SONGS.findIndex(q=>q.id===id))];
 let hear=false;
 const songOpts=()=>(G.ms.length?`<optgroup label="Mis canciones">${G.ms.map((s,j)=>`<option value="${NSONG+j}">${esc(s.n)}</option>`).join('')}</optgroup>`:'')+Object.entries(CATS).map(([k,n])=>`<optgroup label="${n}">${SONGCAT[k].map(id=>{const i=SONGS.findIndex(q=>q.id===id);return `<option value="${i}">${SONGS[i].n}</option>`}).join('')}</optgroup>`).join('');
-$('mSong').innerHTML=songOpts();$('mSong').value=0;
+$('mSong').innerHTML=songOpts();$('mSong').value=G.fsong;
 function listen(on){hear=on;$('mPlay').textContent=on?'Parar':'Escuchar';if(!on)return stopSong();audio();if(muted)$('mute').click();play(SONGS[+$('mSong').value],.9,.1)}
-$('mPlay').onclick=()=>listen(!hear);$('mSong').onchange=()=>listen(true);
-$('mNext').onclick=()=>{const o=songList();$('mSong').value=o[(o.indexOf(+$('mSong').value)+1)%o.length];listen(true)};
+/* la canción elegida en el menú es la de tu baile libre */
+const eligeM=()=>{G.fsong=+$('mSong').value;save()};
+$('mPlay').onclick=()=>{listen(!hear);if(hear)eligeM()};$('mSong').onchange=()=>{listen(true);eligeM()};
+$('mNext').onclick=()=>{const o=songList();$('mSong').value=o[(o.indexOf(+$('mSong').value)+1)%o.length];listen(true);eligeM()};
 
 /* estilos de partida para cuando compone el propio juego */
 const PAL_M=[['reggaeton|regueton|perreo','reggae'],['salsa|cumbia|latin','salsa'],['samba|brasil|carnaval','k2'],['tango','tango'],['flamenc|sevillan|gitan','flamenco'],['rock|metal|guitarra','rock'],['trap','h2'],['hip ?hop|rap','h1'],['electro|techno|house|dj','electro'],['robot|videojuego|espacio|espacial|futur','robot'],['disco|funk','disco'],['ballet|princesa|caja de musica|navidad|hada','b1'],['contempor|suave|triste|lluvia|calma|dormir|noche|piano','c1'],['playa|verano|mar\\b','playa'],['pop|fiesta|cumple','pop']];
@@ -1511,7 +1514,7 @@ async function creaMus(){const txt=$('muTx').value.trim();if(componiendo)return;
  if(!r)r=songOk(musicaDe(txt));componiendo=false;$('muGo').disabled=false;$('muGo').textContent='Crear música';if(!r)return;
  if(G.ms.length>=MSMAX)quitaMus(0);G.ms.push(r);SONGS.push(r);$('muMsg').textContent=`¡Lista! Se llama «${r.n}».${nota}`;save();ponMus(SONGS.length-1)}
 /* suena la canción i y queda elegida allí donde estés */
-function ponMus(i){listaMus();if(G.phase==='make'){if(!lockd)setSong(i)}else if(G.phase==='start'){$('mSong').value=i;listen(true);if(TW&&aqui&&!cajon)panelT(aqui)}}
+function ponMus(i){listaMus();if(G.phase==='make'){if(!lockd)setSong(i)}else if(G.phase==='start'){$('mSong').value=i;listen(true);G.fsong=i;save();if(TW&&aqui&&!cajon)panelT(aqui)}}
 function quitaMus(j){const i=NSONG+j,aj=v=>v===i?6:v>i?v-1:v,sel=+$('mSong').value,suena=SONG.th===SONGS[i];G.ms.splice(j,1);SONGS.splice(i,1);G.fsong=aj(G.fsong);G.song=aj(G.song);for(const p of GM?.players||[])if(p.me)p.m=G.song;if(suena&&G.phase==='start')listen(false);listaMus();$('mSong').value=aj(sel);if(G.phase==='make'&&suena)setSong(G.song)}
 function listaMus(){const v=$('mSong').value;$('mSong').innerHTML=songOpts();if(v!=='')$('mSong').value=v;if(G.phase==='make')songs();
  $('muL').innerHTML=G.ms.map((s,j)=>`<div><b>${esc(s.n)}</b><small>${TIMBRES[s.tb]}, ${s.bpm<90?'lenta':s.bpm<120?'media':'rápida'}</small><button class="gr" data-p="${j}" aria-label="Poner ${esc(s.n)}">Poner</button><button class="alt" data-q="${j}" aria-label="Borrar ${esc(s.n)}">Borrar</button></div>`).join('')}
