@@ -69,7 +69,7 @@ textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backg
 @media(max-height:520px){#pad button{min-height:54px}}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 #playW{background:#12a37f;margin-top:12px}#playW small{font:800 14px/1.3 "M PLUS Rounded 1c",sans-serif;margin-top:4px;text-shadow:none;display:block}
-#tmap{display:block;width:100%;aspect-ratio:2;border:3px solid var(--ink);border-radius:14px;cursor:pointer}#tpass{margin:0 0 10px;font-weight:800}
+#tmap{display:block;width:100%;aspect-ratio:1/.72;touch-action:pan-y;border:3px solid var(--ink);border-radius:14px;cursor:grab}#thint{margin:6px 0 0;font-size:14px}#tpass{margin:0 0 10px;font-weight:800}
 #tz{display:grid;grid-template-columns:repeat(4,auto);gap:6px;margin:10px 0}#tz button{padding:8px 6px;font-size:14px}#tz [aria-pressed=true]{background:var(--sun)}
 #tlist{display:grid;grid-template-columns:1fr 1fr;gap:8px}#tlist button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 9px;background:var(--soft)}#tlist canvas{width:54px;height:54px;flex:none}#tlist span{min-width:0}#tlist b,#tlist small,#tlist i{display:block;font-size:14px;line-height:1.25;overflow-wrap:anywhere}#tlist small{font-size:12px}#tlist i{font-style:normal;font-size:12px;font-weight:800}
 #tback{width:100%;margin-top:14px}#trip.fly #tz,#trip.fly #tlist,#trip.fly #tback{display:none}

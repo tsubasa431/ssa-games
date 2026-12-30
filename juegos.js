@@ -639,6 +639,7 @@ const JUEGOS_LOCALES=[
    "chibi.story2",
    "chibi.trip",
    "chibi.tripAt",
+   "chibi.mundial",
    "chibi.coreo"
   ],
   "texto": "Compite en 15 deportes de verano y de invierno, vive la historia hasta el oro y viaja por 24 países, en 2D o 3D.",
