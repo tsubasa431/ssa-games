@@ -139,6 +139,7 @@ const D3={ok:false,cam:0,cams:{track:['Lateral','Persecución','De frente'],jump
   else if(s.xg){ex3.update(this,s,t);[P,Q,fov]=ex3.cam(s,k,i,a)}
   else if(s.room&&s.talk){P=[.1,1.45,6.2*k*(port>1?1.45:1)];Q=[.1,.85,0]}
   else if(s.room=='city'){[P,Q,fov]=cityCam(s,a,k,i)}
+  else if(s.room=='hot'){const c=clamp(x*1.12,-HA[s.fl].R+3,HA[s.fl].R-3);P=[c,2.5,6.7*k];Q=[c,1.35,-1.2];fov=44}
   else if(s.room){[P,Q]=siteCam(s,x,a,k,i);fov=s.room=='mon'?48:44}
   else if(s.kind=='show'){S3.update(this,s);const z=1-.16*(s.zoom||0),end=s.ph=='end',B=s.gym&&s.ap=='bar'&&!end?.75:0,o=CALM||end?0:Math.sin(s.t*.35)*1.3*(s.gym?.5:1);P=i%2||end?[a.x*.9+o*.4,1.5+B,a.z+(end?5.4:4.6)*k*(B?1.35:1)]:[x+o,(s.gym?2.2:2.9)+B*.6,(s.gym?7.6:7.2)*k*z];Q=[i%2||end?a.x:lerp(x,a.x,.35*(s.zoom||0)),(end?1.15:i%2?.75:s.gym?1.1:.8)+B+(a.y||0)*.3*(B?.2:1),i%2||end?a.z:-.2]}
   else if(s.kind=='curl'){C3.update(this,s);const v=s.v,o=(k-1)*4.5;P=i%2?[Math.max(v.x+3.4,-1),7.2*k,0]:[v.x-o,(v.y+.1)*(1+(k-1)*.7),0];Q=i%2?[Math.max(v.x+6,2),0,0]:[v.x+9.5,.2,0];fov=46}

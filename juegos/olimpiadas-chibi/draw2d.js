@@ -217,9 +217,10 @@ function draw2D(c,W,H,s,t){
  // orden de pintor
  const Q=[];
  for(const a of s.ath)Q.push([a.z,()=>{const x=px(a.x,a.z),g=py(0,a.z),q=S*(1+(a.z-cz)*.025);
-   if(s.kind!='pool'||a.dry){c.fillStyle='rgba(51,32,79,.28)';c.beginPath();c.ellipse(x,s.kind=='skij'?py(skiY(a.x),0):g-(a.base||0)*S,q*.3*(1-clamp((a.y||0)*.25,0,.5)),q*.09,0,0,TAU);c.fill()}
+   if(s.fl=='ter'?!a.me||a.dry:s.kind!='pool'||a.dry){c.fillStyle='rgba(51,32,79,.28)';c.beginPath();c.ellipse(x,s.kind=='skij'?py(skiY(a.x),0):g-(a.base||0)*S,q*.3*(1-clamp((a.y||0)*.25,0,.5)),q*.09,0,0,TAU);c.fill()}
    if(a.boost>0){c.save();c.globalAlpha=.5;for(let i=0;i<9;i++){c.fillStyle=i%2?'#ffd23f':'#fff';const r=q*(.55+.2*Math.sin(t*22+i*2)),X=x-q*(.2+i*.17),Y=g-q*(.25+(i*.37%1)*.9);path(c,[[X,Y-q*.09],[X-r*1.5,Y],[X,Y+q*.09]],1);c.fill()}c.restore()}
-   if(s.kind=='pool'&&!a.dry){c.save();drawChibi(c,a,x,g-a.y*q,q,t);c.globalAlpha=.62;c.fillStyle='#1fa6e6';c.beginPath();c.ellipse(x+q*.1,g+q*.16,q*.95,q*.17,0,0,TAU);c.fill();c.globalAlpha=.9;c.strokeStyle='#fff';c.lineWidth=q*.045;c.beginPath();c.ellipse(x+q*.1,g+q*.05,q*(.9+.05*Math.sin(t*9)),q*.13,0,.1,PI-.1);c.stroke();c.restore()}
+   if(s.fl=='ter'&&a.me&&!a.dry){c.save();c.beginPath();c.rect(0,0,W,g+S*.03);c.clip();drawChibi(c,a,x,g-a.y*q,q,t);c.restore()}
+   else if(s.kind=='pool'&&!a.dry){c.save();drawChibi(c,a,x,g-a.y*q,q,t);c.globalAlpha=.62;c.fillStyle='#1fa6e6';c.beginPath();c.ellipse(x+q*.1,g+q*.16,q*.95,q*.17,0,0,TAU);c.fill();c.globalAlpha=.9;c.strokeStyle='#fff';c.lineWidth=q*.045;c.beginPath();c.ellipse(x+q*.1,g+q*.05,q*(.9+.05*Math.sin(t*9)),q*.13,0,.1,PI-.1);c.stroke();c.restore()}
    else drawChibi(c,a,x,g-((a.y||0)+(a.base||0))*q,q,t);
    if((s.match?a==s.ctl:a.me)&&s.tag){c.fillStyle='#ffd23f';c.strokeStyle=INK;c.lineWidth=q*.04;const Y=g-q*(1.72+(a.y||0)+.05*Math.sin(t*6));path(c,[[x-q*.13,Y-q*.16],[x+q*.13,Y-q*.16],[x,Y]],1);c.fill();c.stroke()}}]);
  if(s.xg)exProps(Q,c,s,px,py,S);else if(s.kind=='show'&&!s.room)showProps(Q,c,s,px,py,S);if(s.free)freeProps(Q,c,s,px,py,S);else if(s.room=='hot')hotProps(Q,c,s,px,py,S);

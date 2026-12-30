@@ -104,3 +104,4 @@ textarea{font:800 16px/1.4 "M PLUS Rounded 1c",sans-serif;color:var(--ink);backg
 @media(max-width:859px){#free{inset:62px 0 0;max-height:none;padding:14px 12px 24px}}
 @media(min-width:860px){#free>h2:first-child,#free>h2:first-child~p:not(#cmt~p):not(.fgo~p){max-width:42%}.fgo{position:absolute;right:18px;top:20px;width:55%;margin:0}#cmt{margin:4px 0 12px!important;max-width:42%}}
 #fbar.cy #fname{display:none}@media(min-width:860px){#fbar.cy{top:10px}}
+#lift{position:fixed;z-index:6;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,320px);display:grid;gap:10px}#lift[hidden]{display:none}#lift h2{margin:0;text-align:center}#lift button{min-height:50px;font-weight:800}#lift [data-lf]:not([data-lf=x]){background:var(--sun)}#lift button:disabled{opacity:.45}
