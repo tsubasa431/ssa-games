@@ -535,17 +535,17 @@ const JUEGOS_LOCALES=[
   },
   "nombres": {
    "es": "Pinta Pinta Pinta",
-   "en": "Pinta Pinta Pinta",
-   "fr": "Pinta Pinta Pinta",
+   "en": "Paint Paint Paint",
+   "fr": "Peins Peins Peins",
    "pt": "Pinta Pinta Pinta",
-   "de": "Pinta Pinta Pinta",
-   "it": "Pinta Pinta Pinta",
-   "ru": "Pinta Pinta Pinta",
-   "ar": "Pinta Pinta Pinta",
-   "hi": "Pinta Pinta Pinta",
-   "zh": "Pinta Pinta Pinta",
-   "ja": "Pinta Pinta Pinta",
-   "ko": "Pinta Pinta Pinta"
+   "de": "Mal Mal Mal",
+   "it": "Dipingi Dipingi Dipingi",
+   "ru": "Рисуй Рисуй Рисуй",
+   "ar": "ارسم ارسم ارسم",
+   "hi": "रंगो रंगो रंगो",
+   "zh": "画画画",
+   "ja": "かこう かこう かこう",
+   "ko": "그려 그려 그려"
   }
  },
  {
