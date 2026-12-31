@@ -70,7 +70,7 @@ if(!book.cu){book.cu=1;const b=book.i;if(b){const L=plot('i'),n=5,at=L.findIndex
 const prog=w=>book[w||stW()]??={i:0,max:0,lose:0},keepBook=()=>store.set('story2',book);
 const world2=()=>!!book.open||prog('v').max>=plot('v').length;
 let line=0;
-const stepNow=()=>{const q=plot0(stW())[prog().i];return stW()=='m'?swStep(q):q};
+const stepNow=()=>{const q=plot0(stW())[prog().i];return swStep(q)};
 /* plot() se vuelve a escribir muchas veces por cuadro: se guarda mientras no cambien nombre, país ni mundo */
 let plotK='',plotV=null;function plot0(w){const k=w+cfg.nat+cfg.ch+myChar().name;if(k!=plotK){plotK=k;plotV=plot(w)}return plotV}
 
@@ -92,7 +92,7 @@ function sceneTalk(cast,street,snow,oli){const n=cast.length,X=n>2?[-1.35,.35,1.
 const talkSnow=q=>stW()=='m'?!!q?.sn:stW()=='i'&&!q?.sum;
 function storyLabel(){const w=cfg.world=='i'&&!world2()?'v':cfg.world,L=plot(w),p=prog(w);return p.max>=L.length?(w=='v'?'Mundo 2 abierto: Canadá':'Mundos 1 y 2 completados'):p.max?`Mundo ${w=='v'?1:2}: ${CHAPS[w][L[Math.min(p.i,L.length-1)].c]}`:w=='v'?'De la calle a los Olímpicos':'Mundo 2: nieve en Canadá'}
 function storyWorld(w){if(w=='i'&&!world2())return;cfg.world=w;save();document.body.dataset.world=w;storyMenu()}
-function storyMenu(k){if(k)G0.story=k==2?'2':true;if(stW()=='m')return story2Menu();if(cfg.world=='i'&&!world2()){cfg.world='v';save();document.body.dataset.world='v'}G0.story=true;G0.tour=null;$('#story .worlds').hidden=false;const w=stW(),p=prog(),L=plot0(w),end=p.max>=L.length,cur=end&&p.i>=L.length?-1:L[Math.min(p.i,L.length-1)].c,top=end?6:L[p.max].c,N=myChar().name;
+function storyMenu(k){if(k)G0.story=k==2?'2':true;if(stW()=='m')return story2Menu();if(cfg.world=='i'&&!world2()){cfg.world='v';save();document.body.dataset.world='v'}G0.story=true;G0.tour=null;$('#story .worlds').hidden=false;$('#sfree').hidden=true;const w=stW(),p=prog(),L=plot0(w),end=p.max>=L.length,cur=end&&p.i>=L.length?-1:L[Math.min(p.i,L.length-1)].c,top=end?6:L[p.max].c,N=myChar().name;
  document.querySelectorAll('[data-sw]').forEach(b=>{const o=b.dataset.sw=='v'||world2();b.disabled=!o;b.setAttribute('aria-pressed',b.dataset.sw==w);b.textContent=b.dataset.sw=='v'?'Mundo 1: verano':o?'Mundo 2: Canadá':'Mundo 2: gana el oro para abrirlo'});
  $('#sth').textContent=w=='v'?'De la calle a los Olímpicos':'Nieve en Canadá';
  $('#schaps').innerHTML=CHAPS[w].map((n,i)=>`<li><button data-sc="${i}" ${i>top?'disabled':''} aria-pressed="${i==cur}"><em>${i<top||end?'✓':i+1}</em>${i>top?'Capítulo por descubrir':n}</button></li>`).join('');
@@ -105,7 +105,7 @@ function talkNext(){if(++line<stepNow().t.length)talkLine();else storyNext()}
 function storyNext(){const p=prog(),L=plot0(stW()),q=L[p.i],fresh=p.i>=p.max;p.i++;p.lose=0;p.max=Math.max(p.max,p.i);keepBook();if(q.gift&&fresh)earn(q.gift);
  if(q.prize&&fresh&&!owned.includes(q.prize[0])){owned.push(q.prize[0]);saveFit()}
  if(q.prize&&fresh&&p.i<L.length)say('¡Ropa nueva para ti!','#ffd23f',2,1);
- if(p.i>=L.length){storyMenu();say(stW()=='v'?'¡Se abrió el mundo 2!':'¡Fin de la historia!','#ffd23f',2.6,1);SND.play('win');for(let i=0;i<5;i++)confetti();if(q.prize&&fresh)$('#stxt').textContent+=` ${q.prize[1]} ya ${/^Las/.test(q.prize[1])?'están':'está'} en tu ropa.`;return}storyGo()}
+ if(p.i>=L.length){storyMenu();say(stW()=='v'?'¡Se abrió el mundo 2!':'¡Fin de la historia!','#ffd23f',2.6,1);SND.play('win');for(let i=0;i<5;i++)confetti();if(q.prize&&fresh)$('#stxt').textContent+=` ${q.prize[1]} ya ${/^Las/.test(q.prize[1])?'están':'está'} en tu ropa.`;return}q.rest?restGo():storyGo()}
 function storyChapter(i){const p=prog();p.i=plot0(stW()).findIndex(q=>q.c==i);p.lose=0;p.cup=null;keepBook();storyGo()}
 const storyPower=()=>{const p=prog();return clamp(cfg.diff+(cfg.diff==2?.35:0)+stepNow().d-p.lose*.3,0,2)};
 function storyRos(){const q=stepNow(),r=q.cup?cupRos(q):[who('me',!!q.st),...q.ros.map(k=>who(k,!!q.st))];r.mates=(q.mates||[]).map(k=>NPC[k]);return r}
