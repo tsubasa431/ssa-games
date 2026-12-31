@@ -1383,4 +1383,7 @@ const TRK=["Cámara",
 "Hip hop",
 "colores nuevos",
 "No conozco esas palabras, así que te hice una sorpresa.",
-"Prueba con: traje de fuego, ninja, robot o vestido azul."];
+"Prueba con: traje de fuego, ninja, robot o vestido azul.",
+"Corona de patinaje",
+"En la cabeza",
+"Gratis"];

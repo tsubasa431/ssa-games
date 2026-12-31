@@ -1383,4 +1383,7 @@ TRD("pt",["Câmera",
 "Hip hop",
 "cores novas",
 "Não conheço essas palavras, então fiz uma surpresa.",
-"Experimente: roupa de fogo, ninja, robô ou vestido azul."]);
+"Experimente: roupa de fogo, ninja, robô ou vestido azul.",
+"Coroa de patinação",
+"Na cabeça",
+"Grátis"]);

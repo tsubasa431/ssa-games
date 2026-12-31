@@ -1383,4 +1383,7 @@ TRD("fr",["Caméra",
 "Hip-hop",
 "nouvelles couleurs",
 "Je ne connais pas ces mots, alors je t'ai fait une surprise.",
-"Essaie : tenue de feu, ninja, robot ou robe bleue."]);
+"Essaie : tenue de feu, ninja, robot ou robe bleue.",
+"Couronne de patinage",
+"Sur la tête",
+"Gratuit"]);

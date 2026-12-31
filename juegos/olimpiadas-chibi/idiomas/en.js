@@ -1383,4 +1383,7 @@ TRD("en",["Camera",
 "Hip hop",
 "new colours",
 "I don't know those words, so I made you a surprise.",
-"Try: fire outfit, ninja, robot or blue dress."]);
+"Try: fire outfit, ninja, robot or blue dress.",
+"Skating crown",
+"On your head",
+"Free"]);
